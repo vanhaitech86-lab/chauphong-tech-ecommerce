@@ -126,7 +126,7 @@
     // 3. Company Intro / Telecom / IBS / Projects
     if (/gioi thieu|cong ty|du an|ibs|das|vien thong|viettel|mobifone|meiko|heritage/.test(nq)) {
       return {
-        text: '**Công ty TNHH Công nghệ và Thương mại Châu Phong** (thành lập 22/04/2024, thay đổi lần 2 ngày 24/12/2025, Giám đốc: Bà Phạm Thị Thu Trang) hoạt động trong 2 mảng mũi nhọn:\n' +
+        text: '**Công ty TNHH Công nghệ và Thương mại Châu Phong** hoạt động trong 2 mảng mũi nhọn:\n' +
           '1. **Phân phối CNTT & Thiết bị văn phòng:** 16 danh mục (Laptop HP, Apple, PC AI, 92 Máy In, 92 Máy Photocopy, 54 Máy Scan Ricoh/Canon...).\n' +
           '2. **Hạ tầng Viễn thông & IBS/DAS:** Triển khai cho Viettel, MobiFone, VNPT, FPT, Heritage West Lake (110.000 m²), Meiko Thạch Thất (200.000 m²), G-Group (30.000 m²)...',
         link: { label: 'Xem trang Giới thiệu chi tiết', href: ROOT + 'pages/gioi-thieu.html' }

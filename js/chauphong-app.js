@@ -1111,7 +1111,30 @@
     modal.classList.add('open');
   }
 
-  /* ---------- Giới Thiệu Công Ty Châu Phong (Từ Hồ sơ PDF chính thức, không Vốn điều lệ) ---------- */
+  var PARTNER_LOGOS = {
+    'MobiFone': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#0060af"/><path d="M7 24V12l5.5 7 5.5-7v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="18" r="4.5" fill="#ed1c24" stroke="#fff" stroke-width="1.5"/></svg>',
+    'VNPT': '<svg viewBox="0 0 36 36" width="32" height="32"><circle cx="18" cy="18" r="16" fill="#0066b3"/><ellipse cx="18" cy="18" rx="12" ry="5.5" transform="rotate(-22 18 18)" fill="none" stroke="#fff" stroke-width="2.2"/><ellipse cx="18" cy="18" rx="12" ry="5.5" transform="rotate(22 18 18)" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>',
+    'Viettel': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#ee0033"/><path d="M8 13c5-4 15-4 20 0M10 23c4 3 12 3 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M13 15l5 7 5-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'FPT': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><polygon points="5,24 11,12 17,12 11,24" fill="#f36f21"/><polygon points="14,24 20,12 26,12 20,24" fill="#0db14b"/><polygon points="23,24 29,12 33,12 27,24" fill="#005aab"/></svg>',
+    'CMC': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#005baa"/><polygon points="18,6 29,12.5 29,23.5 18,30 7,23.5 7,12.5" fill="none" stroke="#38bdf8" stroke-width="2.2"/><text x="18" y="21.5" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="Arial">CMC</text></svg>',
+    'HTC': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#0f172a"/><path d="M10 25V11M26 25V11M10 18h16" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="11" r="2.6" fill="#22d3ee"/></svg>',
+    'VTVcab': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#1d4ed8"/><rect x="4" y="4" width="28" height="10" rx="4" fill="#dc2626"/><text x="18" y="27" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Arial">cab</text></svg>',
+    'SCTV': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#0284c7"/><circle cx="18" cy="18" r="11" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="18 6"/><circle cx="18" cy="18" r="5.5" fill="#e11d48"/></svg>'
+  };
+
+  function renderPartnerCardsHTML(partners) {
+    return '<div class="cp-partners-grid">' +
+      partners.map(function (pt) {
+        var svg = PARTNER_LOGOS[pt] || '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#1e3a8a"/></svg>';
+        return '<div class="cp-partner-card">' +
+          '<span class="cp-partner-logo-mark">' + svg + '</span>' +
+          '<span class="cp-partner-name" style="color:#0f172a">' + esc(pt) + '</span>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+  }
+
+  /* ---------- Giới Thiệu Công Ty Châu Phong ---------- */
   function renderCompanyIntro() {
     var host = $('#cp-intro-mount');
     if (!host || !C.profile) return;
@@ -1129,13 +1152,12 @@
           '</div>' +
         '</div>' +
         '<div class="cp-info-card" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff">' +
-          '<h3 style="color:#fde047;margin:0 0 8px;font-size:14.5px">Thông Tin Pháp Lý &amp; Giao Dịch</h3>' +
-          '<div style="display:grid;gap:5px;font-size:12.5px">' +
+          '<h3 style="color:#fde047;margin:0 0 8px;font-size:14.5px">Thông Tin Liên Hệ &amp; Giao Dịch</h3>' +
+          '<div style="display:grid;gap:6px;font-size:12.8px">' +
             '<div><strong>Tên quốc tế:</strong> ' + esc(C.englishName) + '</div>' +
-            '<div><strong>Mã số DN / MST:</strong> ' + esc(C.mst) + ' (ĐK lần đầu: ' + esc(pr.regFirst) + ' · Thay đổi lần 2: ' + esc(pr.regSecond) + ')</div>' +
-            '<div><strong>Người đại diện:</strong> (Bà) ' + esc(pr.representative) + ' — ' + esc(pr.position) + '</div>' +
             '<div><strong>Trụ sở:</strong> ' + esc(C.addressMain) + '</div>' +
-            '<div><strong>Hotline / Zalo:</strong> <strong style="color:#fde047">' + C.hotline + '</strong> · Tel: ' + C.tel + ' · ' + C.email + '</div>' +
+            '<div><strong>Hotline / Zalo:</strong> <strong style="color:#fde047">' + C.hotline + '</strong> · Tel: ' + C.tel + '</div>' +
+            '<div><strong>Email:</strong> ' + esc(C.email) + ' · <strong>Tài khoản MB Bank:</strong> ' + esc(C.bank.vnd) + '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -1143,7 +1165,6 @@
       '<div class="cp-cap-tabs" role="tablist">' +
         '<button type="button" class="cp-cap-tab active" data-itab="letter">Thư Ngỏ &amp; Tầm Nhìn</button>' +
         '<button type="button" class="cp-cap-tab" data-itab="fields">4 Lĩnh Vực Hoạt Động</button>' +
-        '<button type="button" class="cp-cap-tab" data-itab="org">Sơ Đồ Tổ Chức &amp; Nhân Sự (39)</button>' +
         '<button type="button" class="cp-cap-tab" data-itab="ibs">Giải Pháp IBS/DAS &amp; Hạ Tầng</button>' +
         '<button type="button" class="cp-cap-tab" data-itab="machines">Máy Móc &amp; An Toàn Lao Động</button>' +
         '<button type="button" class="cp-cap-tab" data-itab="projects">6 Dự Án &amp; Đối Tác Tiêu Biểu</button>' +
@@ -1158,7 +1179,7 @@
           '<div style="display:grid;gap:12px">' +
             '<div class="cp-info-card"><h3><i class="fa fa-eye"></i> Tầm Nhìn</h3><p style="margin:0;font-size:12.8px;color:#334155">' + esc(pr.vision) + '</p></div>' +
             '<div class="cp-info-card"><h3><i class="fa fa-bullseye"></i> Sứ Mệnh</h3><p style="margin:0;font-size:12.8px;color:#334155">' + esc(pr.mission) + '</p></div>' +
-            '<div class="cp-info-card"><h3>Giấy Chứng Nhận Đăng Ký Doanh Nghiệp</h3><p style="margin:0;font-size:12.5px;color:#334155">Mã số DN: <strong>' + esc(C.mst) + '</strong> · Đăng ký lần đầu ngày <strong>' + esc(pr.regFirst) + '</strong> · Thay đổi lần 2 ngày <strong>' + esc(pr.regSecond) + '</strong> do ' + esc(pr.regIssuer) + ' cấp.</p></div>' +
+            '<div class="cp-info-card"><h3><i class="fa fa-shield"></i> Cam Kết Chính Hãng &amp; Dịch Vụ</h3><p style="margin:0;font-size:12.5px;color:#334155">100% sản phẩm chính hãng (HP, Canon, Brother, Ricoh, Apple...) đầy đủ CO/CQ, hóa đơn VAT, giao lắp tận nơi và bảo hành 12–36 tháng.</p></div>' +
           '</div>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">' +
@@ -1175,26 +1196,6 @@
               bf.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
             '</ul></div>';
           }).join('') +
-        '</div>' +
-      '</div>' +
-
-      '<div class="cp-cap-panel" id="itab-org">' +
-        '<div class="cp-grid-2">' +
-          '<div class="cp-org-tree">' +
-            '<div class="cp-org-node">GIÁM ĐỐC — ' + esc(pr.representative) + '</div>' +
-            '<div class="cp-org-node sub">PHÓ GIÁM ĐỐC</div>' +
-            '<div class="cp-org-row">' +
-              '<div class="cp-org-node leaf">Phòng Đo Kiểm<br><small>QL Chất lượng · QL Kỹ thuật</small></div>' +
-              '<div class="cp-org-node leaf">Phòng Hành Chính</div>' +
-              '<div class="cp-org-node leaf">Phòng Kỹ Thuật<br><small>Khảo sát · Dịch vụ · Lắp đặt bảo dưỡng</small></div>' +
-              '<div class="cp-org-node leaf">Phòng Kế Toán</div>' +
-              '<div class="cp-org-node leaf">Phòng Kế Hoạch<br><small>Tổ Kế hoạch · Tổ Dịch vụ</small></div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="cp-table-wrap"><table class="cp-table"><thead><tr><th>STT</th><th>Chuyên môn nhân sự</th><th>Số lượng</th></tr></thead><tbody>' +
-            pr.staffStats.map(function (s) { return '<tr><td>' + s.stt + '</td><td><strong>' + esc(s.role) + '</strong></td><td><strong>' + esc(s.qty) + '</strong></td></tr>'; }).join('') +
-            '<tr style="background:#eff6ff"><td colspan="2"><strong>Tổng đội ngũ nhân sự chuyên trách</strong></td><td><strong>39 người</strong></td></tr>' +
-          '</tbody></table></div>' +
         '</div>' +
       '</div>' +
 
@@ -1236,11 +1237,11 @@
             return '<tr><td>0' + (idx + 1) + '</td><td><strong>' + esc(pj.name) + '</strong></td><td>' + esc(pj.client) + '</td><td>' + esc(pj.location) + '</td><td><strong>' + esc(pj.scale) + '</strong></td></tr>';
           }).join('') +
         '</tbody></table></div>' +
-        '<div class="cp-info-card"><h3>Đối Tác Viễn Thông &amp; Hạ Tầng Chiến Lược</h3><div style="display:flex;flex-wrap:wrap;gap:8px">' +
-          pr.partners.map(function (pt) {
-            return '<span style="background:#fff;border:1px solid #38bdf8;color:#1e3a8a;padding:6px 14px;border-radius:999px;font-weight:700;font-size:12.5px">' + esc(pt) + '</span>';
-          }).join('') +
-        '</div></div>' +
+      '</div>' +
+
+      '<div class="cp-info-card" style="margin-top:16px">' +
+        '<h3 style="font-size:18px;color:#0f172a;margin:0 0 4px"><i class="fa fa-handshake-o" style="color:#0284c7"></i> Đối Tác Viễn Thông &amp; Hạ Tầng Chiến Lược</h3>' +
+        renderPartnerCardsHTML(pr.partners) +
       '</div>';
 
     $$('.cp-cap-tab', host).forEach(function (btn) {
@@ -1273,78 +1274,265 @@
       return x.category === p.category && x.brand === p.brand && (x.subType || '') === (p.subType || '');
     }).slice(0, 6);
 
-    var lbl = p.specLabels || ['CPU / Chip', 'RAM', 'Lưu trữ', 'Card / Kết nối', 'Màn hình / Chuẩn', 'Hệ điều hành'];
+    var lbl = p.specLabels || ['Bộ VXL / Chip', 'Bộ nhớ RAM', 'Ổ cứng / Lưu trữ', 'Card đồ họa / Kết nối', 'Kích thước màn hình / Chuẩn', 'Hệ điều hành / Bảo hành'];
+    var related = PRODUCTS.filter(function (x) {
+      return x.id !== p.id && (x.category === p.category || x.brand === p.brand);
+    }).slice(0, 6);
+
+    var specRows = [
+      { k: lbl[0] || 'Bộ VXL', v: (p.attrs && (p.attrs.cpuFull || p.attrs.cpu)) || p.brand },
+      { k: lbl[1] || 'Bộ nhớ RAM', v: (p.attrs && (p.attrs.ramFull || p.attrs.ram)) || '' },
+      { k: lbl[2] || 'Ổ cứng / Thông số', v: (p.attrs && (p.attrs.ssdFull || p.attrs.ssd)) || '' },
+      { k: lbl[3] || 'Card màn hình / Kết nối', v: (p.attrs && (p.attrs.gpuFull || p.attrs.gpu)) || '' },
+      { k: lbl[4] || 'Kích thước màn hình', v: (p.attrs && ((p.attrs.resolution || p.attrs.screen || '') + ' ' + (p.attrs.refreshRate || ''))).trim() },
+      { k: 'Cổng giao tiếp & Kết nối', v: (p.attrs && p.attrs.ports) || 'USB Type-A / Type-C / HDMI / LAN / Wi-Fi tốc độ cao' },
+      { k: lbl[5] || 'Hệ điều hành', v: (p.attrs && p.attrs.os) || 'Windows / Đa nền tảng' },
+      { k: 'Thương hiệu & Bảo hành', v: p.brand + ' Chính hãng · ' + (p.warranty || '12 - 36 tháng') + ' (CO/CQ & VAT)' }
+    ].filter(function (r) { return r.v && r.v !== '-' && r.v !== 'Không áp dụng'; });
+
+    var highlightsList = (p.highlights && p.highlights.length) ? p.highlights : [
+      'Sản phẩm chính hãng ' + p.brand + ', nguyên hộp, đầy đủ chứng từ CO/CQ và hóa đơn VAT.',
+      'Hiệu năng ổn định, thiết kế bền bỉ phù hợp cho văn phòng, học tập, đồ họa và doanh nghiệp.',
+      'Giao hàng nhanh 2h nội thành Hà Nội (Số 83 Hào Nam), hỗ trợ kỹ thuật & bảo hành tận nơi.'
+    ];
+
+    var newsItems = [
+      { title: 'Đánh giá ' + p.shortTitle + ' — Thiết kế hiện đại, hiệu năng bền bỉ cho công việc', img: gallery[0], tab: 'features' },
+      { title: 'Hướng dẫn chọn mua thiết bị ' + p.brand + ' chính hãng & tối ưu ngân sách doanh nghiệp', img: gallery[1] || gallery[0], tab: 'features' },
+      { title: 'Chính sách bảo hành & giao lắp siêu tốc 2h tại Châu Phong Tech', img: gallery[2] || gallery[0], tab: 'features' }
+    ];
+
+    var commentsKey = 'cp_cmt_' + p.id;
+    var reviewsKey = 'cp_rev_' + p.id;
+
+    function getStoredList(k, defaults) {
+      try { var d = JSON.parse(localStorage.getItem(k)); return Array.isArray(d) && d.length ? d : defaults; }
+      catch (e) { return defaults; }
+    }
+
+    function renderLowerTabContent(tabKey) {
+      var panel = $('#cp-pd-tab-panel', modal);
+      if (!panel) return;
+      if (tabKey === 'video') {
+        panel.innerHTML =
+          '<div class="cp-pd-editorial">' +
+            '<h3>VIDEO &amp; TRÌNH DIỄN SẢN PHẨM</h3>' +
+            '<p>Xem nhanh bộ ảnh thực tế góc chụp chi tiết của <strong>' + esc(p.name) + '</strong> và đặt lịch trải nghiệm / demo trực tiếp qua Zalo <strong>0972 282 266</strong>.</p>' +
+            '<div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:12px;padding:24px;color:#fff;text-align:center">' +
+              '<img src="' + ROOT + gallery[0] + '" alt="' + esc(p.shortTitle) + '" style="max-height:220px;margin:0 auto 12px;background:#fff;padding:10px;border-radius:10px">' +
+              '<h4 style="color:#fde047;margin:0 0 8px">' + esc(p.shortTitle) + ' — Review &amp; Trên tay thực tế</h4>' +
+              '<p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Kỹ thuật viên Châu Phong Tech sẵn sàng quay video test máy thực tế, gửi ảnh serial/CO-CQ qua Zalo trước khi giao hàng.</p>' +
+              '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-video-camera"></i> Yêu cầu Video Test thực tế qua Zalo ' + C.hotline + '</a>' +
+            '</div>' +
+          '</div>';
+      } else if (tabKey === 'related') {
+        panel.innerHTML =
+          '<div class="cp-pd-editorial">' +
+            '<h3>SẢN PHẨM LIÊN QUAN</h3>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px">' +
+              related.map(function (rp) {
+                return '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;cursor:pointer;background:#fff" data-pd-rel="' + esc(rp.id) + '">' +
+                  '<img src="' + ROOT + rp.image + '" alt="' + esc(rp.shortTitle) + '" style="height:120px;width:100%;object-fit:contain;margin-bottom:8px">' +
+                  '<div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:4px">' + esc(rp.shortTitle || rp.name) + '</div>' +
+                  '<div style="font-size:14px;font-weight:800;color:#d42333">' + money(rp.price) + '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        $$('[data-pd-rel]', panel).forEach(function (card) {
+          card.onclick = function () { window.openCPProductDetail(card.getAttribute('data-pd-rel')); };
+        });
+      } else if (tabKey === 'comments') {
+        var cmts = getStoredList(commentsKey, [
+          { name: 'Anh Minh Quân (Hà Nội)', time: 'Hôm nay', text: 'Sản phẩm ' + p.shortTitle + ' bên Châu Phong Tech có sẵn hàng xuất hóa đơn VAT trong ngày không ạ?', reply: 'Chào anh Quân, Châu Phong Tech đang sẵn hàng ' + p.shortTitle + ', hỗ trợ xuất hóa đơn VAT và giao lắp miễn phí trong 2h tại Hà Nội ạ. Hotline/Zalo: ' + C.hotline + '.' }
+        ]);
+        panel.innerHTML =
+          '<div class="cp-pd-editorial">' +
+            '<h3>BÌNH LUẬN &amp; HỎI ĐÁP NGƯỜI DÙNG</h3>' +
+            '<form id="cp-pd-cmt-form" style="display:grid;gap:8px;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:14px">' +
+              '<input id="cp-cmt-name" required placeholder="Họ và tên của bạn..." style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px">' +
+              '<textarea id="cp-cmt-msg" rows="2" required placeholder="Đặt câu hỏi về cấu hình, bảo hành, giá VAT..." style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px"></textarea>' +
+              '<button type="submit" class="btn-glow-red" style="justify-self:start"><i class="fa fa-paper-plane"></i> Gửi bình luận</button>' +
+            '</form>' +
+            '<div style="display:grid;gap:10px">' +
+              cmts.map(function (c) {
+                return '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px">' +
+                  '<div style="font-size:12.5px;font-weight:800;color:#0f172a">' + esc(c.name) + ' <span style="font-weight:500;color:#64748b">· ' + esc(c.time) + '</span></div>' +
+                  '<p style="margin:4px 0">' + esc(c.text) + '</p>' +
+                  (c.reply ? '<div style="background:#eff6ff;border-left:3px solid #2563eb;padding:8px 10px;font-size:12.5px;color:#1e3a8a;margin-top:6px"><strong>Châu Phong Tech CSKH:</strong> ' + esc(c.reply) + '</div>' : '') +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        $('#cp-pd-cmt-form', panel).onsubmit = function (ev) {
+          ev.preventDefault();
+          var nm = $('#cp-cmt-name', panel).value.trim();
+          var tx = $('#cp-cmt-msg', panel).value.trim();
+          if (!nm || !tx) return;
+          cmts.unshift({ name: nm, time: 'Vừa xong', text: tx, reply: 'Cảm ơn anh/chị ' + nm + '! Chuyên viên Châu Phong Tech đã tiếp nhận câu hỏi và sẽ phản hồi qua Hotline/Zalo ' + C.hotline + '.' });
+          try { localStorage.setItem(commentsKey, JSON.stringify(cmts)); } catch (e) {}
+          renderLowerTabContent('comments');
+        };
+      } else if (tabKey === 'reviews') {
+        var revs = getStoredList(reviewsKey, [
+          { name: 'Công ty TNHH Minh Thành', stars: 5, text: 'Giao hàng đúng hẹn tại Hà Nội, máy nguyên seal có đầy đủ CO/CQ và hóa đơn VAT.' },
+          { name: 'Nguyễn Thu Hà', stars: 5, text: 'Nhân viên Châu Phong Tech tư vấn rất nhiệt tình, cài đặt đầy đủ phần mềm văn phòng.' }
+        ]);
+        panel.innerHTML =
+          '<div class="cp-pd-editorial">' +
+            '<h3>ĐÁNH GIÁ SẢN PHẨM (' + revs.length + ' nhận xét · 5.0/5 ★)</h3>' +
+            '<form id="cp-pd-rev-form" style="display:grid;gap:8px;background:#fffbeb;padding:12px;border-radius:8px;border:1px solid #fde68a;margin-bottom:14px">' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<input id="cp-rev-name" required placeholder="Tên khách hàng..." style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px">' +
+                '<select id="cp-rev-stars" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px"><option value="5">★★★★★ (5 sao - Tuyệt vời)</option><option value="4">★★★★☆ (4 sao - Hài lòng)</option></select>' +
+              '</div>' +
+              '<textarea id="cp-rev-msg" rows="2" required placeholder="Chia sẻ trải nghiệm sử dụng sản phẩm..." style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px"></textarea>' +
+              '<button type="submit" class="btn-glow-red" style="justify-self:start"><i class="fa fa-star"></i> Gửi đánh giá</button>' +
+            '</form>' +
+            '<div style="display:grid;gap:10px">' +
+              revs.map(function (rv) {
+                return '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px">' +
+                  '<div style="display:flex;justify-content:space-between;font-size:12.5px"><strong>' + esc(rv.name) + '</strong><span style="color:#f59e0b;font-weight:800">★★★★★</span></div>' +
+                  '<p style="margin:4px 0 0">' + esc(rv.text) + '</p>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        $('#cp-pd-rev-form', panel).onsubmit = function (ev) {
+          ev.preventDefault();
+          var nm = $('#cp-rev-name', panel).value.trim();
+          var tx = $('#cp-rev-msg', panel).value.trim();
+          if (!nm || !tx) return;
+          revs.unshift({ name: nm, stars: Number($('#cp-rev-stars', panel).value || 5), text: tx });
+          try { localStorage.setItem(reviewsKey, JSON.stringify(revs)); } catch (e) {}
+          renderLowerTabContent('reviews');
+        };
+      } else {
+        panel.innerHTML =
+          '<div class="cp-pd-editorial">' +
+            '<h3>ĐẶC ĐIỂM NỔI BẬT</h3>' +
+            '<p>Tới <strong style="color:#d42333">CHÂU PHONG TECH</strong> an tâm mua sắm các sản phẩm công nghệ <strong>HÀNG CHÍNH HÃNG – GIAO TẬN NƠI!</strong></p>' +
+            '<h4>' + esc(p.name) + ' – Tối ưu trải nghiệm công việc thông minh</h4>' +
+            '<h4>Thiết kế sang trọng, độ bền chuẩn chính hãng ' + esc(p.brand) + '</h4>' +
+            '<p>' + esc(p.description || ('Sản phẩm ' + p.name + ' phân phối chính hãng tại Châu Phong Tech, tối ưu hiệu suất làm việc văn phòng, đồ họa và vận hành doanh nghiệp liên tục với linh kiện cao cấp và chuẩn kết nối hiện đại.')) + '</p>' +
+            '<ul>' + highlightsList.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
+            gallery.slice(0, 3).map(function (src, i) {
+              return '<figure class="cp-pd-ed-figure">' +
+                '<img src="' + ROOT + src + '" alt="' + esc(p.shortTitle) + ' góc chụp ' + (i + 1) + '">' +
+                '<figcaption>Hình ảnh thực tế ' + esc(p.shortTitle) + ' (Góc ' + (i + 1) + ') phân phối bởi Châu Phong Tech</figcaption>' +
+              '</figure>';
+            }).join('') +
+          '</div>';
+      }
+    }
+
     modal.innerHTML =
-      '<div class="cp-master-modal" style="max-width:1120px">' +
+      '<div class="cp-master-modal" style="max-width:1160px;max-height:92vh;display:flex;flex-direction:column">' +
         '<div class="cp-master-head">' +
           '<strong style="font-size:15px;color:#0f172a">' + esc(p.name) + '</strong>' +
           '<button type="button" id="cp-pd-close" style="border:none;background:#e2e8f0;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer">Đóng &times;</button>' +
         '</div>' +
-        '<div class="cp-pd-layout">' +
-          '<div>' +
-            '<div class="cp-pd-main-box"><img id="cp-pd-main-img" src="' + ROOT + gallery[0] + '" alt="' + esc(p.shortTitle) + '"></div>' +
-            '<div class="cp-pd-thumbs">' +
-              gallery.map(function (src, i) {
-                return '<img class="cp-pd-thumb' + (i === 0 ? ' active' : '') + '" data-pd-thumb="' + esc(ROOT + src) + '" src="' + ROOT + src + '" alt="Ảnh ' + (i + 1) + '">';
-              }).join('') +
-            '</div>' +
-          '</div>' +
-          '<div>' +
-            '<div style="font-size:12px;color:#64748b;margin-bottom:4px">Giá Khuyến mãi:</div>' +
-            '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">' +
-              '<span style="font-size:24px;font-weight:800;color:#d42333">' + money(p.price) + '</span>' +
-              (p.oldPrice > p.price ? '<span style="font-size:14px;color:#64748b;text-decoration:line-through">' + money(p.oldPrice) + '</span><span style="color:#d42333;font-weight:800">-' + p.discount + '%</span>' : '') +
-            '</div>' +
-            '<div style="font-size:11.5px;color:#64748b;margin-bottom:8px">[Giá đã có VAT] · Bảo hành: <strong>' + esc(p.warranty) + '</strong> · Lượt xem: ' + p.views + '</div>' +
-            (siblings.length > 1 ? '<div style="font-size:12.5px;font-weight:700;margin-top:8px">Sản phẩm cùng loại / Thương hiệu ' + esc(p.brand) + ':</div>' +
-              '<div class="cp-pd-variants">' +
-                siblings.map(function (sb) {
-                  return '<button type="button" class="cp-pd-var-card' + (sb.id === p.id ? ' active' : '') + '" data-pd-switch="' + sb.id + '">' +
-                    '<div style="font-weight:600;color:#0f172a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(sb.shortTitle) + '</div>' +
-                    '<div class="cp-pd-var-price">' + money(sb.price) + '</div>' +
-                  '</button>';
+        '<div class="cp-pd-scroll-body">' +
+          '<div class="cp-pd-layout">' +
+            '<div>' +
+              '<div class="cp-pd-main-box"><img id="cp-pd-main-img" src="' + ROOT + gallery[0] + '" alt="' + esc(p.shortTitle) + '"></div>' +
+              '<div class="cp-pd-thumbs">' +
+                gallery.map(function (src, i) {
+                  return '<img class="cp-pd-thumb' + (i === 0 ? ' active' : '') + '" data-pd-thumb="' + esc(ROOT + src) + '" src="' + ROOT + src + '" alt="Ảnh ' + (i + 1) + '">';
                 }).join('') +
-              '</div>' : '') +
-            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12.2px;display:grid;gap:4px;margin-bottom:12px">' +
-              '<div><strong>' + esc(lbl[0]) + ':</strong> ' + esc(p.attrs.cpuFull || p.attrs.cpu) + '</div>' +
-              '<div><strong>' + esc(lbl[1]) + ':</strong> ' + esc(p.attrs.ramFull || p.attrs.ram) + '</div>' +
-              '<div><strong>' + esc(lbl[2]) + ':</strong> ' + esc(p.attrs.ssdFull || p.attrs.ssd) + '</div>' +
-              '<div><strong>' + esc(lbl[3]) + ':</strong> ' + esc(p.attrs.gpuFull || p.attrs.gpu) + '</div>' +
-              '<div><strong>' + esc(lbl[4]) + ':</strong> ' + esc((p.attrs.resolution || p.attrs.screen || '') + ' ' + (p.attrs.refreshRate || '')) + '</div>' +
+              '</div>' +
             '</div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-              '<button type="button" class="btn-glow-red" id="cp-pd-add-cart"><i class="fa fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG</button>' +
-              '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="cp-pill-btn"><i class="fa fa-comments"></i> Zalo: ' + C.hotline + '</a>' +
-              '<button type="button" class="cp-btn-cmp" id="cp-pd-cmp" style="padding:8px 12px"><i class="fa fa-plus-circle"></i> So sánh</button>' +
+            '<div>' +
+              '<div style="font-size:12px;color:#64748b;margin-bottom:4px">Giá Khuyến mãi:</div>' +
+              '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">' +
+                '<span style="font-size:24px;font-weight:800;color:#d42333">' + money(p.price) + '</span>' +
+                (p.oldPrice > p.price ? '<span style="font-size:14px;color:#64748b;text-decoration:line-through">' + money(p.oldPrice) + '</span><span style="color:#d42333;font-weight:800">-' + p.discount + '%</span>' : '') +
+              '</div>' +
+              '<div style="font-size:11.5px;color:#64748b;margin-bottom:8px">[Giá đã có VAT] · Bảo hành: <strong>' + esc(p.warranty) + '</strong> · Lượt xem: ' + p.views + '</div>' +
+              (siblings.length > 1 ? '<div style="font-size:12.5px;font-weight:700;margin-top:8px">Sản phẩm cùng loại / Thương hiệu ' + esc(p.brand) + ':</div>' +
+                '<div class="cp-pd-variants">' +
+                  siblings.map(function (sb) {
+                    return '<button type="button" class="cp-pd-var-card' + (sb.id === p.id ? ' active' : '') + '" data-pd-switch="' + sb.id + '">' +
+                      '<div style="font-weight:600;color:#0f172a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(sb.shortTitle) + '</div>' +
+                      '<div class="cp-pd-var-price">' + money(sb.price) + '</div>' +
+                    '</button>';
+                  }).join('') +
+                '</div>' : '') +
+              '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12.2px;display:grid;gap:4px;margin-bottom:12px">' +
+                '<div><strong>' + esc(lbl[0]) + ':</strong> ' + esc(p.attrs.cpuFull || p.attrs.cpu) + '</div>' +
+                '<div><strong>' + esc(lbl[1]) + ':</strong> ' + esc(p.attrs.ramFull || p.attrs.ram) + '</div>' +
+                '<div><strong>' + esc(lbl[2]) + ':</strong> ' + esc(p.attrs.ssdFull || p.attrs.ssd) + '</div>' +
+                '<div><strong>' + esc(lbl[3]) + ':</strong> ' + esc(p.attrs.gpuFull || p.attrs.gpu) + '</div>' +
+                '<div><strong>' + esc(lbl[4]) + ':</strong> ' + esc((p.attrs.resolution || p.attrs.screen || '') + ' ' + (p.attrs.refreshRate || '')) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<button type="button" class="btn-glow-red" id="cp-pd-add-cart"><i class="fa fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG</button>' +
+                '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="cp-pill-btn"><i class="fa fa-comments"></i> Zalo: ' + C.hotline + '</a>' +
+                '<button type="button" class="cp-btn-cmp" id="cp-pd-cmp" style="padding:8px 12px"><i class="fa fa-plus-circle"></i> So sánh</button>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="cp-pd-side-box">' +
+                '<h4>Đang còn hàng tại Châu Phong Tech</h4>' +
+                '<ul>' +
+                  '<li><i class="fa fa-map-marker" style="color:#d42333"></i> ' + esc(C.addressMain) + '</li>' +
+                  '<li><i class="fa fa-phone" style="color:#365899"></i> Hotline / Zalo: <strong>' + C.hotline + '</strong></li>' +
+                  '<li><i class="fa fa-phone-square" style="color:#365899"></i> Điện thoại: ' + C.tel + '</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="cp-pd-side-box">' +
+                '<h4>Châu Phong Tech Cam Kết</h4>' +
+                '<ul>' +
+                  '<li><i class="fa fa-star" style="color:#f59e0b"></i> 100% sản phẩm chính hãng (CO/CQ)</li>' +
+                  '<li><i class="fa fa-star" style="color:#f59e0b"></i> 100% giá cạnh tranh, đầy đủ VAT</li>' +
+                '</ul>' +
+                '<h4 style="margin-top:12px">Chính sách bán hàng &amp; bảo hành</h4>' +
+                '<ul>' +
+                  '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Giao hàng nhanh 2h nội thành Hà Nội</li>' +
+                  '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Bảo hành chính hãng 12 – 36 tháng</li>' +
+                  '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Ưu đãi đặc biệt cho Doanh nghiệp &amp; Dự án</li>' +
+                '</ul>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-          '<div>' +
-            '<div class="cp-pd-side-box">' +
-              '<h4>Đang còn hàng tại Châu Phong Tech</h4>' +
-              '<ul>' +
-                '<li><i class="fa fa-map-marker" style="color:#d42333"></i> ' + esc(C.addressMain) + '</li>' +
-                '<li><i class="fa fa-phone" style="color:#365899"></i> Hotline / Zalo: <strong>' + C.hotline + '</strong></li>' +
-                '<li><i class="fa fa-phone-square" style="color:#365899"></i> Điện thoại: ' + C.tel + '</li>' +
-              '</ul>' +
+          '<div class="cp-pd-lower">' +
+            '<div class="cp-pd-tabs" role="tablist">' +
+              '<button type="button" class="cp-pd-tab active" data-pd-tab="features">Đặc điểm nổi bật</button>' +
+              '<button type="button" class="cp-pd-tab" data-pd-tab="video">Video</button>' +
+              '<button type="button" class="cp-pd-tab" data-pd-tab="related">Sản phẩm liên quan</button>' +
+              '<button type="button" class="cp-pd-tab" data-pd-tab="comments">Bình luận người dùng</button>' +
+              '<button type="button" class="cp-pd-tab" data-pd-tab="reviews">Đánh giá sản phẩm</button>' +
             '</div>' +
-            '<div class="cp-pd-side-box">' +
-              '<h4>Châu Phong Tech Cam Kết</h4>' +
-              '<ul>' +
-                '<li><i class="fa fa-star" style="color:#f59e0b"></i> 100% sản phẩm chính hãng (CO/CQ)</li>' +
-                '<li><i class="fa fa-star" style="color:#f59e0b"></i> 100% giá cạnh tranh, đầy đủ VAT</li>' +
-              '</ul>' +
-              '<h4 style="margin-top:12px">Chính sách bán hàng &amp; bảo hành</h4>' +
-              '<ul>' +
-                '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Giao hàng nhanh 2h nội thành Hà Nội</li>' +
-                '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Bảo hành chính hãng 12 – 36 tháng</li>' +
-                '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Ưu đãi đặc biệt cho Doanh nghiệp &amp; Dự án</li>' +
-              '</ul>' +
+            '<div class="cp-pd-lower-grid">' +
+              '<div id="cp-pd-tab-panel"></div>' +
+              '<aside class="cp-pd-lower-side">' +
+                '<div class="cp-pd-news-card">' +
+                  '<div class="cp-pd-news-head">Tin tức liên quan</div>' +
+                  '<div class="cp-pd-news-list">' +
+                    newsItems.map(function (ni) {
+                      return '<a href="#cp-pd-tab-panel" class="cp-pd-news-item" data-pd-news="' + esc(ni.tab) + '">' +
+                        '<img src="' + ROOT + ni.img + '" alt="Tin tức">' +
+                        '<span><strong>' + esc(ni.title) + '</strong></span>' +
+                      '</a>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<h4 class="cp-pd-spec-heading">Cấu hình ' + esc(p.name) + '</h4>' +
+                  '<table class="cp-pd-spec-table"><tbody>' +
+                    specRows.map(function (row) {
+                      return '<tr><td>' + esc(row.k) + '</td><td>' + esc(row.v) + '</td></tr>';
+                    }).join('') +
+                  '</tbody></table>' +
+                '</div>' +
+              '</aside>' +
             '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
 
     modal.classList.add('open');
+    renderLowerTabContent('features');
     $('#cp-pd-close', modal).onclick = function () { modal.classList.remove('open'); };
     $$('[data-pd-thumb]', modal).forEach(function (th) {
       th.onclick = function () {
@@ -1355,6 +1543,23 @@
     });
     $$('[data-pd-switch]', modal).forEach(function (sw) {
       sw.onclick = function () { window.openCPProductDetail(sw.getAttribute('data-pd-switch')); };
+    });
+    $$('[data-pd-tab]', modal).forEach(function (tb) {
+      tb.onclick = function () {
+        $$('[data-pd-tab]', modal).forEach(function (b) { b.classList.remove('active'); });
+        tb.classList.add('active');
+        renderLowerTabContent(tb.getAttribute('data-pd-tab'));
+      };
+    });
+    $$('[data-pd-news]', modal).forEach(function (nw) {
+      nw.onclick = function (e) {
+        e.preventDefault();
+        var t = nw.getAttribute('data-pd-news') || 'features';
+        $$('[data-pd-tab]', modal).forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-pd-tab') === t); });
+        renderLowerTabContent(t);
+        var tp = $('#cp-pd-tab-panel', modal);
+        if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
     });
     $('#cp-pd-add-cart', modal).onclick = function () { Cart.add(p.id); };
     $('#cp-pd-cmp', modal).onclick = function () { Compare.toggle(p.id); };
