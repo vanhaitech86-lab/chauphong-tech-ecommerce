@@ -49,6 +49,13 @@
     syncBadge: function () { $$('.cp-cart-badge').forEach(function (el) { el.textContent = Cart.count(); }); }
   };
   window.CP_CART_ADD = function (id) { Cart.add(id); };
+  window.CP_SELECT_CATEGORY = function (catId) {
+    state.category = catId || 'all';
+    state.series = 'all';
+    state.subType = 'all';
+    state.page = 1;
+    renderCatalog();
+  };
 
   /* ---------- Compare State ---------- */
   var Compare = {
@@ -121,15 +128,23 @@
       '</li>';
     }).join('');
 
+    var topNavItems =
+      '<a href="' + ROOT + 'index.html#laptop-hp-catalog"><i class="fa fa-laptop"></i> Laptop HP Chính Hãng</a>' +
+      '<a href="' + ROOT + 'pages/gioi-thieu.html"><i class="fa fa-building-o"></i> Giới Thiệu Công Ty</a>' +
+      '<a href="' + ROOT + 'pages/gioi-thieu.html#warranty"><i class="fa fa-shield"></i> Chính Sách Bảo Hành</a>' +
+      '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener"><i class="fa fa-comments"></i> Zalo Tư Vấn: ' + C.hotline + '</a>' +
+      '<a href="' + ROOT + 'pages/contact.html"><i class="fa fa-map-marker"></i> Số 83 Hào Nam, Hà Nội</a>' +
+      '<a href="' + ROOT + 'index.html#cp-deals-showcase" style="color:#fde047;font-weight:700"><i class="fa fa-bolt"></i> DEAL SỐC GIỜ VÀNG GIẢM TỚI 42%</a>' +
+      '<a href="' + ROOT + 'index.html#laptop-hp-catalog" style="color:#fed7aa;font-weight:700"><i class="fa fa-gift"></i> Đặc Quyền Sinh Viên · Ưu Đãi Laptop Tới 1.500.000đ</a>';
+
     host.innerHTML =
       '<div class="cp-topbar">' +
         '<div class="container cp-topbar-inner">' +
-          '<div class="cp-top-links">' +
-            '<a href="' + ROOT + 'index.html#laptop-hp-catalog"><i class="fa fa-laptop"></i> Laptop HP Chính Hãng</a>' +
-            '<a href="' + ROOT + 'pages/gioi-thieu.html"><i class="fa fa-building-o"></i> Giới Thiệu Công Ty</a>' +
-            '<a href="' + ROOT + 'pages/gioi-thieu.html#warranty"><i class="fa fa-shield"></i> Chính Sách Bảo Hành</a>' +
-            '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener"><i class="fa fa-comments"></i> Zalo Tư Vấn: ' + C.hotline + '</a>' +
-            '<a href="' + ROOT + 'pages/contact.html"><i class="fa fa-map-marker"></i> Số 83 Hào Nam, Hà Nội</a>' +
+          '<div class="cp-top-marquee-wrap">' +
+            '<div class="cp-top-marquee-track">' +
+              '<div class="cp-top-links">' + topNavItems + '</div>' +
+              '<div class="cp-top-links" aria-hidden="true">' + topNavItems + '</div>' +
+            '</div>' +
           '</div>' +
           '<div class="cp-top-right">' +
             '<span>MST: <strong>' + C.mst + '</strong></span>' +
@@ -1345,6 +1360,108 @@
     $('#cp-pd-cmp', modal).onclick = function () { Compare.toggle(p.id); };
   };
 
+  /* ---------- Promo Carousels + Moving Shock Deals Strip ---------- */
+  function initCarousel(boxId, intervalMs) {
+    var box = document.getElementById(boxId);
+    if (!box) return;
+    var track = box.querySelector('.cp-carousel-track');
+    var slides = box.querySelectorAll('.cp-carousel-slide');
+    var prevBtn = box.querySelector('.cp-car-arrow.prev');
+    var nextBtn = box.querySelector('.cp-car-arrow.next');
+    var dotsHost = box.querySelector('.cp-car-dots');
+    if (!track || !slides.length) return;
+
+    var idx = 0;
+    var timer = null;
+
+    if (dotsHost) {
+      dotsHost.innerHTML = Array.prototype.map.call(slides, function (_, i) {
+        return '<button type="button" aria-label="Slide ' + (i + 1) + '"' + (i === 0 ? ' class="active"' : '') + '></button>';
+      }).join('');
+    }
+    var dots = dotsHost ? dotsHost.querySelectorAll('button') : [];
+
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('active', i === idx);
+      }
+    }
+    function start() {
+      stop();
+      timer = setInterval(function () { go(idx + 1); }, intervalMs || 4800);
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    if (prevBtn) prevBtn.onclick = function () { go(idx - 1); start(); };
+    if (nextBtn) nextBtn.onclick = function () { go(idx + 1); start(); };
+    for (var d = 0; d < dots.length; d++) {
+      (function (i) { dots[i].onclick = function () { go(i); start(); }; })(d);
+    }
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    go(0);
+    start();
+  }
+
+  function initPromoCarouselsAndDeals() {
+    initCarousel('cp-left-carousel', 4800);
+    initCarousel('cp-right-carousel', 5600);
+
+    var hEl = $('#cp-cd-h');
+    var mEl = $('#cp-cd-m');
+    var sEl = $('#cp-cd-s');
+    if (hEl && mEl && sEl) {
+      var remaining = (4 * 3600) + (38 * 60) + 25;
+      var tick = function () {
+        var h = Math.floor(remaining / 3600);
+        var m = Math.floor((remaining % 3600) / 60);
+        var s = remaining % 60;
+        hEl.textContent = (h < 10 ? '0' : '') + h;
+        mEl.textContent = (m < 10 ? '0' : '') + m;
+        sEl.textContent = (s < 10 ? '0' : '') + s;
+        remaining = remaining > 0 ? remaining - 1 : (4 * 3600) + (38 * 60) + 25;
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    var dealsTrack = $('#cp-deals-track');
+    if (dealsTrack && PRODUCTS.length) {
+      var topDeals = PRODUCTS.filter(function (p) {
+        return p.price > 0 && p.discount > 0 && p.image;
+      }).sort(function (a, b) {
+        return (b.discount - a.discount) || (b.views - a.views);
+      }).slice(0, 10);
+
+      var renderCards = function (list) {
+        return list.map(function (p, i) {
+          var soldPct = 42 + ((i * 11) % 50);
+          return '<article class="cp-deal-mini-card" data-deal-id="' + esc(p.id) + '" title="' + esc(p.name) + '">' +
+            '<span class="cp-deal-pct-badge">-' + p.discount + '%</span>' +
+            '<img src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '" loading="lazy">' +
+            '<div class="cp-deal-mini-title">' + esc(p.shortTitle || p.name) + '</div>' +
+            '<div class="cp-deal-mini-price">' + money(p.price) + '</div>' +
+            (p.oldPrice > p.price ? '<div class="cp-deal-mini-old">' + money(p.oldPrice) + '</div>' : '') +
+            '<div class="cp-deal-progress"><div class="cp-deal-progress-bar" style="width:' + soldPct + '%"></div><span>Đã bán ' + soldPct + '% suất ưu đãi</span></div>' +
+          '</article>';
+        }).join('');
+      };
+
+      var htmlSet = renderCards(topDeals);
+      dealsTrack.innerHTML = htmlSet + htmlSet;
+
+      $$('[data-deal-id]', dealsTrack).forEach(function (card) {
+        card.onclick = function () {
+          window.openCPProductDetail(card.getAttribute('data-deal-id'));
+        };
+      });
+    }
+  }
+
   /* ---------- SEO Editorial Expand Toggle ---------- */
   function bindSEOToggle() {
     var btn = $('#cp-seo-toggle');
@@ -1369,6 +1486,7 @@
     renderHeader();
     renderFooter();
     renderCompanyIntro();
+    initPromoCarouselsAndDeals();
     renderCatalog();
     bindSEOToggle();
 

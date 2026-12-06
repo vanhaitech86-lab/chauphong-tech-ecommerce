@@ -53,7 +53,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ==========================================================================
-   1. HEADER 3 TẦNG + STICKY SCROLL (Phúc Anh Style + Modern 3D)
+   1. HEADER 3 TẦNG + STICKY SCROLL (Châu Phong Tech)
    ========================================================================== */
 .cp-topbar {
   background: var(--cp-blue);
@@ -68,31 +68,55 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   padding: 6px 0;
-  flex-wrap: wrap;
+}
+.cp-top-marquee-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+.cp-top-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: cpTopMarquee 26s linear infinite;
+}
+.cp-top-marquee-wrap:hover .cp-top-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes cpTopMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 .cp-top-links {
   display: flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 22px;
+  flex-shrink: 0;
 }
 .cp-top-links a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: rgba(255,255,255,0.92);
+  gap: 6px;
+  color: rgba(255,255,255,0.95);
   transition: color 0.18s;
   white-space: nowrap;
+  font-weight: 500;
 }
-.cp-top-links a i { color: #fde047; font-size: 12px; }
+.cp-top-links a i { color: #fde047; font-size: 12.5px; }
 .cp-top-links a:hover { color: #fde047; }
 .cp-top-right {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-weight: 500;
+  gap: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .cp-top-right a:hover { text-decoration: underline; color: #fde047; }
 
@@ -473,26 +497,352 @@ img { max-width: 100%; display: block; }
 .cp-crumb a:hover { color: var(--cp-blue); }
 .cp-crumb .active { color: var(--cp-red); font-weight: 600; }
 
-/* Dual Category Banners (~60/40 Split with Real Product Photos) */
+/* Dual Category Promo & Warranty Carousels (Matching Image 2 60/40 Split) */
 .cp-dual-banners {
   display: grid;
-  grid-template-columns: 1.48fr 1fr;
-  gap: 14px;
-  margin-bottom: 16px;
+  grid-template-columns: 1.52fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
 }
-.cp-hero-card {
+.cp-carousel-box {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #0284c7 100%);
-  color: #fff;
-  min-height: 290px;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  padding: 24px 26px;
-  gap: 16px;
   box-shadow: var(--cp-shadow-md);
+  min-height: 295px;
+  background: #fff;
+}
+.cp-carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(.22,.61,.36,1);
+}
+.cp-carousel-slide {
+  min-width: 100%;
+  min-height: 295px;
+  box-sizing: border-box;
+  position: relative;
+}
+.cp-car-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 44px;
+  border: none;
+  background: rgba(15, 23, 42, 0.28);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s;
+}
+.cp-car-arrow:hover { background: rgba(15, 23, 42, 0.65); }
+.cp-car-arrow.prev { left: 0; border-radius: 0 8px 8px 0; }
+.cp-car-arrow.next { right: 0; border-radius: 8px 0 0 8px; }
+.cp-car-dots {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 6;
+}
+.cp-car-dots button {
+  width: 9px; height: 9px; border-radius: 999px; border: none;
+  background: rgba(255,255,255,0.55); cursor: pointer; padding: 0; transition: all 0.2s;
+}
+.cp-car-dots button.active { width: 24px; background: #ed1b24; }
+
+/* Slide 1 Left: Festive Student & Laptop Promo (Warm Gold / Red Gift Style) */
+.cp-slide-festive {
+  background: linear-gradient(135deg, #fff5dc 0%, #fde68a 42%, #fed7aa 100%);
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 14px;
+  color: #7f1d1d;
+}
+.cp-promo-date-tag {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: #991b1b;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cp-festive-title {
+  margin: 4px 0 6px;
+  font-size: 24px;
+  font-weight: 900;
+  color: #991b1b;
+  text-shadow: 0 2px 0 #fff;
+  line-height: 1.15;
+}
+.cp-festive-sub {
+  display: inline-block;
+  background: #dc2626;
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+.cp-festive-price-box {
+  background: linear-gradient(180deg, #ef4444, #b91c1c);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  border: 2px solid #fde047;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35);
+  margin-bottom: 10px;
+  text-align: center;
+}
+.cp-festive-price-box small { display: block; font-size: 11px; color: #fef08a; }
+.cp-festive-price-box strong { font-size: 27px; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
+.cp-podium-showcase {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+.cp-podium-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 12px 24px rgba(127, 29, 29, 0.18);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+.cp-podium-item:hover { transform: translateY(-5px); }
+.cp-podium-item img { width: 115px; height: 88px; object-fit: contain; }
+.cp-podium-item.main img { width: 145px; height: 112px; }
+.cp-podium-item span { display: block; font-size: 10.5px; font-weight: 700; color: #991b1b; margin-top: 3px; }
+
+/* Slide 2 & 3 Left: Shock Deals & Office Equipment Promo */
+.cp-slide-shock {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 48%, #1e3a8a 100%);
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+.cp-slide-office {
+  background: linear-gradient(135deg, #0f172a 0%, #1e40af 55%, #0284c7 100%);
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+
+/* Right Banner Slide 1: BẢO HÀNH CHÂU PHONG TECH (Matching Image 2 Right) */
+.cp-slide-warranty {
+  background: linear-gradient(125deg, #b91c1c 0%, #b91c1c 18%, #ffffff 18.5%, #ffffff 82%, #1e3a8a 82.5%, #1e3a8a 100%);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #0f172a;
+}
+.cp-warr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cp-warr-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #b91c1c;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+.cp-warr-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.cp-warr-pillar {
+  text-align: center;
+  background: rgba(255,255,255,0.92);
+  border-radius: 10px;
+  padding: 8px 5px;
+  border: 1px solid #e2e8f0;
+}
+.cp-warr-icon {
+  width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 6px;
+  display: grid; place-items: center; color: #fff; font-size: 17px;
+}
+.cp-warr-icon.red { background: #dc2626; }
+.cp-warr-icon.blue { background: #1e3a8a; }
+.cp-warr-pillar strong { display: block; font-size: 11px; color: #0f172a; }
+.cp-warr-pillar small { display: block; font-size: 10px; color: #475569; line-height: 1.25; margin-top: 2px; }
+.cp-warr-hotline-pill {
+  align-self: center;
+  background: #fff;
+  border: 2px solid #dc2626;
+  border-radius: 999px;
+  padding: 5px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #dc2626;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.18);
+}
+
+/* 🔥 DEAL SỐC GIỜ VÀNG — KHUYẾN MẠI HOT MOVING STRIP */
+.cp-deals-showcase {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 55%, #eff6ff 100%);
+  border: 2px solid #ef4444;
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--cp-shadow-md);
+}
+.cp-deals-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.cp-deals-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: #dc2626;
+  text-transform: uppercase;
+}
+.cp-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.cp-cd-box {
+  background: #1e293b;
+  color: #fde047;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-weight: 800;
+  min-width: 28px;
+  text-align: center;
+}
+.cp-deals-viewport {
+  overflow: hidden;
+  position: relative;
+}
+.cp-deals-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: cpDealsScroll 34s linear infinite;
+}
+.cp-deals-viewport:hover .cp-deals-track {
+  animation-play-state: paused;
+}
+@keyframes cpDealsScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.cp-deal-mini-card {
+  width: 222px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cp-deal-mini-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.16);
+  border-color: #ef4444;
+}
+.cp-deal-pct-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fde047;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.cp-deal-mini-card img {
+  height: 115px;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.cp-deal-mini-title {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #0f172a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 34px;
+  margin-bottom: 6px;
+}
+.cp-deal-mini-price { font-size: 15.5px; font-weight: 900; color: #dc2626; }
+.cp-deal-mini-old { font-size: 11.5px; color: #64748b; text-decoration: line-through; }
+.cp-deal-progress {
+  margin-top: 6px;
+  background: rgba(153, 27, 27, 0.42);
+  border-radius: 999px;
+  height: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.cp-deal-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #dc2626);
+  border-radius: 999px;
+}
+.cp-deal-progress span {
+  position: absolute;
+  inset: 0;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+}
+@media (max-width: 960px) {
+  .cp-slide-festive, .cp-slide-shock, .cp-slide-office { grid-template-columns: 1fr; text-align: center; }
+  .cp-warr-pillars { grid-template-columns: repeat(2, 1fr); }
 }
 .cp-hero-content { position: relative; z-index: 2; }
 .cp-hero-kicker {

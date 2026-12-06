@@ -93,45 +93,170 @@
       <span class="active">HP &amp; 16 Danh mục Thiết bị Công nghệ</span>
     </nav>
 
-    <!-- Dual Category Banners + Real Product Hero Showcase -->
-    <section class="cp-dual-banners" aria-label="Banner nổi bật">
-      <div class="cp-hero-card">
-        <div class="cp-hero-content">
-          <span class="cp-hero-kicker"><i class="fa fa-check-circle"></i> CHÂU PHONG TECH · HÀNG CHÍNH HÃNG CO/CQ</span>
-          <h1 class="cp-hero-title">LAPTOP <span>HP CHÍNH HÃNG</span> &amp; SIÊU THỊ THIẾT BỊ CÔNG NGHỆ</h1>
-          <p class="cp-hero-desc">Đầy đủ 16 nhóm sản phẩm: Laptop HP (OmniBook AI, EliteBook, ProBook, Victus, Omen, ZBook), Apple, PC AI, PC Gaming, 92 Máy In, 92 Máy Photocopy, 54 Máy Scan Ricoh/Canon — Đầy đủ CO/CQ, Hóa đơn VAT.</p>
-          <div class="cp-hero-btns">
-            <a href="#laptop-hp-catalog" class="btn-glow-red"><i class="fa fa-laptop"></i> Khám phá sản phẩm</a>
-            <a href="pages/contact.html" class="btn-glass"><i class="fa fa-phone"></i> Liên hệ: 0972 282 266</a>
+    <!-- Dual Promo & Warranty Carousels (60/40 Split + Auto-Slide) -->
+    <section class="cp-dual-banners" aria-label="Chương trình khuyến mại &amp; Bảo hành Châu Phong Tech">
+      <!-- Left Carousel (60%) -->
+      <div class="cp-carousel-box" id="cp-left-carousel">
+        <div class="cp-carousel-track">
+          <!-- Slide 1: Đặc quyền sinh viên / Săn Laptop ưu đãi -->
+          <div class="cp-carousel-slide cp-slide-festive">
+            <span class="cp-promo-date-tag"><i class="fa fa-calendar"></i> 01.12 - 31.12.2026</span>
+            <div>
+              <img src="img/logo-chauphong.svg" alt="Châu Phong Tech" style="height:28px;margin-bottom:6px;background:rgba(255,255,255,0.92);padding:3px 8px;border-radius:6px">
+              <h2 class="cp-festive-title">ĐẶC QUYỀN SINH VIÊN · SĂN LAPTOP ƯU ĐÃI</h2>
+              <span class="cp-festive-sub">*Áp dụng cho Học sinh - Sinh viên &amp; Doanh nghiệp</span>
+              <div class="cp-festive-price-box">
+                <small>Ưu đãi lớn giảm tới</small>
+                <strong>1.500.000đ</strong>
+              </div>
+              <a href="#laptop-hp-catalog" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-laptop"></i> Săn Deal Laptop Ngay</a>
+            </div>
+            <div class="cp-podium-showcase">
+              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-01')">
+                <img src="img/products/real/cp-hp-01-1.jpg" alt="HP Gaming Victus 15">
+                <span>Victus 15 AI</span>
+              </div>
+              <div class="cp-podium-item main" onclick="window.openCPProductDetail('CP-HP-04')">
+                <img src="img/products/real/cp-hp-04-1.jpg" alt="HP OmniBook 5 AI 16">
+                <span>OmniBook 5 AI</span>
+              </div>
+              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-11')">
+                <img src="img/products/real/cp-hp-11-1.jpg" alt="HP ProBook 440 G11">
+                <span>ProBook 440</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Deal Giờ Vàng giảm sốc tới 42% -->
+          <div class="cp-carousel-slide cp-slide-shock">
+            <div>
+              <span class="cp-hero-kicker"><i class="fa fa-bolt"></i> DEAL GIỜ VÀNG · SỐ LƯỢNG CÓ HẠN</span>
+              <h2 style="margin:6px 0 8px;font-size:23px;font-weight:900;line-height:1.2;color:#fff">SIÊU SALE CÔNG NGHỆ · GIẢM SỐC ĐẾN <span style="color:#fde047">42%</span></h2>
+              <p style="margin:0 0 12px;font-size:13px;color:rgba(255,255,255,0.92)">Laptop HP chính hãng, PC AI Workstation, Màn hình đồ họa — Giao nhanh 2h nội thành Hà Nội, xuất hóa đơn VAT đầy đủ.</p>
+              <a href="#cp-deals-showcase" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-fire"></i> Xem Deal Sốc Giờ Vàng</a>
+            </div>
+            <div class="cp-podium-showcase">
+              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-02')">
+                <img src="img/products/real/cp-hp-02-1.jpg" alt="HP Laptop">
+                <span style="color:#dc2626">Giảm tới 28%</span>
+              </div>
+              <div class="cp-podium-item main" onclick="window.openCPProductDetail('CP-HP-05')">
+                <img src="img/products/real/cp-hp-05-1.jpg" alt="HP EliteBook">
+                <span style="color:#dc2626">HOT Deal AI</span>
+              </div>
+              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-03')">
+                <img src="img/products/real/cp-hp-03-1.jpg" alt="HP Pavilion">
+                <span style="color:#dc2626">Giá cực sốc</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Xả kho Máy in, Photocopy & Scan Ricoh -->
+          <div class="cp-carousel-slide cp-slide-office">
+            <div>
+              <span class="cp-hero-kicker"><i class="fa fa-print"></i> THIẾT BỊ VĂN PHÒNG CHÍNH HÃNG CO/CQ</span>
+              <h2 style="margin:6px 0 8px;font-size:22px;font-weight:900;line-height:1.2;color:#fff">XẢ KHO 92 MÁY IN · 92 PHOTOCOPY · 54 MÁY SCAN RICOH</h2>
+              <p style="margin:0 0 12px;font-size:13px;color:rgba(255,255,255,0.9)">HP, Canon, Brother, Epson, Ricoh, Fujifilm, Kyocera — Lắp đặt tận nơi, hóa đơn VAT đầy đủ cho doanh nghiệp &amp; cơ quan.</p>
+              <a href="#laptop-hp-catalog" class="btn-glow-red" onclick="window.CP_SELECT_CATEGORY && window.CP_SELECT_CATEGORY('thiet-bi-van-phong')" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-cubes"></i> Khám Phá Thiết Bị Văn Phòng</a>
+            </div>
+            <div class="cp-podium-showcase">
+              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-AI-01')">
+                <img src="img/products/real/cp-ai-01-1.jpg" alt="PC AI Trạm làm việc">
+                <span style="color:#1e40af">PC AI Doanh nghiệp</span>
+              </div>
+              <div class="cp-podium-item main" onclick="window.openCPProductDetail('CP-VP-01')">
+                <img src="img/products/real/cp-vp-01-1.jpg" alt="Máy in &amp; Scan Văn Phòng">
+                <span style="color:#1e40af">Máy In - Scan Pro</span>
+              </div>
+              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-SRV-01')">
+                <img src="img/products/real/cp-srv-01-1.jpg" alt="Server HPE Chính Hãng">
+                <span style="color:#1e40af">Server &amp; Lưu trữ</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="cp-hero-visual">
-          <img class="cp-hero-photo" src="img/products/real/cp-hp-04-1.jpg" alt="Laptop HP OmniBook 5 AI 16 Chính Hãng" onclick="window.openCPProductDetail('CP-HP-04')">
-          <button type="button" class="cp-hero-caption-pill" onclick="window.openCPProductDetail('CP-HP-04')">
-            <i class="fa fa-search-plus"></i> HP OmniBook 5 AI 16 · Xem chi tiết &amp; bộ ảnh thật
-          </button>
-        </div>
+        <button type="button" class="cp-car-arrow prev" aria-label="Slide trước">&#8249;</button>
+        <button type="button" class="cp-car-arrow next" aria-label="Slide tiếp">&#8250;</button>
+        <div class="cp-car-dots" aria-label="Điều hướng banner trái"></div>
       </div>
 
-      <aside class="cp-side-promo-card" aria-label="Chính sách bán hàng Châu Phong Tech">
-        <div>
-          <span class="cp-hero-kicker" style="margin-bottom:8px"><i class="fa fa-shield"></i> CHÍNH SÁCH BÁN HÀNG CHÍNH HÃNG</span>
-          <h2 style="margin:0;font-size:18px;line-height:1.3">CÔNG TY TNHH CÔNG NGHỆ &amp; THƯƠNG MẠI CHÂU PHONG</h2>
-          <ul class="cp-side-promo-list">
-            <li><i class="fa fa-check-circle"></i> Xuất hóa đơn VAT · MST: <strong>0110692219</strong></li>
-            <li><i class="fa fa-check-circle"></i> Hàng chính hãng 100%, nguyên seal, đầy đủ CO/CQ</li>
-            <li><i class="fa fa-check-circle"></i> Bảo hành chính hãng 12 - 36 tháng tận nơi</li>
-            <li><i class="fa fa-check-circle"></i> Miễn phí giao lắp nội thành Hà Nội (83 Hào Nam)</li>
-          </ul>
-        </div>
-        <div class="cp-side-contact-strip">
-          <div>
-            <div style="font-size:11px;opacity:.88">Hotline / Zalo Tư Vấn 24/7</div>
-            <div style="font-size:18px;font-weight:800;color:#fde047">0972 282 266</div>
+      <!-- Right Carousel (40%) -->
+      <div class="cp-carousel-box" id="cp-right-carousel">
+        <div class="cp-carousel-track">
+          <!-- Slide 1 Right: BẢO HÀNH CHÂU PHONG TECH -->
+          <div class="cp-carousel-slide cp-slide-warranty">
+            <div class="cp-warr-header">
+              <img src="img/logo-chauphong.svg" alt="Châu Phong Tech" style="height:26px;background:#fff;padding:2px 8px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.12)">
+              <h2 class="cp-warr-title"><i class="fa fa-shield" style="color:#1e3a8a;margin-right:6px"></i>BẢO HÀNH</h2>
+            </div>
+            <div class="cp-warr-pillars">
+              <div class="cp-warr-pillar">
+                <div class="cp-warr-icon red"><i class="fa fa-clock-o"></i></div>
+                <strong>NHANH CHÓNG</strong>
+                <small>Xử lý nhanh, tiết kiệm thời gian</small>
+              </div>
+              <div class="cp-warr-pillar">
+                <div class="cp-warr-icon blue"><i class="fa fa-shield"></i></div>
+                <strong>UY TÍN</strong>
+                <small>Linh kiện chính hãng, bảo hành minh bạch</small>
+              </div>
+              <div class="cp-warr-pillar">
+                <div class="cp-warr-icon red"><i class="fa fa-wrench"></i></div>
+                <strong>CHUYÊN NGHIỆP</strong>
+                <small>Kỹ thuật viên giàu kinh nghiệm, quy trình chuẩn</small>
+              </div>
+              <div class="cp-warr-pillar">
+                <div class="cp-warr-icon blue"><i class="fa fa-heart"></i></div>
+                <strong>TẬN TÂM</strong>
+                <small>Hỗ trợ tận tình, chăm sóc chu đáo</small>
+              </div>
+            </div>
+            <a href="tel:0972282266" class="cp-warr-hotline-pill">
+              <i class="fa fa-phone-square"></i> HOTLINE: 0972 282 266
+            </a>
           </div>
-          <a href="https://zalo.me/0972282266" target="_blank" rel="noopener" class="btn-glow-red"><i class="fa fa-comments"></i> Chat Zalo</a>
+
+          <!-- Slide 2 Right: Cam kết Châu Phong Tech & Hóa đơn VAT -->
+          <div class="cp-carousel-slide cp-side-promo-card" style="min-height:295px">
+            <div>
+              <span class="cp-hero-kicker" style="margin-bottom:8px"><i class="fa fa-building"></i> CHÍNH SÁCH DOANH NGHIỆP &amp; DỰ ÁN</span>
+              <h2 style="margin:0;font-size:17px;line-height:1.3">CÔNG TY TNHH CÔNG NGHỆ &amp; THƯƠNG MẠI CHÂU PHONG</h2>
+              <ul class="cp-side-promo-list">
+                <li><i class="fa fa-check-circle"></i> Xuất hóa đơn VAT · MST: <strong>0110692219</strong></li>
+                <li><i class="fa fa-check-circle"></i> Hàng chính hãng 100%, nguyên seal, đầy đủ CO/CQ</li>
+                <li><i class="fa fa-check-circle"></i> Giao lắp tận nơi tại Hà Nội (Số 83 Hào Nam)</li>
+                <li><i class="fa fa-check-circle"></i> Báo giá dự án &amp; tư vấn cấu hình 24/7</li>
+              </ul>
+            </div>
+            <div class="cp-side-contact-strip">
+              <div>
+                <div style="font-size:11px;opacity:.88">Hotline / Zalo Tư Vấn 24/7</div>
+                <div style="font-size:17px;font-weight:800;color:#fde047">0972 282 266</div>
+              </div>
+              <a href="https://zalo.me/0972282266" target="_blank" rel="noopener" class="btn-glow-red"><i class="fa fa-comments"></i> Chat Zalo</a>
+            </div>
+          </div>
         </div>
-      </aside>
+        <button type="button" class="cp-car-arrow prev" aria-label="Chính sách trước">&#8249;</button>
+        <button type="button" class="cp-car-arrow next" aria-label="Chính sách tiếp">&#8250;</button>
+        <div class="cp-car-dots" aria-label="Điều hướng banner phải"></div>
+      </div>
+    </section>
+
+    <!-- Moving Shock Deals & Hot Promotions Marquee Strip -->
+    <section class="cp-deals-showcase" id="cp-deals-showcase" aria-label="Deal sốc giờ vàng khuyến mại hot">
+      <div class="cp-deals-head">
+        <h2 class="cp-deals-title"><i class="fa fa-fire"></i> DEAL SỐC GIỜ VÀNG — KHUYẾN MẠI HOT</h2>
+        <div class="cp-countdown">
+          <span>Kết thúc sau:</span>
+          <span class="cp-cd-box" id="cp-cd-h">04</span>:
+          <span class="cp-cd-box" id="cp-cd-m">38</span>:
+          <span class="cp-cd-box" id="cp-cd-s">25</span>
+        </div>
+      </div>
+      <div class="cp-deals-viewport">
+        <div class="cp-deals-track" id="cp-deals-track"></div>
+      </div>
     </section>
 
     <!-- Dải 16 Danh mục sản phẩm nhanh + Bộ lọc đa chiều + Lưới sản phẩm 5 cột -->
