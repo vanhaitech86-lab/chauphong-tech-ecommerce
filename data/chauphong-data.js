@@ -442,6 +442,31 @@ window.CP_CATEGORIES = [
       ]},
       { title: 'Nhà thông minh SmartHome', items: [{ label: 'Khóa cửa thông minh & Cảm biến an ninh', cat: 'camera-smarthome' }] }
     ]
+  },
+  {
+    id: 'giai-phap-chau-phong',
+    name: 'Phần mềm, Bản đồ 3D & Thiết bị Đo kiểm RF (Châu Phong)',
+    shortName: 'Sản phẩm & Giải pháp Châu Phong (14 SP · Ảnh thực tế)',
+    icon: 'fa-signal',
+    badge: '14 SP',
+    columns: [
+      { title: 'Phần mềm & Hệ thống Tích hợp', badge: 'HOT', items: [
+        { label: 'SOFTSIMULATOR™ — Mô phỏng Windows', cat: 'giai-phap-chau-phong' },
+        { label: 'TRAINWARE™ — Hệ thống LMS Từ xa', cat: 'giai-phap-chau-phong' },
+        { label: 'ILCBUILDER — Biên soạn SCORM', cat: 'giai-phap-chau-phong' },
+        { label: 'Bộ PM Doanh nghiệp & Chính phủ điện tử', cat: 'giai-phap-chau-phong' },
+        { label: 'S2NETBOX — An ninh IP Camera Tích hợp', cat: 'giai-phap-chau-phong' },
+        { label: 'VIETSPEECH — IP Call Centre Asterisk', cat: 'giai-phap-chau-phong' }
+      ]},
+      { title: 'Bản đồ 3D & Thiết bị Đo kiểm Viễn thông', badge: 'NEW', items: [
+        { label: 'Dữ liệu Bản đồ Số 3D (DTM / DEM / Clutter 2m)', cat: 'giai-phap-chau-phong' },
+        { label: 'Quy hoạch Mạng RF (Asset / Atoll / Pathloss)', cat: 'giai-phap-chau-phong' },
+        { label: 'TEMS Investigation & Drive Test Tối ưu', cat: 'giai-phap-chau-phong' },
+        { label: 'Nemo Outdoor & Phân tích KPI', cat: 'giai-phap-chau-phong' },
+        { label: 'LINE TEST SYSTEM (LTS) & NMS PRO SYSTEM', cat: 'giai-phap-chau-phong' },
+        { label: 'HST 3000 / Agilent 37907A / TS-EMF / Megger', cat: 'giai-phap-chau-phong' }
+      ]}
+    ]
   }
 ];
 

@@ -585,7 +585,7 @@
 
   function getFilteredProducts() {
     var list = PRODUCTS.filter(function (p) {
-      if (state.category !== 'all' && p.category !== state.category) return false;
+      if (state.category !== 'all' && p.category !== state.category && (!p.extraCategories || p.extraCategories.indexOf(state.category) === -1)) return false;
       if (state.subType !== 'all' && p.subType !== state.subType) return false;
       if (state.series !== 'all' && p.series !== state.series) return false;
       if (state.need) {
@@ -800,6 +800,66 @@
     });
   }
 
+  function buildProductCardHTML(p, headerHtml) {
+    var badgeCls = p.badgeType === 'new' ? 'new' : 'hot';
+    var lbl = p.specLabels || ['CPU/Chip', 'RAM', 'Lưu trữ', 'Đồ họa/Cổng', 'Màn/Chuẩn', 'OS'];
+    var lastSpecVal = (p.specLabels && p.attrs && p.attrs.touch) ? p.attrs.touch : ((p.attrs && p.attrs.os) || 'Windows / Web');
+    return (headerHtml || '') + '<article class="cp-p-card" data-pid="' + p.id + '">' +
+      '<span class="cp-p-top-badge ' + badgeCls + '">' + esc(p.badge) + '</span>' +
+      '<a class="cp-p-img-wrap" href="#" data-view-detail="' + p.id + '">' +
+        '<img loading="lazy" src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '">' +
+      '</a>' +
+      '<div class="cp-p-promo-strip"><i class="fa fa-fire"></i> ' + esc(p.promoTag) + '</div>' +
+      '<h3 class="cp-p-title"><a href="#" data-view-detail="' + p.id + '">' + esc(p.name) + '</a></h3>' +
+      '<div class="cp-p-price-block">' +
+        '<div class="cp-p-price">' + money(p.price) + '</div>' +
+        '<div class="cp-p-old-row">' +
+          (p.oldPrice > p.price ? '<span class="cp-p-old">' + money(p.oldPrice) + '</span><span class="cp-p-discount">Giảm ' + p.discount + '%</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="cp-p-specs">' +
+        '<div><strong>' + esc(lbl[0]) + ':</strong> ' + esc(p.attrs.cpu) + '</div>' +
+        '<div><strong>' + esc(lbl[1]) + ':</strong> ' + esc(p.attrs.ram) + '</div>' +
+        '<div><strong>' + esc(lbl[2]) + ':</strong> ' + esc(p.attrs.ssd) + '</div>' +
+        '<div><strong>' + esc(lbl[3]) + ':</strong> ' + esc(p.attrs.gpu) + '</div>' +
+        '<div><strong>' + esc(lbl[4]) + ':</strong> ' + esc(((p.attrs.screen || '') + ' ' + (p.attrs.refreshRate || '')).trim()) + '</div>' +
+        '<div><strong>' + esc(lbl[5]) + ':</strong> ' + esc(lastSpecVal) + '</div>' +
+      '</div>' +
+      '<div class="cp-p-bottom">' +
+        '<span class="cp-p-stock"><i class="fa fa-check"></i> ' + esc(p.stock) + '</span>' +
+        '<div class="cp-p-actions">' +
+          '<button type="button" class="cp-btn-cart" data-add-cart="' + p.id + '"><i class="fa fa-cart-plus"></i> Giỏ</button>' +
+          '<button type="button" class="cp-btn-cmp" data-id="' + p.id + '">So sánh</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function bindGridActions(grid) {
+    $$('[data-view-detail]', grid).forEach(function (el) {
+      el.onclick = function (e) { e.preventDefault(); if (window.openCPProductDetail) window.openCPProductDetail(el.getAttribute('data-view-detail')); };
+    });
+    $$('[data-add-cart]', grid).forEach(function (b) {
+      b.onclick = function () { Cart.add(b.getAttribute('data-add-cart')); };
+    });
+    $$('.cp-btn-cmp', grid).forEach(function (b) {
+      b.onclick = function () { Compare.toggle(b.getAttribute('data-id')); };
+    });
+  }
+
+  function renderSolutionsShowcase() {
+    var grid = $('#cp-solutions-grid');
+    if (!grid) return;
+    var sols = window.CP_SOLUTIONS_PRODUCTS || PRODUCTS.filter(function (p) {
+      return p.extraCategories && p.extraCategories.indexOf('giai-phap-chau-phong') > -1;
+    });
+    if (!sols.length) return;
+    grid.innerHTML = sols.map(function (p) { return buildProductCardHTML(p, ''); }).join('');
+    bindGridActions(grid);
+    Compare.syncUI();
+    bindHoverTooltip(grid);
+  }
+
   function renderCatalog() {
     renderCategoryStrip();
     renderFilterBar();
@@ -835,58 +895,18 @@
       list.forEach(function (x) { brandCounts[x.brand] = (brandCounts[x.brand] || 0) + 1; });
 
       grid.innerHTML = slice.map(function (p) {
-        var badgeCls = p.badgeType === 'new' ? 'new' : 'hot';
         var headerHtml = '';
         if (showBrandHeaders && p.brand !== lastBrand) {
           lastBrand = p.brand;
           headerHtml = '<div class="cp-brand-group-header"><h3><i class="fa fa-tag"></i> Thương hiệu ' + esc(p.brand) + '</h3><span>' + (brandCounts[p.brand] || 0) + ' sản phẩm chính hãng</span></div>';
         }
-        return headerHtml + '<article class="cp-p-card" data-pid="' + p.id + '">' +
-          '<span class="cp-p-top-badge ' + badgeCls + '">' + esc(p.badge) + '</span>' +
-          '<a class="cp-p-img-wrap" href="#" data-view-detail="' + p.id + '">' +
-            '<img loading="lazy" src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '">' +
-          '</a>' +
-          '<div class="cp-p-promo-strip"><i class="fa fa-fire"></i> ' + esc(p.promoTag) + '</div>' +
-          '<h3 class="cp-p-title"><a href="#" data-view-detail="' + p.id + '">' + esc(p.name) + '</a></h3>' +
-          '<div class="cp-p-price-block">' +
-            '<div class="cp-p-price">' + money(p.price) + '</div>' +
-            '<div class="cp-p-old-row">' +
-              (p.oldPrice > p.price ? '<span class="cp-p-old">' + money(p.oldPrice) + '</span><span class="cp-p-discount">Giảm ' + p.discount + '%</span>' : '') +
-            '</div>' +
-          '</div>' +
-          '<div class="cp-p-specs">' +
-            (function () {
-              var lbl = p.specLabels || ['CPU/Chip', 'RAM', 'Lưu trữ', 'Đồ họa/Cổng', 'Màn/Chuẩn', 'OS'];
-              return '<div><strong>' + esc(lbl[0]) + ':</strong> ' + esc(p.attrs.cpu) + '</div>' +
-                '<div><strong>' + esc(lbl[1]) + ':</strong> ' + esc(p.attrs.ram) + '</div>' +
-                '<div><strong>' + esc(lbl[2]) + ':</strong> ' + esc(p.attrs.ssd) + '</div>' +
-                '<div><strong>' + esc(lbl[3]) + ':</strong> ' + esc(p.attrs.gpu) + '</div>' +
-                '<div><strong>' + esc(lbl[4]) + ':</strong> ' + esc((p.attrs.screen + ' ' + p.attrs.refreshRate).trim()) + '</div>' +
-                '<div><strong>' + esc(lbl[5]) + ':</strong> ' + esc(p.specLabels ? p.attrs.touch : p.attrs.os) + '</div>';
-            })() +
-          '</div>' +
-          '<div class="cp-p-bottom">' +
-            '<span class="cp-p-stock"><i class="fa fa-check"></i> ' + esc(p.stock) + '</span>' +
-            '<div class="cp-p-actions">' +
-              '<button type="button" class="cp-btn-cart" data-add-cart="' + p.id + '"><i class="fa fa-cart-plus"></i> Giỏ</button>' +
-              '<button type="button" class="cp-btn-cmp" data-id="' + p.id + '">So sánh</button>' +
-            '</div>' +
-          '</div>' +
-        '</article>';
+        return buildProductCardHTML(p, headerHtml);
       }).join('');
     }
 
-    $$('[data-view-detail]', grid).forEach(function (el) {
-      el.onclick = function (e) { e.preventDefault(); if (window.openCPProductDetail) window.openCPProductDetail(el.getAttribute('data-view-detail')); };
-    });
-    $$('[data-add-cart]', grid).forEach(function (b) {
-      b.onclick = function () { Cart.add(b.getAttribute('data-add-cart')); };
-    });
-    $$('.cp-btn-cmp', grid).forEach(function (b) {
-      b.onclick = function () { Compare.toggle(b.getAttribute('data-id')); };
-    });
+    bindGridActions(grid);
     Compare.syncUI();
-    bindHoverTooltip();
+    bindHoverTooltip(grid);
 
     var pager = $('#cp-pager');
     if (pager) {
@@ -909,7 +929,7 @@
   }
 
   /* ---------- Phúc Anh Rich Hover Tooltip (#tooltip) ---------- */
-  function bindHoverTooltip() {
+  function bindHoverTooltip(scope) {
     var tt = $('#cp-hover-tooltip');
     if (!tt) {
       tt = document.createElement('div');
@@ -917,7 +937,7 @@
       tt.className = 'cp-hover-tooltip';
       document.body.appendChild(tt);
     }
-    $$('.cp-p-card').forEach(function (card) {
+    $$('.cp-p-card', scope || document).forEach(function (card) {
       card.addEventListener('mouseenter', function () {
         if (window.innerWidth < 900) return;
         var pid = card.getAttribute('data-pid');
@@ -1761,6 +1781,7 @@
     renderCompanyIntro();
     initPromoCarouselsAndDeals();
     renderCatalog();
+    renderSolutionsShowcase();
     bindSEOToggle();
 
     var sortSel = $('#cp-sort-select');
