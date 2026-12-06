@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <defs>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="aiWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <ellipse cx="240" cy="292" rx="175" ry="18" fill="rgba(15,23,42,0.12)"/>
+  <!-- Lid / Display -->
+  <g transform="translate(88, 36) skewX(-4)">
+    <rect x="0" y="0" width="290" height="186" rx="12" fill="#94a3b8"/>
+    <rect x="4" y="4" width="282" height="178" rx="9" fill="#0f172a"/>
+    <rect x="10" y="10" width="270" height="162" rx="6" fill="url(#screenGrad)"/>
+    <!-- AI neural wave graphic -->
+    <path d="M 18 120 Q 85 55, 145 105 T 272 68" fill="none" stroke="url(#aiWave)" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+    <path d="M 18 135 Q 95 75, 160 120 T 272 90" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.65"/>
+    <circle cx="145" cy="94" r="24" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="145" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">AI PC</text>
+    <circle cx="145" cy="6.5" r="2" fill="#38bdf8"/>
+  </g>
+  <!-- Base / Keyboard Deck -->
+  <polygon points="75,222 365,222 418,284 44,284" fill="url(#chassis)" stroke="#94a3b8" stroke-width="1.5"/>
+  <polygon points="44,284 418,284 412,292 50,292" fill="#94a3b8"/>
+  <!-- Keyboard -->
+  <polygon points="96,230 344,230 374,258 80,258" fill="#334155" opacity="0.88"/>
+  <!-- Trackpad -->
+  <polygon points="175,263 275,263 284,279 170,279" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+</svg>

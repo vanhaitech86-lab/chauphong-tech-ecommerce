@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chauphongtech.vn/sitemap.xml

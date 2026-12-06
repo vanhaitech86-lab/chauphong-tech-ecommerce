@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <rect width="480" height="340" fill="#ffffff"/>
+  <ellipse cx="240" cy="285" rx="170" ry="15" fill="rgba(15,23,42,0.12)"/>
+  <!-- Printer / Office / Projector / Gear Chassis -->
+  <rect x="95" y="120" width="290" height="125" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <rect x="140" y="68" width="200" height="62" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="155" y="82" width="170" height="34" rx="3" fill="#ffffff"/>
+  <rect x="125" y="148" width="230" height="22" rx="4" fill="#0f172a"/>
+  <circle cx="338" cy="159" r="5" fill="#22c55e"/>
+  <circle cx="318" cy="159" r="5" fill="#38bdf8"/>
+  <rect x="135" y="192" width="210" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="240" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#365899">OFFICE &amp; GEAR</text>
+</svg>

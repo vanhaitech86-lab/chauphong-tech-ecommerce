@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" width="360" height="110" role="img" aria-label="CHAU PHONG Technology &amp; Trading">
+  <defs>
+    <linearGradient id="cpBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00b4e6"/>
+      <stop offset="55%" stop-color="#0082c8"/>
+      <stop offset="100%" stop-color="#194b9b"/>
+    </linearGradient>
+    <linearGradient id="cpGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5cd6ff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0082c8" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="cpWave" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0095da"/>
+      <stop offset="55%" stop-color="#5e4bb6"/>
+      <stop offset="100%" stop-color="#b83280"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symbol mark centered left (also works as compact brand emblem) -->
+  <g transform="translate(55, 55)">
+    <!-- Soft outer orbital arcs -->
+    <path d="M -38 -14 A 40 40 0 0 1 18 -36" fill="none" stroke="url(#cpGlow)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M 38 14 A 40 40 0 0 1 -18 36" fill="none" stroke="url(#cpGlow)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M -10 38 A 40 40 0 0 1 -36 -18" fill="none" stroke="url(#cpGlow)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Inner circular ring -->
+    <circle cx="0" cy="0" r="24" fill="none" stroke="url(#cpBlue)" stroke-width="3.6"/>
+    <circle cx="0" cy="0" r="15.5" fill="#ffffff" stroke="url(#cpBlue)" stroke-width="2.4"/>
+
+    <!-- 3 tangent arms & terminal nodes matching Châu Phong emblem -->
+    <line x1="-13" y1="-20" x2="-4" y2="-38" stroke="url(#cpBlue)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="-4" cy="-38" r="4.8" fill="#ffffff" stroke="#0095da" stroke-width="3.2"/>
+
+    <line x1="-22" y1="7" x2="-35" y2="22" stroke="url(#cpBlue)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="-35" cy="22" r="4.8" fill="#ffffff" stroke="#0095da" stroke-width="3.2"/>
+
+    <line x1="17" y1="15" x2="36" y2="15" stroke="url(#cpBlue)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="36" cy="15" r="4.8" fill="#ffffff" stroke="#0095da" stroke-width="3.2"/>
+
+    <!-- Center RF/Audio signal waveform bars -->
+    <g fill="url(#cpWave)">
+      <rect x="-11.5" y="-3.5" width="2" height="7" rx="1"/>
+      <rect x="-8" y="-8.5" width="2.2" height="17" rx="1.1"/>
+      <rect x="-4.5" y="-5" width="2" height="10" rx="1"/>
+      <rect x="-1" y="-11" width="2.3" height="22" rx="1.15"/>
+      <rect x="2.6" y="-6.5" width="2" height="13" rx="1"/>
+      <rect x="6" y="-9.5" width="2.2" height="19" rx="1.1"/>
+      <rect x="9.5" y="-4" width="2" height="8" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <g transform="translate(108, 48)">
+    <text x="0" y="0" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="2.5" fill="url(#cpBlue)">CHAU PHONG</text>
+    <text x="2" y="21" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#365899">TECHNOLOGY &amp; TRADING CO., LTD</text>
+    <rect x="2" y="28" width="236" height="2.2" rx="1.1" fill="url(#cpWave)"/>
+    <text x="2" y="43" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">MST: 0110692219 · HOTLINE: 0972 282 266</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <rect width="480" height="340" fill="#ffffff"/>
+  <ellipse cx="240" cy="288" rx="165" ry="15" fill="rgba(15,23,42,0.12)"/>
+  <!-- Antennas -->
+  <rect x="128" y="65" width="12" height="135" rx="6" fill="#1e293b" transform="rotate(-12 134 190)"/>
+  <rect x="198" y="52" width="12" height="145" rx="6" fill="#1e293b"/>
+  <rect x="270" y="52" width="12" height="145" rx="6" fill="#1e293b"/>
+  <rect x="340" y="65" width="12" height="135" rx="6" fill="#1e293b" transform="rotate(12 346 190)"/>
+  <!-- Router / Network Body -->
+  <polygon points="105,195 375,195 405,255 75,255" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="75" y="255" width="330" height="24" rx="4" fill="#1e293b"/>
+  <!-- Status LEDs -->
+  <circle cx="115" cy="267" r="4" fill="#22c55e"/>
+  <circle cx="135" cy="267" r="4" fill="#38bdf8"/>
+  <circle cx="155" cy="267" r="4" fill="#38bdf8"/>
+  <circle cx="175" cy="267" r="4" fill="#facc15"/>
+  <text x="320" y="271" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#38bdf8">Wi-Fi 7 / Gigabit</text>
+</svg>
