@@ -931,7 +931,7 @@
             '<div class="tt-meta"><strong>Kho hàng:</strong> <span style="color:#12bd1b;font-weight:700">' + esc(p.stock) + '</span></div>' +
             '<div class="tt-meta"><strong>Mô tả:</strong> ' + esc(p.description) + '</div>' +
             '<div class="tt-promo-title">Khuyến mại &amp; Ưu đãi Châu Phong Tech:</div>' +
-            '<ul class="tt-promos">' + p.promos.map(function (pr) { return '<li>' + esc(pr) + '</li>'; }).join('') + '</ul>' +
+            '<ul class="tt-promos">' + ((p.promos && p.promos.length) ? p.promos : (p.highlights && p.highlights.length ? p.highlights : ['Sản phẩm chính hãng · Đầy đủ CO/CQ & VAT'])).map(function (pr) { return '<li>' + esc(pr) + '</li>'; }).join('') + '</ul>' +
           '</div>';
         tt.style.display = 'block';
       });

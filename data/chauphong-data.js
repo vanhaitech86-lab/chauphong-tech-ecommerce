@@ -251,7 +251,11 @@ window.CP_CATEGORIES = [
     icon: 'fa-shield',
     columns: [
       { title: 'Hệ điều hành & Văn phòng', items: [{ label: 'Microsoft Windows 11 Pro Bản quyền', cat: 'phan-mem' }, { label: 'Microsoft 365 / Office Home & Business', cat: 'phan-mem' }] },
-      { title: 'Bảo mật & Đồ họa', items: [{ label: 'Phần mềm diệt Virus Kaspersky / BKAV', cat: 'phan-mem' }, { label: 'Phần mềm đồ họa & doanh nghiệp', cat: 'phan-mem' }] }
+      { title: 'Phần mềm & Bản đồ Số Châu Phong', badge: 'NEW', items: [
+        { label: 'SOFTSIMULATOR™ / TRAINWARE™ / ILCBUILDER', cat: 'phan-mem', brand: 'Châu Phong Tech', tag: 'NEW' },
+        { label: 'Bản đồ Số 3D (DTM/DEM 2m) & Quy hoạch RF', cat: 'phan-mem', brand: 'Châu Phong Tech', tag: 'HOT' },
+        { label: 'Bộ Phần mềm Doanh nghiệp & CPĐT', cat: 'phan-mem', brand: 'Châu Phong Tech' }
+      ]}
     ]
   },
   {
@@ -415,8 +419,15 @@ window.CP_CATEGORIES = [
     shortName: 'Thiết bị mạng',
     icon: 'fa-sitemap',
     columns: [
-      { title: 'Router & WiFi Mesh', items: [{ label: 'Router WiFi 6 / WiFi 7 Asus, TP-Link', cat: 'thiet-bi-mang' }, { label: 'Bộ phát WiFi Chuyên dụng Aruba / UniFi', cat: 'thiet-bi-mang' }] },
-      { title: 'Switch & Tường lửa', items: [{ label: 'Switch chia mạng Gigabit / PoE Cisco, Aruba', cat: 'thiet-bi-mang' }, { label: 'Cáp mạng Cat6 & Tủ Rack', cat: 'thiet-bi-mang' }] }
+      { title: 'Router, Call Center & Giám sát', items: [
+        { label: 'Router WiFi 6 / WiFi 7 Asus, TP-Link', cat: 'thiet-bi-mang' },
+        { label: 'Tổng đài IP VIETSPEECH & Giám sát NMS PRO', cat: 'thiet-bi-mang', brand: 'Châu Phong Tech', tag: 'NEW' },
+        { label: 'Kiểm tra đường dây thuê bao LTS', cat: 'thiet-bi-mang', brand: 'Châu Phong Tech' }
+      ]},
+      { title: 'Thiết bị Đo kiểm Viễn thông & RF', badge: 'HOT', items: [
+        { label: 'TEMS Investigation, Nemo Outdoor & Actix', cat: 'thiet-bi-mang', brand: 'Châu Phong Tech', tag: 'HOT' },
+        { label: 'HST 3000, Agilent 37907A & TS-EMF / Megger', cat: 'thiet-bi-mang', brand: 'Châu Phong Tech' }
+      ]}
     ]
   },
   {
@@ -425,7 +436,10 @@ window.CP_CATEGORIES = [
     shortName: 'Camera & SmartHome',
     icon: 'fa-eye',
     columns: [
-      { title: 'Camera giám sát an ninh', items: [{ label: 'Camera WiFi Trong nhà / Ngoài trời Ezviz, Imou', cat: 'camera-smarthome' }, { label: 'Hệ thống Camera IP Hikvision / Dahua', cat: 'camera-smarthome' }] },
+      { title: 'Camera giám sát an ninh', items: [
+        { label: 'Camera WiFi Trong nhà / Ngoài trời Ezviz, Imou', cat: 'camera-smarthome' },
+        { label: 'Hệ thống An ninh IP Camera S2NETBOX', cat: 'camera-smarthome', brand: 'Châu Phong Tech', tag: 'NEW' }
+      ]},
       { title: 'Nhà thông minh SmartHome', items: [{ label: 'Khóa cửa thông minh & Cảm biến an ninh', cat: 'camera-smarthome' }] }
     ]
   }
@@ -1331,6 +1345,9 @@ if (Array.isArray(window.CP_RICOH_SCANNERS)) {
 }
 if (Array.isArray(window.CP_PRINTERS_EXTRA)) {
   window.CP_PRODUCTS = window.CP_PRODUCTS.concat(window.CP_PRINTERS_EXTRA);
+}
+if (Array.isArray(window.CP_SOLUTIONS_PRODUCTS)) {
+  window.CP_PRODUCTS = window.CP_PRODUCTS.concat(window.CP_SOLUTIONS_PRODUCTS);
 }
 if (window.CP_REAL_MEDIA) {
   window.CP_PRODUCTS.forEach(function (p) {
