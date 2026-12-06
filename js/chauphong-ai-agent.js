@@ -142,10 +142,10 @@
     }
 
     // 5. Product Search in 276+ catalog
-    var hits = findMatchingProducts(userText);
+        var hits = findMatchingProducts(userText);
     if (hits.length) {
       return {
-        text: 'Dạ em đã tìm thấy **' + hits.length + ' sản phẩm** phù hợp nhất với nhu cầu của anh/chị tại Châu Phong Tech (bấm **Xem 3D** hoặc **+ Giỏ** trực tiếp bên dưới):',
+        text: 'Dạ em đã tìm thấy **' + hits.length + ' sản phẩm** phù hợp nhất với nhu cầu của anh/chị tại Châu Phong Tech (bấm **Xem chi tiết** hoặc **+ Giỏ** trực tiếp bên dưới):',
         products: hits,
         showLead: /bao gia|du an|so luong/.test(nq)
       };
@@ -235,7 +235,7 @@
                 '<div class="cp-ai-card-title">' + esc(p.shortTitle) + '</div>' +
                 '<div class="cp-ai-card-price">' + money(p.price) + '</div>' +
                 '<div class="cp-ai-card-btns">' +
-                  '<button type="button" data-ai3d="' + p.id + '"><i class="fa fa-cube"></i> Xem 3D</button>' +
+                  '<button type="button" data-ai-detail="' + p.id + '"><i class="fa fa-search-plus"></i> Xem chi tiết</button>' +
                   '<button type="button" class="add" data-aicart="' + p.id + '"><i class="fa fa-cart-plus"></i> + Giỏ</button>' +
                 '</div>' +
               '</div>' +
@@ -259,8 +259,8 @@
       msgs.appendChild(div);
       msgs.scrollTop = msgs.scrollHeight;
 
-      div.querySelectorAll('[data-ai3d]').forEach(function (b) {
-        b.onclick = function () { if (window.openCP3DViewer) window.openCP3DViewer(b.getAttribute('data-ai3d')); };
+      div.querySelectorAll('[data-ai-detail]').forEach(function (b) {
+        b.onclick = function () { if (window.openCPProductDetail) window.openCPProductDetail(b.getAttribute('data-ai-detail')); };
       });
       div.querySelectorAll('[data-aicart]').forEach(function (b) {
         b.onclick = function () { if (window.CP_CART_ADD) window.CP_CART_ADD(b.getAttribute('data-aicart')); };

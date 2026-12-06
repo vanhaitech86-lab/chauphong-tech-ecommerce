@@ -1332,3 +1332,18 @@ if (Array.isArray(window.CP_RICOH_SCANNERS)) {
 if (Array.isArray(window.CP_PRINTERS_EXTRA)) {
   window.CP_PRODUCTS = window.CP_PRODUCTS.concat(window.CP_PRINTERS_EXTRA);
 }
+if (window.CP_REAL_MEDIA) {
+  window.CP_PRODUCTS.forEach(function (p) {
+    var rm = window.CP_REAL_MEDIA[p.id];
+    if (rm) {
+      if (rm.name) p.name = rm.name;
+      if (rm.shortTitle) p.shortTitle = rm.shortTitle;
+      if (rm.price) p.price = rm.price;
+      if (rm.oldPrice) p.oldPrice = rm.oldPrice;
+      if (rm.discount) p.discount = rm.discount;
+      if (rm.image) p.image = rm.image;
+      if (rm.gallery && rm.gallery.length) p.gallery = rm.gallery;
+    }
+    if (!p.gallery || !p.gallery.length) p.gallery = [p.image];
+  });
+}

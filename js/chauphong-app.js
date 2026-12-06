@@ -222,7 +222,7 @@
         $$('.cp-suggest-item', sug).forEach(function (row) {
           row.onclick = function () {
             sug.classList.remove('open');
-            if (window.openCP3DViewer) window.openCP3DViewer(row.getAttribute('data-pid'));
+            if (window.openCPProductDetail) window.openCPProductDetail(row.getAttribute('data-pid'));
           };
         });
       });
@@ -792,13 +792,12 @@
           headerHtml = '<div class="cp-brand-group-header"><h3><i class="fa fa-tag"></i> Thương hiệu ' + esc(p.brand) + '</h3><span>' + (brandCounts[p.brand] || 0) + ' sản phẩm chính hãng</span></div>';
         }
         return headerHtml + '<article class="cp-p-card" data-pid="' + p.id + '">' +
-          '<button type="button" class="cp-p-3d-chip" data-view3d="' + p.id + '" title="Xem mô hình 3D xoay 360°"><i class="fa fa-cube"></i> 3D</button>' +
           '<span class="cp-p-top-badge ' + badgeCls + '">' + esc(p.badge) + '</span>' +
-          '<a class="cp-p-img-wrap" href="#" data-view3d="' + p.id + '">' +
+          '<a class="cp-p-img-wrap" href="#" data-view-detail="' + p.id + '">' +
             '<img loading="lazy" src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '">' +
           '</a>' +
           '<div class="cp-p-promo-strip"><i class="fa fa-fire"></i> ' + esc(p.promoTag) + '</div>' +
-          '<h3 class="cp-p-title"><a href="#" data-view3d="' + p.id + '">' + esc(p.name) + '</a></h3>' +
+          '<h3 class="cp-p-title"><a href="#" data-view-detail="' + p.id + '">' + esc(p.name) + '</a></h3>' +
           '<div class="cp-p-price-block">' +
             '<div class="cp-p-price">' + money(p.price) + '</div>' +
             '<div class="cp-p-old-row">' +
@@ -827,8 +826,8 @@
       }).join('');
     }
 
-    $$('[data-view3d]', grid).forEach(function (el) {
-      el.onclick = function (e) { e.preventDefault(); if (window.openCP3DViewer) window.openCP3DViewer(el.getAttribute('data-view3d')); };
+    $$('[data-view-detail]', grid).forEach(function (el) {
+      el.onclick = function (e) { e.preventDefault(); if (window.openCPProductDetail) window.openCPProductDetail(el.getAttribute('data-view-detail')); };
     });
     $$('[data-add-cart]', grid).forEach(function (b) {
       b.onclick = function () { Cart.add(b.getAttribute('data-add-cart')); };
@@ -1239,6 +1238,112 @@
       };
     });
   }
+
+  /* ---------- Chi Tiết Sản Phẩm 3 Cột (Ảnh thật + Gallery + Biến thể + Chính sách) ---------- */
+  window.openCPProductDetail = function (productId) {
+    var p = PRODUCTS.filter(function (x) { return x.id === productId; })[0] || PRODUCTS[0];
+    if (!p) return;
+
+    var modal = $('#cp-detail-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cp-detail-modal';
+      modal.className = 'cp-modal-backdrop';
+      document.body.appendChild(modal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+    }
+
+    var gallery = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+    var siblings = PRODUCTS.filter(function (x) {
+      return x.category === p.category && x.brand === p.brand && (x.subType || '') === (p.subType || '');
+    }).slice(0, 6);
+
+    var lbl = p.specLabels || ['CPU / Chip', 'RAM', 'Lưu trữ', 'Card / Kết nối', 'Màn hình / Chuẩn', 'Hệ điều hành'];
+    modal.innerHTML =
+      '<div class="cp-master-modal" style="max-width:1120px">' +
+        '<div class="cp-master-head">' +
+          '<strong style="font-size:15px;color:#0f172a">' + esc(p.name) + '</strong>' +
+          '<button type="button" id="cp-pd-close" style="border:none;background:#e2e8f0;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer">Đóng &times;</button>' +
+        '</div>' +
+        '<div class="cp-pd-layout">' +
+          '<div>' +
+            '<div class="cp-pd-main-box"><img id="cp-pd-main-img" src="' + ROOT + gallery[0] + '" alt="' + esc(p.shortTitle) + '"></div>' +
+            '<div class="cp-pd-thumbs">' +
+              gallery.map(function (src, i) {
+                return '<img class="cp-pd-thumb' + (i === 0 ? ' active' : '') + '" data-pd-thumb="' + esc(ROOT + src) + '" src="' + ROOT + src + '" alt="Ảnh ' + (i + 1) + '">';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-size:12px;color:#64748b;margin-bottom:4px">Giá Khuyến mãi:</div>' +
+            '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">' +
+              '<span style="font-size:24px;font-weight:800;color:#d42333">' + money(p.price) + '</span>' +
+              (p.oldPrice > p.price ? '<span style="font-size:14px;color:#64748b;text-decoration:line-through">' + money(p.oldPrice) + '</span><span style="color:#d42333;font-weight:800">-' + p.discount + '%</span>' : '') +
+            '</div>' +
+            '<div style="font-size:11.5px;color:#64748b;margin-bottom:8px">[Giá đã có VAT] · Bảo hành: <strong>' + esc(p.warranty) + '</strong> · Lượt xem: ' + p.views + '</div>' +
+            (siblings.length > 1 ? '<div style="font-size:12.5px;font-weight:700;margin-top:8px">Sản phẩm cùng loại / Thương hiệu ' + esc(p.brand) + ':</div>' +
+              '<div class="cp-pd-variants">' +
+                siblings.map(function (sb) {
+                  return '<button type="button" class="cp-pd-var-card' + (sb.id === p.id ? ' active' : '') + '" data-pd-switch="' + sb.id + '">' +
+                    '<div style="font-weight:600;color:#0f172a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(sb.shortTitle) + '</div>' +
+                    '<div class="cp-pd-var-price">' + money(sb.price) + '</div>' +
+                  '</button>';
+                }).join('') +
+              '</div>' : '') +
+            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12.2px;display:grid;gap:4px;margin-bottom:12px">' +
+              '<div><strong>' + esc(lbl[0]) + ':</strong> ' + esc(p.attrs.cpuFull || p.attrs.cpu) + '</div>' +
+              '<div><strong>' + esc(lbl[1]) + ':</strong> ' + esc(p.attrs.ramFull || p.attrs.ram) + '</div>' +
+              '<div><strong>' + esc(lbl[2]) + ':</strong> ' + esc(p.attrs.ssdFull || p.attrs.ssd) + '</div>' +
+              '<div><strong>' + esc(lbl[3]) + ':</strong> ' + esc(p.attrs.gpuFull || p.attrs.gpu) + '</div>' +
+              '<div><strong>' + esc(lbl[4]) + ':</strong> ' + esc((p.attrs.resolution || p.attrs.screen || '') + ' ' + (p.attrs.refreshRate || '')) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" class="btn-glow-red" id="cp-pd-add-cart"><i class="fa fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG</button>' +
+              '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="cp-pill-btn"><i class="fa fa-comments"></i> Zalo: ' + C.hotline + '</a>' +
+              '<button type="button" class="cp-btn-cmp" id="cp-pd-cmp" style="padding:8px 12px"><i class="fa fa-plus-circle"></i> So sánh</button>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="cp-pd-side-box">' +
+              '<h4>Đang còn hàng tại Châu Phong Tech</h4>' +
+              '<ul>' +
+                '<li><i class="fa fa-map-marker" style="color:#d42333"></i> ' + esc(C.addressMain) + '</li>' +
+                '<li><i class="fa fa-phone" style="color:#365899"></i> Hotline / Zalo: <strong>' + C.hotline + '</strong></li>' +
+                '<li><i class="fa fa-phone-square" style="color:#365899"></i> Điện thoại: ' + C.tel + '</li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="cp-pd-side-box">' +
+              '<h4>Châu Phong Tech Cam Kết</h4>' +
+              '<ul>' +
+                '<li><i class="fa fa-star" style="color:#f59e0b"></i> 100% sản phẩm chính hãng (CO/CQ)</li>' +
+                '<li><i class="fa fa-star" style="color:#f59e0b"></i> 100% giá cạnh tranh, đầy đủ VAT</li>' +
+              '</ul>' +
+              '<h4 style="margin-top:12px">Chính sách bán hàng &amp; bảo hành</h4>' +
+              '<ul>' +
+                '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Giao hàng nhanh 2h nội thành Hà Nội</li>' +
+                '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Bảo hành chính hãng 12 – 36 tháng</li>' +
+                '<li><i class="fa fa-check-circle" style="color:#16a34a"></i> Ưu đãi đặc biệt cho Doanh nghiệp &amp; Dự án</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    modal.classList.add('open');
+    $('#cp-pd-close', modal).onclick = function () { modal.classList.remove('open'); };
+    $$('[data-pd-thumb]', modal).forEach(function (th) {
+      th.onclick = function () {
+        $('#cp-pd-main-img', modal).src = th.getAttribute('data-pd-thumb');
+        $$('[data-pd-thumb]', modal).forEach(function (x) { x.classList.remove('active'); });
+        th.classList.add('active');
+      };
+    });
+    $$('[data-pd-switch]', modal).forEach(function (sw) {
+      sw.onclick = function () { window.openCPProductDetail(sw.getAttribute('data-pd-switch')); };
+    });
+    $('#cp-pd-add-cart', modal).onclick = function () { Cart.add(p.id); };
+    $('#cp-pd-cmp', modal).onclick = function () { Compare.toggle(p.id); };
+  };
 
   /* ---------- SEO Editorial Expand Toggle ---------- */
   function bindSEOToggle() {
