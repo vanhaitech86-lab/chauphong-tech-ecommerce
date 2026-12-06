@@ -275,6 +275,9 @@
             var list = JSON.parse(localStorage.getItem('cp_leads') || '[]');
             list.push({ name: nm, phone: ph, time: new Date().toISOString() });
             localStorage.setItem('cp_leads', JSON.stringify(list));
+            if (window.CP_CRM) {
+              window.CP_CRM.upsertCustomerFromLead({ name: nm, phone: ph, tier: 'Tiềm năng', source: 'AI Agent 24/7', notes: 'Đăng ký tư vấn qua Trợ lý AI CSKH.' });
+            }
           } catch (err) {}
           lf.innerHTML = '<div style="color:#15803d;font-weight:700;font-size:12px">✔ Đã gửi thông tin (' + esc(ph) + ')! Chuyên viên Châu Phong Tech (0972 282 266) sẽ liên hệ ngay.</div>';
         };

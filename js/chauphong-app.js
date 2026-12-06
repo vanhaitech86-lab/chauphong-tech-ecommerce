@@ -137,6 +137,25 @@
       '<a href="' + ROOT + 'index.html#cp-deals-showcase" style="color:#fde047;font-weight:700"><i class="fa fa-bolt"></i> DEAL SỐC GIỜ VÀNG GIẢM TỚI 42%</a>' +
       '<a href="' + ROOT + 'index.html#laptop-hp-catalog" style="color:#fed7aa;font-weight:700"><i class="fa fa-gift"></i> Đặc Quyền Sinh Viên · Ưu Đãi Laptop Tới 1.500.000đ</a>';
 
+    var crmUser = window.CP_CRM && window.CP_CRM.getSessionUser();
+    var crmRoles = (window.CP_CRM && window.CP_CRM.getRoles()) || {};
+    var userRole = crmUser && crmRoles[crmUser.role];
+    var authTopHtml = crmUser ?
+      '<span class="cp-auth-top-box is-logged">' +
+        '<span class="cp-user-circle" title="' + esc(crmUser.name) + '"><i class="fa fa-user"></i></span>' +
+        '<button type="button" id="cp-btn-account" title="Thông tin tài khoản">' + esc(crmUser.name) + (userRole ? ' <em>(' + esc(userRole.shortName) + ')</em>' : '') + '</button>' +
+        '<a href="' + ROOT + 'pages/crm.html" class="cp-crm-top-pill"><i class="fa fa-th-large"></i> CRM</a>' +
+        '<button type="button" id="cp-btn-logout" style="opacity:.85">Thoát</button>' +
+      '</span>'
+      :
+      '<span class="cp-auth-top-box">' +
+        '<span class="cp-user-circle"><i class="fa fa-user"></i></span>' +
+        '<button type="button" id="cp-btn-register">ĐĂNG KÝ</button>' +
+        '<span class="cp-auth-bar">|</span>' +
+        '<button type="button" id="cp-btn-login">ĐĂNG NHẬP</button>' +
+        '<a href="' + ROOT + 'pages/crm.html" class="cp-crm-top-pill" title="Cổng Quản Trị CRM &amp; Phân quyền"><i class="fa fa-th-large"></i> CRM</a>' +
+      '</span>';
+
     host.innerHTML =
       '<div class="cp-topbar">' +
         '<div class="container cp-topbar-inner">' +
@@ -150,6 +169,8 @@
             '<span>MST: <strong>' + C.mst + '</strong></span>' +
             '<span>|</span>' +
             '<a href="#" id="cp-open-quote-top"><i class="fa fa-file-text-o"></i> Yêu cầu báo giá</a>' +
+            '<span>|</span>' +
+            authTopHtml +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -305,6 +326,20 @@
     $('#cp-open-cart').onclick = openCartModal;
     $('#cp-open-quote-top').onclick = function (e) { e.preventDefault(); openQuoteModal(); };
     $('#cp-open-quote-btn').onclick = openQuoteModal;
+    var regBtn = $('#cp-btn-register');
+    var logBtn = $('#cp-btn-login');
+    var accBtn = $('#cp-btn-account');
+    var outBtn = $('#cp-btn-logout');
+    if (regBtn) regBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('register'); };
+    if (logBtn) logBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('login'); };
+    if (accBtn) accBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('login'); };
+    if (outBtn) outBtn.onclick = function () {
+      if (window.CP_CRM) {
+        window.CP_CRM.logout();
+        window.dispatchEvent(new CustomEvent('cp-auth-changed'));
+        toast('Đã đăng xuất tài khoản.');
+      }
+    };
   }
 
   /* ---------- Render Shared 5-Band Footer (Clean E-Commerce) ---------- */
@@ -1026,9 +1061,25 @@
       var cf = $('#cp-checkout-form', modal);
       if (cf) cf.onsubmit = function (e) {
         e.preventDefault();
+        var inputs = cf.querySelectorAll('input');
+        var custName = (inputs[0] && inputs[0].value.trim()) || 'Khách đặt hàng';
+        var custPhone = (inputs[1] && inputs[1].value.trim()) || '';
+        var custAddr = (inputs[2] && inputs[2].value.trim()) || 'Hà Nội';
+        if (window.CP_CRM) {
+          window.CP_CRM.createOrder({
+            customerName: custName,
+            phone: custPhone,
+            address: custAddr,
+            items: items.map(function (it) { return { id: it.p.id, name: it.p.shortTitle || it.p.name, qty: it.qty, price: it.p.price || 0 }; }),
+            total: total,
+            payment: 'Chuyển khoản MB Bank / COD',
+            source: 'Đặt hàng Giỏ hàng Website',
+            note: 'Khách đặt trực tiếp từ Giỏ hàng website'
+          });
+        }
         Cart.set([]);
         modal.classList.remove('open');
-        toast('Đặt hàng thành công! Châu Phong Tech (0972 282 266) sẽ liên hệ xác nhận ngay.');
+        toast('Đặt hàng thành công & đã lưu vào CRM! Châu Phong Tech (0972 282 266) sẽ liên hệ ngay.');
       };
     }
     paint();
@@ -1104,8 +1155,19 @@
       modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
       $('#cp-quote-form', modal).onsubmit = function (e) {
         e.preventDefault();
+        var qInps = $('#cp-quote-form', modal).querySelectorAll('input, textarea');
+        if (window.CP_CRM) {
+          window.CP_CRM.upsertCustomerFromLead({
+            name: (qInps[0] && qInps[0].value.trim()) || 'Khách yêu cầu báo giá',
+            phone: (qInps[1] && qInps[1].value.trim()) || '',
+            email: (qInps[2] && qInps[2].value.trim()) || '',
+            tier: 'Tiềm năng',
+            source: 'Yêu cầu Báo giá Website',
+            notes: (qInps[3] && qInps[3].value.trim()) || 'Yêu cầu báo giá sản phẩm Châu Phong Tech'
+          });
+        }
         modal.classList.remove('open');
-        toast('Đã tiếp nhận yêu cầu! Bộ phận kinh doanh Châu Phong Tech (0972 282 266) sẽ liên hệ ngay.');
+        toast('Đã tiếp nhận yêu cầu & lưu vào CRM! Châu Phong Tech (0972 282 266) sẽ liên hệ ngay.');
       };
     }
     modal.classList.add('open');
@@ -1689,6 +1751,12 @@
     if (usp.get('brand')) state.filters.brand = [usp.get('brand')];
 
     renderHeader();
+    window.addEventListener('cp-auth-changed', function () {
+      if (window.CP_CRM) window.CP_CRM.applyStorefrontOverrides();
+      PRODUCTS = window.CP_PRODUCTS || [];
+      renderHeader();
+      renderCatalog();
+    });
     renderFooter();
     renderCompanyIntro();
     initPromoCarouselsAndDeals();

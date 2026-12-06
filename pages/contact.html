@@ -76,12 +76,24 @@
   <script src="../data/chauphong-printers-extra.js"></script>
   <script src="../data/chauphong-real-media.js"></script>
   <script src="../data/chauphong-data.js"></script>
+  <script src="../js/chauphong-crm-store.js"></script>
   <script src="../js/chauphong-app.js"></script>
   <script src="../js/chauphong-ai-agent.js"></script>
   <script>
     document.getElementById('cp-page-contact-form').onsubmit = function (e) {
       e.preventDefault();
-      alert('Cảm ơn Quý khách! Châu Phong Tech (Hotline/Zalo: 0972 282 266) đã tiếp nhận thông tin và sẽ liên hệ trong ít phút.');
+      var inps = this.querySelectorAll('input, textarea');
+      if (window.CP_CRM) {
+        window.CP_CRM.upsertCustomerFromLead({
+          name: (inps[0] && inps[0].value.trim()) || 'Khách liên hệ',
+          phone: (inps[1] && inps[1].value.trim()) || '',
+          email: (inps[2] && inps[2].value.trim()) || '',
+          tier: 'Tiềm năng',
+          source: 'Form Liên hệ Website',
+          notes: (inps[3] && inps[3].value.trim()) || ''
+        });
+      }
+      alert('Cảm ơn Quý khách! Châu Phong Tech (Hotline/Zalo: 0972 282 266) đã tiếp nhận thông tin vào CRM và sẽ liên hệ trong ít phút.');
       this.reset();
     };
   </script>
