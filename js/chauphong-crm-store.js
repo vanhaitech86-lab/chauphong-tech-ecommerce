@@ -555,8 +555,20 @@
         Object.assign(p, overrides[p.id]);
       }
     });
-    for (var i = customList.length - 1; i >= 0; i--) {
-      var cp = customList[i];
+    var cleaned = [];
+    var removedStale = false;
+    for (var j = 0; j < customList.length; j++) {
+      var item = customList[j];
+      var nm = String((item && (item.name || item.shortTitle)) || '').toLowerCase();
+      var isStaleDup = item && String(item.id || '').indexOf('CP-CRM-') === 0 &&
+        (nm.indexOf('msi ms-14s1') > -1 || nm.indexOf('msi pro dp21 14ma') > -1);
+      if (isStaleDup) { removedStale = true; continue; }
+      cleaned.push(item);
+    }
+    if (removedStale) saveJSON(KEYS.customProducts, cleaned);
+
+    for (var i = cleaned.length - 1; i >= 0; i--) {
+      var cp = cleaned[i];
       var exists = window.CP_PRODUCTS.some(function (x) { return x.id === cp.id; });
       if (!exists) window.CP_PRODUCTS.unshift(cp);
     }

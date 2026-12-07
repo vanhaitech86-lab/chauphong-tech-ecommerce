@@ -125,37 +125,129 @@ window.CP_CATEGORIES = [
     badge: 'HOT',
     columns: [
       {
-        title: 'Laptop HP Chính Hãng',
-        items: [
-          { label: 'HP 14, 15 (Học tập, Văn phòng)', series: '14-15' },
-          { label: 'HP OmniBook AI (Mới 2026)', series: 'OmniBook', tag: 'NEW' },
-          { label: 'HP Gaming Victus', series: 'Victus', tag: 'HOT' },
-          { label: 'HP ProBook (Doanh nghiệp)', series: 'ProBook' },
-          { label: 'HP EliteBook (Cao cấp)', series: 'EliteBook' },
-          { label: 'HP 240, 250 Series', series: '240-250' },
-          { label: 'HP Workstation (ZBook)', series: 'Workstation' },
-          { label: 'HP Gaming OMEN', series: 'Omen' },
-          { label: 'Laptop MSI (Commercial 14 / Modern)', series: 'MSI', tag: 'NEW' }
+        groups: [
+          {
+            title: 'Laptop',
+            items: [
+            { label: 'Laptop Acer', cat: 'laptop-hp', brand: 'Acer' },
+            { label: 'Laptop Apple', cat: 'laptop-hp', brand: 'Apple' },
+            { label: 'Laptop Asus', cat: 'laptop-hp', brand: 'ASUS' },
+            { label: 'Laptop Dell', cat: 'laptop-hp', brand: 'Dell' },
+            { label: 'Laptop HP', cat: 'laptop-hp', brand: 'HP' },
+            { label: 'Laptop LG', cat: 'laptop-hp', brand: 'LG' },
+            { label: 'Laptop Lenovo', cat: 'laptop-hp', brand: 'Lenovo' },
+            { label: 'Laptop MSI', cat: 'laptop-hp', brand: 'MSI' },
+            { label: 'Laptop Gigabyte', cat: 'laptop-hp', brand: 'Gigabyte' },
+            { label: 'Microsoft Surface', cat: 'laptop-hp', brand: 'Microsoft' },
+            { label: 'Laptop SingPC', cat: 'laptop-hp', brand: 'SingPC' },
+            { label: 'Laptop Thunderobot', cat: 'laptop-hp', brand: 'Thunderobot' }
+            ]
+          },
+          {
+            title: 'Laptop Gaming', badge: 'HOT',
+            items: [
+            { label: 'Laptop Gaming Asus', cat: 'laptop-hp', brand: 'ASUS', need: 'lt-gaming' },
+            { label: 'Laptop Gaming Acer', cat: 'laptop-hp', brand: 'Acer', need: 'lt-gaming' },
+            { label: 'Laptop Gaming HP', cat: 'laptop-hp', brand: 'HP', need: 'lt-gaming' },
+            { label: 'Laptop Gaming Lenovo', cat: 'laptop-hp', brand: 'Lenovo', need: 'lt-gaming' },
+            { label: 'Laptop Gaming MSI', cat: 'laptop-hp', brand: 'MSI', need: 'lt-gaming' },
+            { label: 'Laptop Gaming Gigabyte', cat: 'laptop-hp', brand: 'Gigabyte', need: 'lt-gaming' }
+            ]
+          }
         ]
       },
       {
-        title: 'Laptop theo CPU',
-        items: [
-          { label: 'Intel Core Ultra (AI PC)', cpu: 'Core Ultra', tag: 'NEW' },
-          { label: 'Intel Core i5 / Core 5', cpu: 'Core i5' },
-          { label: 'Intel Core i7 / Core 7', cpu: 'Core i7' },
-          { label: 'AMD Ryzen 5 / Ryzen 7', cpu: 'Ryzen' },
-          { label: 'Snapdragon X Elite / Plus', cpu: 'Snapdragon' }
+        groups: [
+          {
+            title: 'Laptop theo cấu hình',
+            items: [
+            { label: 'Laptop Apple M seri', cat: 'laptop-hp', cpu: 'Apple M' },
+            { label: 'Laptop Intel Ultra 9 (CPU AI)', cat: 'laptop-hp', cpu: 'Core Ultra 9', tag: 'NEW' },
+            { label: 'Laptop Intel Ultra 7 (CPU AI)', cat: 'laptop-hp', cpu: 'Core Ultra 7', tag: 'NEW' },
+            { label: 'Laptop Intel Ultra 5 (CPU AI)', cat: 'laptop-hp', cpu: 'Core Ultra 5', tag: 'NEW' },
+            { label: 'Laptop Intel Core i9', cat: 'laptop-hp', cpu: 'Core i9' },
+            { label: 'Laptop Intel Core i7', cat: 'laptop-hp', cpu: 'Core i7' },
+            { label: 'Laptop Intel Core i5', cat: 'laptop-hp', cpu: 'Core i5', tag: 'HOT' },
+            { label: 'Laptop Intel Core i3', cat: 'laptop-hp', cpu: 'Core i3' },
+            { label: 'Laptop AMD Ryzen 9', cat: 'laptop-hp', cpu: 'Ryzen 9' },
+            { label: 'Laptop AMD Ryzen 7', cat: 'laptop-hp', cpu: 'Ryzen 7' },
+            { label: 'Laptop AMD Ryzen 5', cat: 'laptop-hp', cpu: 'Ryzen 5' },
+            { label: 'Laptop Snapdragon', cat: 'laptop-hp', cpu: 'Snapdragon' }
+            ]
+          },
+          {
+            title: 'Laptop theo kích thước',
+            items: [
+            { label: 'Laptop khoảng 13 inch', cat: 'laptop-hp', need: 'lt-size-13' },
+            { label: 'Laptop khoảng 14 inch', cat: 'laptop-hp', need: 'lt-size-14' },
+            { label: 'Laptop khoảng 15 inch', cat: 'laptop-hp', need: 'lt-size-15' },
+            { label: 'Laptop khoảng 16 inch', cat: 'laptop-hp', need: 'lt-size-16' },
+            { label: 'Laptop khoảng 17 inch', cat: 'laptop-hp', need: 'lt-size-17' }
+            ]
+          }
         ]
       },
       {
-        title: 'Laptop theo khoảng giá',
-        items: [
-          { label: 'Dưới 15 triệu', priceRange: 'under-15' },
-          { label: 'Từ 15 - 20 triệu', priceRange: '15-20' },
-          { label: 'Từ 20 - 30 triệu', priceRange: '20-30' },
-          { label: 'Từ 30 - 45 triệu', priceRange: '30-45' },
-          { label: 'Trên 45 triệu (Workstation / OMEN)', priceRange: 'over-45' }
+        groups: [
+          {
+            title: 'Laptop theo nhu cầu',
+            items: [
+            { label: 'Laptop AI', cat: 'laptop-hp', need: 'lt-ai', tag: 'HOT' },
+            { label: 'Laptop Học tập - Văn phòng', cat: 'laptop-hp', need: 'lt-hoctap' },
+            { label: 'Laptop Doanh nghiệp', cat: 'laptop-hp', need: 'lt-doanhnghiep' },
+            { label: 'Laptop cao cấp', cat: 'laptop-hp', need: 'lt-caocap' },
+            { label: 'Laptop Gaming', cat: 'laptop-hp', need: 'lt-gaming' },
+            { label: 'Laptop Đồ họa', cat: 'laptop-hp', need: 'lt-dohoa' },
+            { label: 'Laptop mỏng nhẹ', cat: 'laptop-hp', need: 'lt-mongnhe', tag: 'HOT' }
+            ]
+          },
+          {
+            title: 'Linh kiện - Phụ kiện Laptop',
+            items: [
+            { label: 'Bộ nhớ trong laptop', cat: 'linh-kien' },
+            { label: 'Giá làm mát Laptop', cat: 'phu-kien' },
+            { label: 'Chuột Laptop', cat: 'gaming-gear' },
+            { label: 'Túi & Balo Laptop', cat: 'phu-kien' },
+            { label: 'Sạc Laptop - Adapter', cat: 'phu-kien' },
+            { label: 'Pin Laptop', cat: 'phu-kien' },
+            { label: 'Màn hình Laptop', cat: 'man-hinh' },
+            { label: 'Bàn phím Laptop', cat: 'gaming-gear' }
+            ]
+          }
+        ]
+      },
+      {
+        groups: [
+          {
+            title: 'Laptop theo khoảng giá',
+            items: [
+            { label: 'Dưới 15 triệu', cat: 'laptop-hp', priceRange: 'under-15' },
+            { label: '15 triệu - 20 triệu', cat: 'laptop-hp', priceRange: '15-20' },
+            { label: '20 triệu - 25 triệu', cat: 'laptop-hp', priceRange: '20-25' },
+            { label: '25 triệu - 30 triệu', cat: 'laptop-hp', priceRange: '25-30' },
+            { label: '30 triệu - 35 triệu', cat: 'laptop-hp', priceRange: '30-35' },
+            { label: '35 triệu - 40 triệu', cat: 'laptop-hp', priceRange: '35-40' },
+            { label: '40 triệu - 50 triệu', cat: 'laptop-hp', priceRange: '40-50' },
+            { label: '50 triệu - 60 triệu', cat: 'laptop-hp', priceRange: '50-60' },
+            { label: 'Trên 60 triệu', cat: 'laptop-hp', priceRange: 'over-60' }
+            ]
+          },
+          {
+            title: 'Laptop Workstation', badge: 'HOT',
+            items: [
+            { label: 'Laptop Workstation Lenovo', cat: 'laptop-hp', brand: 'Lenovo', need: 'lt-workstation' },
+            { label: 'Laptop Workstation HP', cat: 'laptop-hp', brand: 'HP', need: 'lt-workstation' }
+            ]
+          },
+          {
+            title: 'Phần mềm bản quyền', badge: 'HOT',
+            items: [
+            { label: 'Phần mềm - Hệ điều hành', cat: 'phan-mem' },
+            { label: 'Phần mềm Microsoft Office', cat: 'phan-mem' },
+            { label: 'Phần mềm ứng dụng', cat: 'phan-mem' },
+            { label: 'Phần mềm diệt virus', cat: 'phan-mem' }
+            ]
+          }
         ]
       }
     ]
@@ -1699,6 +1791,63 @@ if (Array.isArray(window.CP_RICOH_SCANNERS)) {
 }
 if (Array.isArray(window.CP_PRINTERS_EXTRA)) {
   window.CP_PRODUCTS = window.CP_PRODUCTS.concat(window.CP_PRINTERS_EXTRA);
+}
+/* Mở rộng danh mục Laptop - Máy tính xách tay (dữ liệu rút gọn -> sản phẩm đầy đủ) */
+if (Array.isArray(window.CP_LAPTOP_ROWS)) {
+  window.CP_PRODUCTS = window.CP_PRODUCTS.concat(window.CP_LAPTOP_ROWS.map(function (r) {
+    var inStock = r.st === 1;
+    var gaming = r.nd.indexOf('lt-gaming') > -1;
+    var ai = r.nd.indexOf('lt-ai') > -1;
+    var up = String(r.b).toUpperCase();
+    var shortName = String(r.n).replace(/^(Laptop|Máy tính xách tay|Máy tính)\s+/i, '').replace(/\s*\(.*$/, '').slice(0, 52);
+    var badge, badgeType;
+    if (r.d >= 20) { badge = 'Giảm sốc ' + r.d + '%'; badgeType = 'hot'; }
+    else if (r.d > 0) { badge = 'Giảm ' + r.d + '%'; badgeType = 'hot'; }
+    else if (!inStock) { badge = 'Gọi đặt hàng'; badgeType = 'new'; }
+    else { badge = 'Đang bán chạy'; badgeType = 'hot'; }
+    var extra = [{ k: 'Đơn vị tính (ĐVT)', v: 'Chiếc' }];
+    if (r.mt) extra.unshift({ k: 'Chất liệu vỏ máy', v: r.mt });
+    return {
+      id: r.i,
+      sku: r.k,
+      name: r.n,
+      shortTitle: shortName,
+      category: 'laptop-hp',
+      extraCategories: r.b === 'Apple' ? ['san-pham-apple'] : [],
+      brand: r.b === 'Asus' ? 'ASUS' : r.b,
+      series: r.s,
+      price: r.p,
+      oldPrice: r.o,
+      discount: r.d,
+      badge: badge,
+      badgeType: badgeType,
+      promoTag: ai ? 'LAPTOP AI · ' + up : (gaming ? 'GAMING ' + up : 'LAPTOP ' + up),
+      image: r.im,
+      gallery: [r.im],
+      stock: inStock ? 'Còn hàng' : 'Gọi đặt hàng',
+      views: r.v,
+      isNew: r.nw === 1,
+      warranty: r.w + ' · Đầy đủ CO/CQ & Hóa đơn VAT',
+      attrs: {
+        cpu: r.c, cpuFull: r.c,
+        ram: r.r, ramFull: r.r,
+        ssd: r.ss, ssdFull: r.ss,
+        gpu: r.g, gpuFull: r.gf,
+        screen: r.sc, resolution: r.rs,
+        touch: r.t, refreshRate: r.hz, os: r.os
+      },
+      cpuKeys: r.ck,
+      needs: r.nd,
+      sizeGroup: r.sz,
+      extraSpecs: extra,
+      promos: [
+        'Hàng chính hãng ' + r.b + ' — Đầy đủ CO/CQ & Hóa đơn VAT',
+        'Giao hàng nhanh 2h nội thành Hà Nội · Hỗ trợ cài đặt phần mềm tận nơi',
+        'Hotline / Zalo tư vấn & đặt hàng: 0972 282 266'
+      ],
+      description: r.n + ' — sản phẩm chính hãng ' + r.b + ', cấu hình ' + r.c + ', RAM ' + r.r + ', ' + r.ss + ', màn hình ' + r.sc + ', bảo hành ' + r.w + '.'
+    };
+  }));
 }
 if (Array.isArray(window.CP_SOLUTIONS_PRODUCTS)) {
   window.CP_PRODUCTS = window.CP_PRODUCTS.concat(window.CP_SOLUTIONS_PRODUCTS);

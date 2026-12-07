@@ -108,6 +108,8 @@
                 if (it.sub) qArr.push('sub=' + encodeURIComponent(it.sub));
                 if (it.need) qArr.push('need=' + encodeURIComponent(it.need));
                 if (it.brand) qArr.push('brand=' + encodeURIComponent(it.brand));
+                if (it.cpu) qArr.push('cpu=' + encodeURIComponent(it.cpu));
+                if (it.priceRange) qArr.push('price=' + encodeURIComponent(it.priceRange));
                 var href = ROOT + 'index.html' + (qArr.length ? '?' + qArr.join('&') : '');
                 var dataAttr = '';
                 if (it.series) dataAttr += ' data-jump-series="' + esc(it.series) + '"';
@@ -308,6 +310,8 @@
           if (sb) qParts.push('sub=' + encodeURIComponent(sb));
           if (nd) qParts.push('need=' + encodeURIComponent(nd));
           if (br) qParts.push('brand=' + encodeURIComponent(br));
+          if (cp) qParts.push('cpu=' + encodeURIComponent(cp));
+          if (pr) qParts.push('price=' + encodeURIComponent(pr));
           if (qParts.length) {
             e.preventDefault();
             location.href = ROOT + 'index.html?' + qParts.join('&') + '#laptop-hp-catalog';
@@ -473,6 +477,13 @@
     { key: 'brand', label: 'Hãng', options: [
       { v: 'HP', l: 'HP' },
       { v: 'MSI', l: 'MSI' },
+      { v: 'Acer', l: 'Acer' },
+      { v: 'Dell', l: 'Dell' },
+      { v: 'Lenovo', l: 'Lenovo' },
+      { v: 'LG', l: 'LG' },
+      { v: 'Gigabyte', l: 'Gigabyte' },
+      { v: 'SingPC', l: 'SingPC' },
+      { v: 'Thunderobot', l: 'Thunderobot' },
       { v: 'Canon', l: 'Canon' },
       { v: 'Brother', l: 'Brother' },
       { v: 'Epson', l: 'Epson' },
@@ -497,19 +508,26 @@
     { key: 'priceRange', label: 'Giá', options: [
       { v: 'under-15', l: 'Dưới 15 triệu' },
       { v: '15-20', l: '15 - 20 triệu' },
-      { v: '20-30', l: '20 - 30 triệu' },
-      { v: '30-45', l: '30 - 45 triệu' },
-      { v: 'over-45', l: 'Trên 45 triệu' }
+      { v: '20-25', l: '20 - 25 triệu' },
+      { v: '25-30', l: '25 - 30 triệu' },
+      { v: '30-35', l: '30 - 35 triệu' },
+      { v: '35-40', l: '35 - 40 triệu' },
+      { v: '40-50', l: '40 - 50 triệu' },
+      { v: '50-60', l: '50 - 60 triệu' },
+      { v: 'over-60', l: 'Trên 60 triệu' }
     ]},
     { key: 'cpu', label: 'CPU', options: [
       { v: 'Core Ultra', l: 'Intel Core Ultra (AI)' },
       { v: 'Core i9', l: 'Intel Core i9' },
-      { v: 'Core i7', l: 'Intel Core i7' },
-      { v: 'Core i5', l: 'Intel Core i5' },
+      { v: 'Core i7', l: 'Intel Core i7 / Core 7' },
+      { v: 'Core i5', l: 'Intel Core i5 / Core 5' },
       { v: 'Core i3', l: 'Intel Core i3' },
-      { v: 'Ryzen', l: 'AMD Ryzen 5 / 7' },
+      { v: 'Ryzen 9', l: 'AMD Ryzen 9' },
+      { v: 'Ryzen 7', l: 'AMD Ryzen 7' },
+      { v: 'Ryzen 5', l: 'AMD Ryzen 5' },
+      { v: 'Ryzen', l: 'AMD Ryzen (tất cả)' },
       { v: 'Snapdragon', l: 'Snapdragon X Elite' },
-      { v: 'Apple M3', l: 'Apple M3' }
+      { v: 'Apple M', l: 'Apple M series' }
     ]},
     { key: 'ram', label: 'RAM', options: [
       { v: '8GB', l: '8GB' },
@@ -577,6 +595,13 @@
     return ranges.some(function (r) {
       if (r === 'under-15') return price > 0 && price < 15000000;
       if (r === '15-20') return price >= 15000000 && price < 20000000;
+      if (r === '20-25') return price >= 20000000 && price < 25000000;
+      if (r === '25-30') return price >= 25000000 && price < 30000000;
+      if (r === '30-35') return price >= 30000000 && price < 35000000;
+      if (r === '35-40') return price >= 35000000 && price < 40000000;
+      if (r === '40-50') return price >= 40000000 && price < 50000000;
+      if (r === '50-60') return price >= 50000000 && price < 60000000;
+      if (r === 'over-60') return price >= 60000000;
       if (r === '20-30') return price >= 20000000 && price < 30000000;
       if (r === '30-45') return price >= 30000000 && price <= 45000000;
       if (r === 'over-45') return price > 45000000;
@@ -597,6 +622,13 @@
       if (state.series !== 'all' && p.series !== state.series) return false;
       if (state.need) {
         var nneed = norm(state.need);
+        if (/^lt-/.test(state.need)) {
+          if (state.need.indexOf('lt-size-') === 0) {
+            if (p.sizeGroup !== state.need.slice(8)) return false;
+          } else if ((p.needs || []).indexOf(state.need) === -1) {
+            return false;
+          }
+        } else {
         var txt = norm((p.printerNeed || '') + ' ' + p.name + ' ' + (p.description || ''));
         if (nneed === 'gia dinh') {
           if (!(p.price > 0 && p.price <= 6500000)) return false;
@@ -604,6 +636,7 @@
           if (txt.indexOf('lan') === -1 && txt.indexOf('wifi') === -1 && txt.indexOf('dao mat') === -1 && txt.indexOf('da nang') === -1) return false;
         } else if (txt.indexOf(nneed) === -1) {
           return false;
+        }
         }
       }
       if (state.q) {
@@ -615,7 +648,10 @@
 
       var f = state.filters;
       if (f.brand.length && f.brand.indexOf(p.brand) === -1) return false;
-      if (f.cpu.length && f.cpu.indexOf(p.attrs.cpu) === -1) return false;
+      if (f.cpu.length) {
+        var keys = p.cpuKeys && p.cpuKeys.length ? p.cpuKeys : [p.attrs.cpu];
+        if (!f.cpu.some(function (c) { return keys.indexOf(c) > -1; })) return false;
+      }
       if (f.ram.length && f.ram.indexOf(p.attrs.ram) === -1) return false;
       if (f.ssd.length && f.ssd.indexOf(p.attrs.ssd) === -1) return false;
       if (f.gpu.length && !f.gpu.some(function (g) { return p.attrs.gpu.indexOf(g) > -1 || (g === 'RTX A500' && p.attrs.gpu.indexOf('RTX 3500') > -1); })) return false;
@@ -1782,6 +1818,10 @@
     var subParam = (usp.get('sub') || '').slice(0, 40);
     var ndParam = (usp.get('need') || '').slice(0, 48);
     var brParam = (usp.get('brand') || '').slice(0, 40);
+    var cpuParam = (usp.get('cpu') || '').slice(0, 24);
+    var priceParam = (usp.get('price') || '').slice(0, 12);
+    if (cpuParam && /^[A-Za-z0-9 ]+$/.test(cpuParam)) state.filters.cpu = [cpuParam];
+    if (priceParam && /^[a-z0-9\-]+$/i.test(priceParam)) state.filters.priceRange = [priceParam];
     if (catParam && CATS.some(function (c) { return c.id === catParam; })) state.category = catParam;
     if (srParam && /^[a-z0-9\- ]+$/i.test(srParam)) state.series = srParam;
     if (subParam && /^[a-z0-9\-]+$/i.test(subParam)) state.subType = subParam;
