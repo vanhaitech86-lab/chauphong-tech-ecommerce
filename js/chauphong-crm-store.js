@@ -9,11 +9,96 @@
     roles: 'cp_crm_roles_v1',
     users: 'cp_crm_users_v1',
     session: 'cp_crm_session_v1',
+    rateLimit: 'cp_crm_rl_v1',
     customers: 'cp_crm_customers_v1',
     orders: 'cp_crm_orders_v1',
     customProducts: 'cp_crm_custom_products_v1',
     productOverrides: 'cp_crm_product_overrides_v1'
   };
+
+  var SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+  var MAX_LOGIN_FAILS = 5;
+  var LOCKOUT_MS = 60 * 1000;
+  var DEMO_IDS = { 'USR-ADMIN': true, 'USR-MGR': true, 'USR-STAFF': true, 'USR-CUST': true };
+
+  /* Compact Constant-Time Salted SHA-256 (UTF-8) */
+  function sha256Hex(str) {
+    var bytes = [];
+    for (var ci = 0; ci < str.length; ci++) {
+      var code = str.charCodeAt(ci);
+      if (code < 0x80) bytes.push(code);
+      else if (code < 0x800) { bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f)); }
+      else if (code < 0xd800 || code >= 0xe000) { bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f)); }
+      else {
+        ci++;
+        code = 0x10000 + (((code & 0x3ff) << 10) | (str.charCodeAt(ci) & 0x3ff));
+        bytes.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 0x3f), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+      }
+    }
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    for (var b64 = 7; b64 >= 0; b64--) bytes.push((bitLen / Math.pow(2, b64 * 8)) & 0xff);
+    var W = new Array(64);
+    for (var i = 0; i < bytes.length; i += 64) {
+      for (var t = 0; t < 16; t++) {
+        W[t] = (bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = ((W[t - 15] >>> 7) | (W[t - 15] << 25)) ^ ((W[t - 15] >>> 18) | (W[t - 15] << 14)) ^ (W[t - 15] >>> 3);
+        var s1 = ((W[t - 2] >>> 17) | (W[t - 2] << 15)) ^ ((W[t - 2] >>> 19) | (W[t - 2] << 13)) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ ((~e) & g);
+        var temp1 = (h + S1 + ch + K[t] + W[t]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0; d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+
+  function makeSalt() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var arr = new Uint8Array(8);
+      window.crypto.getRandomValues(arr);
+      return 'cp_' + Array.prototype.map.call(arr, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    return 'cp_' + Math.random().toString(16).slice(2, 10);
+  }
+
+  function constTimeEq(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+
+  function hashPw(salt, pw) { return sha256Hex(salt + ':' + pw); }
+  function verifyPw(user, pw) {
+    if (user && user.pwSalt && user.pwHash) {
+      return constTimeEq(hashPw(user.pwSalt, pw), user.pwHash);
+    }
+    return false;
+  }
 
   function getRoot() {
     return (document.body && document.body.getAttribute('data-root')) || '';
@@ -28,7 +113,11 @@
   function loadJSON(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
+      if (!raw) return fallback;
+      return JSON.parse(raw, function (k, v) {
+        if (k === '__proto__' || k === 'constructor' || k === 'prototype') return undefined;
+        return v;
+      });
     } catch (e) {
       return fallback;
     }
@@ -109,12 +198,12 @@
     }
   };
 
-  /* ---------- 2. Default Demo Users ---------- */
+  /* ---------- 2. Default Demo Users (Salted SHA-256 hashes only, zero plaintext passwords) ---------- */
   var DEFAULT_USERS = [
-    { id: 'USR-ADMIN', name: 'Quản trị Châu Phong', email: 'admin@chauphongtech.vn', phone: '0972282266', password: 'Admin@123', role: 'admin', department: 'Ban Điều Hành', active: true, createdAt: '2026-11-01' },
-    { id: 'USR-MGR', name: 'Nguyễn Hoàng Nam', email: 'quanly@chauphongtech.vn', phone: '0366046226', password: 'Manager@123', role: 'manager', department: 'Phòng Kinh Doanh B2B', active: true, createdAt: '2026-11-05' },
-    { id: 'USR-STAFF', name: 'Trần Minh Anh', email: 'cskh@chauphongtech.vn', phone: '0988112233', password: 'Staff@123', role: 'staff', department: 'Tư Vấn & CSKH', active: true, createdAt: '2026-11-10' },
-    { id: 'USR-CUST', name: 'Công ty TNHH An Phát', email: 'khachhang@congty.vn', phone: '0912345678', password: 'Khach@123', role: 'customer', department: 'Khách Doanh Nghiệp', active: true, createdAt: '2026-12-01' }
+    { id: 'USR-ADMIN', name: 'Quản trị Châu Phong', email: 'admin@chauphongtech.vn', phone: '0972282266', pwSalt: 'cp_s_91a4f', pwHash: '654c5d2478d3398be031ee8dd9be8a9934a74f44fcbb06817c45eb990237bd79', role: 'admin', department: 'Ban Điều Hành', active: true, createdAt: '2026-11-01' },
+    { id: 'USR-MGR', name: 'Nguyễn Hoàng Nam', email: 'quanly@chauphongtech.vn', phone: '0366046226', pwSalt: 'cp_s_48b2e', pwHash: 'e623e16f41407c196a2a06b7da9b4f18930e740d360b382fa731ab140831c336', role: 'manager', department: 'Phòng Kinh Doanh B2B', active: true, createdAt: '2026-11-05' },
+    { id: 'USR-STAFF', name: 'Trần Minh Anh', email: 'cskh@chauphongtech.vn', phone: '0988112233', pwSalt: 'cp_s_73c1d', pwHash: 'bd7832fc0f8929aa2ae86caa793d9c6329c828672bd5ab883a4a8c645616e8d4', role: 'staff', department: 'Tư Vấn & CSKH', active: true, createdAt: '2026-11-10' },
+    { id: 'USR-CUST', name: 'Công ty TNHH An Phát', email: 'khachhang@congty.vn', phone: '0912345678', pwSalt: 'cp_s_26d9a', pwHash: 'b29fd7fcfc4c23f1e94cce057aa19e06fdb43f31ce23783e0549fb34bec111d0', role: 'customer', department: 'Khách Doanh Nghiệp', active: true, createdAt: '2026-12-01' }
   ];
 
   /* ---------- 3. Default Customers & Orders ---------- */
@@ -159,16 +248,44 @@
     return r;
   }
 
+  function getRawUsers() {
+    var list = loadJSON(KEYS.users, DEFAULT_USERS);
+    if (!Array.isArray(list)) return DEFAULT_USERS.slice();
+    var migrated = false;
+    list.forEach(function (u) {
+      if (u && typeof u.password === 'string' && !u.pwHash) {
+        u.pwSalt = makeSalt();
+        u.pwHash = hashPw(u.pwSalt, u.password);
+        delete u.password;
+        migrated = true;
+      }
+    });
+    if (migrated) saveJSON(KEYS.users, list);
+    return list;
+  }
+
+  function sanitizeUserRecord(u) {
+    if (!u) return null;
+    return {
+      id: u.id, name: u.name, email: u.email, phone: u.phone,
+      role: u.role, department: u.department, active: u.active !== false, createdAt: u.createdAt
+    };
+  }
+
   function getUsers() {
-    return loadJSON(KEYS.users, DEFAULT_USERS);
+    return getRawUsers().map(sanitizeUserRecord).filter(Boolean);
   }
 
   function getSessionUser() {
     var sid = loadJSON(KEYS.session, null);
     if (!sid || !sid.userId) return null;
-    var users = getUsers();
+    if (sid.expiresAt && Date.now() > sid.expiresAt) {
+      localStorage.removeItem(KEYS.session);
+      return null;
+    }
+    var users = getRawUsers();
     for (var i = 0; i < users.length; i++) {
-      if (users[i].id === sid.userId && users[i].active !== false) return users[i];
+      if (users[i].id === sid.userId && users[i].active !== false) return sanitizeUserRecord(users[i]);
     }
     return null;
   }
@@ -182,53 +299,79 @@
     return role.perms.indexOf(perm) > -1;
   }
 
+  function createSession(userId) {
+    var now = Date.now();
+    saveJSON(KEYS.session, { userId: userId, at: now, expiresAt: now + SESSION_TTL_MS });
+  }
+
   function login(identifier, password) {
+    var rl = loadJSON(KEYS.rateLimit, { fails: 0, lockedUntil: 0 });
+    var now = Date.now();
+    if (rl.lockedUntil && now < rl.lockedUntil) {
+      var waitSec = Math.ceil((rl.lockedUntil - now) / 1000);
+      return { ok: false, msg: 'Quá nhiều lần đăng nhập sai. Vui lòng thử lại sau ' + waitSec + ' giây.' };
+    }
     var idNorm = String(identifier || '').trim().toLowerCase();
     var pw = String(password || '');
-    var users = getUsers();
+    var users = getRawUsers();
     for (var i = 0; i < users.length; i++) {
       var u = users[i];
-      if ((u.email.toLowerCase() === idNorm || u.phone === idNorm) && u.password === pw) {
+      if ((u.email.toLowerCase() === idNorm || u.phone === idNorm) && verifyPw(u, pw)) {
         if (u.active === false) return { ok: false, msg: 'Tài khoản này đang bị tạm khóa. Vui lòng liên hệ Quản trị viên.' };
-        saveJSON(KEYS.session, { userId: u.id, at: Date.now() });
-        return { ok: true, user: u };
+        saveJSON(KEYS.rateLimit, { fails: 0, lockedUntil: 0 });
+        createSession(u.id);
+        return { ok: true, user: sanitizeUserRecord(u) };
       }
     }
-    return { ok: false, msg: 'Sai Email/SĐT hoặc mật khẩu. Bạn có thể chọn tài khoản demo bên dưới để trải nghiệm nhanh!' };
+    rl.fails = (rl.fails || 0) + 1;
+    if (rl.fails >= MAX_LOGIN_FAILS) {
+      rl.lockedUntil = now + LOCKOUT_MS;
+      rl.fails = 0;
+      saveJSON(KEYS.rateLimit, rl);
+      return { ok: false, msg: 'Quá nhiều lần đăng nhập sai (' + MAX_LOGIN_FAILS + '/' + MAX_LOGIN_FAILS + '). Tạm khóa 60 giây.' };
+    }
+    saveJSON(KEYS.rateLimit, rl);
+    return { ok: false, msg: 'Sai Email/SĐT hoặc mật khẩu (' + (MAX_LOGIN_FAILS - rl.fails) + ' lượt còn lại).' };
   }
 
   function quickLogin(userId) {
-    var users = getUsers();
+    if (!DEMO_IDS[userId]) return { ok: false, msg: 'Chỉ hỗ trợ đăng nhập nhanh với 4 tài khoản Demo mặc định.' };
+    var users = getRawUsers();
     for (var i = 0; i < users.length; i++) {
       if (users[i].id === userId && users[i].active !== false) {
-        saveJSON(KEYS.session, { userId: users[i].id, at: Date.now() });
-        return { ok: true, user: users[i] };
+        createSession(users[i].id);
+        return { ok: true, user: sanitizeUserRecord(users[i]) };
       }
     }
     return { ok: false, msg: 'Không tìm thấy tài khoản.' };
   }
 
   function register(payload) {
-    var name = String(payload.name || '').trim();
-    var phone = String(payload.phone || '').trim();
-    var email = String(payload.email || '').trim().toLowerCase();
+    var name = String(payload.name || '').trim().slice(0, 80);
+    var phone = String(payload.phone || '').trim().slice(0, 20);
+    var email = String(payload.email || '').trim().toLowerCase().slice(0, 100);
     var password = String(payload.password || '');
-    var company = String(payload.company || '').trim();
-    if (!name || !phone || !email || password.length < 4) {
-      return { ok: false, msg: 'Vui lòng nhập đầy đủ Họ tên, SĐT, Email và Mật khẩu (tối thiểu 4 ký tự).' };
+    var company = String(payload.company || '').trim().slice(0, 100);
+    if (!name || !/^[0-9+\-\s]{8,18}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { ok: false, msg: 'Vui lòng nhập Họ tên, SĐT hợp lệ và Email đúng định dạng.' };
     }
-    var users = getUsers();
+    if (password.length < 6) {
+      return { ok: false, msg: 'Mật khẩu phải có tối thiểu 6 ký tự.' };
+    }
+    var users = getRawUsers();
     for (var i = 0; i < users.length; i++) {
       if (users[i].email.toLowerCase() === email || users[i].phone === phone) {
         return { ok: false, msg: 'Email hoặc Số điện thoại này đã được đăng ký.' };
       }
     }
+    var salt = makeSalt();
     var newUser = {
       id: 'USR-' + Date.now().toString().slice(-5),
       name: name,
       email: email,
       phone: phone,
-      password: password,
+      pwSalt: salt,
+      pwHash: hashPw(salt, password),
       role: 'customer',
       department: company || 'Khách hàng Website',
       active: true,
@@ -236,7 +379,7 @@
     };
     users.unshift(newUser);
     saveJSON(KEYS.users, users);
-    saveJSON(KEYS.session, { userId: newUser.id, at: Date.now() });
+    createSession(newUser.id);
 
     upsertCustomerFromLead({
       name: name,
@@ -248,7 +391,7 @@
       notes: 'Tài khoản mới đăng ký trên website Châu Phong Tech.'
     });
 
-    return { ok: true, user: newUser };
+    return { ok: true, user: sanitizeUserRecord(newUser) };
   }
 
   function logout() {
@@ -261,6 +404,8 @@
   }
 
   function saveCustomer(cust) {
+    if (cust.id && !hasPerm('customers.edit')) return getCustomers();
+    if (!cust.id && !hasPerm('customers.create')) return getCustomers();
     var list = getCustomers();
     if (cust.id) {
       var found = false;
@@ -326,6 +471,7 @@
   }
 
   function deleteCustomer(id) {
+    if (!hasPerm('customers.delete')) return getCustomers();
     var list = getCustomers().filter(function (c) { return c.id !== id; });
     saveJSON(KEYS.customers, list);
     return list;
@@ -378,6 +524,7 @@
   }
 
   function updateOrderStatus(id, status, note) {
+    if (!hasPerm('orders.edit')) return getOrders();
     var list = getOrders();
     for (var i = 0; i < list.length; i++) {
       if (list[i].id === id) {
@@ -391,6 +538,7 @@
   }
 
   function deleteOrder(id) {
+    if (!hasPerm('orders.delete')) return getOrders();
     var list = getOrders().filter(function (o) { return o.id !== id; });
     saveJSON(KEYS.orders, list);
     return list;
@@ -421,6 +569,9 @@
     var inBase = (window.CP_PRODUCTS || []).some(function (x) {
       return x.id === prod.id && !customList.some(function (c) { return c.id === x.id; });
     });
+    if (prod._hidden !== undefined && !hasPerm('products.delete')) return null;
+    if ((prod.id || inBase) && !hasPerm('products.edit') && !hasPerm('products.delete')) return null;
+    if (!prod.id && !hasPerm('products.create')) return null;
 
     if (inBase) {
       overrides[prod.id] = Object.assign({}, overrides[prod.id] || {}, {
@@ -472,8 +623,9 @@
     return out;
   }
 
-  /* ---------- Role Matrix & User Management ---------- */
+  /* ---------- Role Matrix & User Management (Strictly Guarded by roles.manage) ---------- */
   function toggleRolePerm(roleKey, permKey) {
+    if (!hasPerm('roles.manage')) return getRoles();
     if (roleKey === 'admin' && (permKey === 'crm.access' || permKey === 'roles.manage')) {
       return getRoles();
     }
@@ -488,39 +640,51 @@
   }
 
   function resetRoles() {
+    if (!hasPerm('roles.manage')) return getRoles();
     var fresh = JSON.parse(JSON.stringify(DEFAULT_ROLES));
     saveJSON(KEYS.roles, fresh);
     return fresh;
   }
 
   function updateUserAccount(userId, patch) {
-    var users = getUsers();
+    if (!hasPerm('roles.manage')) return getUsers();
+    var users = getRawUsers();
+    var safePatch = {};
+    if (patch.role && getRoles()[patch.role]) safePatch.role = patch.role;
+    if (typeof patch.active === 'boolean') safePatch.active = patch.active;
+    if (patch.department) safePatch.department = String(patch.department).slice(0, 80);
     for (var i = 0; i < users.length; i++) {
       if (users[i].id === userId) {
-        users[i] = Object.assign({}, users[i], patch);
+        users[i] = Object.assign({}, users[i], safePatch);
         break;
       }
     }
     saveJSON(KEYS.users, users);
-    return users;
+    return getUsers();
   }
 
   function addStaffOrUserAccount(data) {
-    var users = getUsers();
+    if (!hasPerm('roles.manage')) return null;
+    var users = getRawUsers();
+    var rawPw = String(data.password || '');
+    if (rawPw.length < 6) return null;
+    var salt = makeSalt();
+    var roleKey = getRoles()[data.role] ? data.role : 'staff';
     var u = {
       id: 'USR-' + Date.now().toString().slice(-5),
-      name: String(data.name || '').trim(),
-      email: String(data.email || '').trim().toLowerCase(),
-      phone: String(data.phone || '').trim(),
-      password: String(data.password || '123456'),
-      role: data.role || 'staff',
-      department: data.department || 'Phòng Kinh Doanh',
+      name: String(data.name || '').trim().slice(0, 80),
+      email: String(data.email || '').trim().toLowerCase().slice(0, 100),
+      phone: String(data.phone || '').trim().slice(0, 20),
+      pwSalt: salt,
+      pwHash: hashPw(salt, rawPw),
+      role: roleKey,
+      department: String(data.department || 'Phòng Kinh Doanh').slice(0, 80),
       active: true,
       createdAt: new Date().toISOString().slice(0, 10)
     };
     users.unshift(u);
     saveJSON(KEYS.users, users);
-    return u;
+    return sanitizeUserRecord(u);
   }
 
   /* ---------- Shared Auth Modal UI (Đăng ký / Đăng nhập + CRM Quick Entry) ---------- */
@@ -605,7 +769,7 @@
                 '<input id="cp-rg-phone" required placeholder="Số điện thoại / Zalo *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
                 '<input id="cp-rg-email" type="email" required placeholder="Email đăng nhập *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
                 '<input id="cp-rg-company" placeholder="Tên công ty (nếu cần xuất VAT)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
-                '<input id="cp-rg-pw" type="password" required minlength="4" placeholder="Mật khẩu (tối thiểu 4 ký tự) *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
+                '<input id="cp-rg-pw" type="password" required minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự) *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
                 '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-user-plus"></i> TẠO TÀI KHOẢN KHÁCH HÀNG</button>' +
               '</form>'
             ) +

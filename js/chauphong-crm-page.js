@@ -14,6 +14,13 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s) return '#';
+    if (/^(?:javascript|data|vbscript):/i.test(s)) return '#';
+    if (/^(?:https?:\/\/|mailto:|tel:|\/|\.\.?\/|img\/|pages\/|#)/i.test(s)) return s;
+    return '#';
+  }
   function money(n) { return Number(n || 0).toLocaleString('vi-VN') + ' ₫'; }
 
   var uiState = {
@@ -251,7 +258,7 @@
       '</tr></thead><tbody>' +
         slice.map(function (p) {
           return '<tr>' +
-            '<td><img src="' + root + esc(p.image || 'img/products/real/cp-hp-04-1.jpg') + '" style="width:46px;height:46px;object-fit:contain;border:1px solid #e2e8f0;border-radius:6px;background:#fff"></td>' +
+            '<td><img src="' + esc(safeUrl(root + (p.image || 'img/products/real/cp-hp-04-1.jpg'))) + '" style="width:46px;height:46px;object-fit:contain;border:1px solid #e2e8f0;border-radius:6px;background:#fff"></td>' +
             '<td style="max-width:280px"><strong>' + esc(p.shortTitle || p.name) + '</strong><br><small style="color:#64748b">ID: ' + esc(p.id) + '</small></td>' +
             '<td><small>' + esc(p.brand) + '<br>' + esc(p.category) + '</small></td>' +
             '<td><strong style="color:#d42333">' + (p.price > 0 ? money(p.price) : 'Liên hệ') + '</strong></td>' +
@@ -695,7 +702,7 @@
           '<option value="admin">Admin Cấp 1 (Quản trị Toàn quyền)</option>' +
           '<option value="customer">Khách hàng Cấp 4 (Thành viên)</option>' +
         '</select>' +
-        '<input id="fu-pw" type="password" required value="123456" placeholder="Mật khẩu *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">',
+        '<input id="fu-pw" type="password" required minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự) *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">',
         function (m) {
           CRM.addStaffOrUserAccount({
             name: $('#fu-name', m).value, email: $('#fu-email', m).value,

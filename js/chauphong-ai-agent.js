@@ -15,6 +15,12 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s || /^(?:javascript|data|vbscript):/i.test(s)) return '#';
+    if (/^(?:https:\/\/|tel:|mailto:|#|index\.html|\.\.\/|pages\/|img\/)/i.test(s)) return s;
+    return '#';
+  }
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   }
@@ -230,20 +236,20 @@
         if (payload.products && payload.products.length) {
           html += '<div class="cp-ai-cards">' + payload.products.map(function (p) {
             return '<div class="cp-ai-card">' +
-              '<img src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '">' +
+              '<img src="' + esc(safeUrl(ROOT + p.image)) + '" alt="' + esc(p.shortTitle) + '">' +
               '<div class="cp-ai-card-info">' +
                 '<div class="cp-ai-card-title">' + esc(p.shortTitle) + '</div>' +
                 '<div class="cp-ai-card-price">' + money(p.price) + '</div>' +
                 '<div class="cp-ai-card-btns">' +
-                  '<button type="button" data-ai-detail="' + p.id + '"><i class="fa fa-search-plus"></i> Xem chi tiết</button>' +
-                  '<button type="button" class="add" data-aicart="' + p.id + '"><i class="fa fa-cart-plus"></i> + Giỏ</button>' +
+                  '<button type="button" data-ai-detail="' + esc(p.id) + '"><i class="fa fa-search-plus"></i> Xem chi tiết</button>' +
+                  '<button type="button" class="add" data-aicart="' + esc(p.id) + '"><i class="fa fa-cart-plus"></i> + Giỏ</button>' +
                 '</div>' +
               '</div>' +
             '</div>';
           }).join('') + '</div>';
         }
         if (payload.link) {
-          html += '<div style="margin-top:8px"><a class="cp-ai-link-btn" href="' + payload.link.href + '">' + esc(payload.link.label) + ' &rarr;</a></div>';
+          html += '<div style="margin-top:8px"><a class="cp-ai-link-btn" href="' + esc(safeUrl(payload.link.href)) + '">' + esc(payload.link.label) + ' &rarr;</a></div>';
         }
         if (payload.showLead) {
           html += '<form class="cp-ai-lead-form">' +

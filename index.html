@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https://img.vietqr.io data: blob:; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Laptop HP Chính Hãng, Apple, PC AI, Gaming &amp; Thiết Bị CNTT | Châu Phong Tech</title>
   <meta name="description" content="Công ty TNHH Công nghệ và Thương mại Châu Phong (MST: 0110692219) - Phân phối Laptop HP chính hãng (EliteBook, ProBook, Victus, OmniBook, ZBook), Apple, PC AI, PC Gaming, Màn hình, Linh kiện, Thiết bị văn phòng &amp; mạng. Hotline/Zalo: 0972 282 266.">
   <meta name="keywords" content="Laptop HP chính hãng, HP EliteBook, HP ProBook, HP Victus, HP OmniBook, HP ZBook, PC AI, PC Gaming, Màn hình máy tính, Thiết bị mạng, Châu Phong Tech, 0972282266">
@@ -75,8 +77,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/chauphong.css?v=20261207a">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/chauphong.css?v=20261207sec">
 </head>
 <body data-root="" data-page="home">
 
@@ -112,15 +114,15 @@
               <a href="#laptop-hp-catalog" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-laptop"></i> Săn Deal Laptop Ngay</a>
             </div>
             <div class="cp-podium-showcase">
-              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-01')">
+              <div class="cp-podium-item" data-open-detail="CP-HP-01">
                 <img src="img/products/real/cp-hp-01-1.jpg" alt="HP Gaming Victus 15">
                 <span>Victus 15 AI</span>
               </div>
-              <div class="cp-podium-item main" onclick="window.openCPProductDetail('CP-HP-04')">
+              <div class="cp-podium-item main" data-open-detail="CP-HP-04">
                 <img src="img/products/real/cp-hp-04-1.jpg" alt="HP OmniBook 5 AI 16">
                 <span>OmniBook 5 AI</span>
               </div>
-              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-11')">
+              <div class="cp-podium-item" data-open-detail="CP-HP-11">
                 <img src="img/products/real/cp-hp-11-1.jpg" alt="HP ProBook 440 G11">
                 <span>ProBook 440</span>
               </div>
@@ -136,15 +138,15 @@
               <a href="#cp-deals-showcase" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-fire"></i> Xem Deal Sốc Giờ Vàng</a>
             </div>
             <div class="cp-podium-showcase">
-              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-02')">
+              <div class="cp-podium-item" data-open-detail="CP-HP-02">
                 <img src="img/products/real/cp-hp-02-1.jpg" alt="HP Laptop">
                 <span style="color:#dc2626">Giảm tới 28%</span>
               </div>
-              <div class="cp-podium-item main" onclick="window.openCPProductDetail('CP-HP-05')">
+              <div class="cp-podium-item main" data-open-detail="CP-HP-05">
                 <img src="img/products/real/cp-hp-05-1.jpg" alt="HP EliteBook">
                 <span style="color:#dc2626">HOT Deal AI</span>
               </div>
-              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-HP-03')">
+              <div class="cp-podium-item" data-open-detail="CP-HP-03">
                 <img src="img/products/real/cp-hp-03-1.jpg" alt="HP Pavilion">
                 <span style="color:#dc2626">Giá cực sốc</span>
               </div>
@@ -157,18 +159,18 @@
               <span class="cp-hero-kicker"><i class="fa fa-print"></i> THIẾT BỊ VĂN PHÒNG CHÍNH HÃNG CO/CQ</span>
               <h2 style="margin:6px 0 8px;font-size:22px;font-weight:900;line-height:1.2;color:#fff">XẢ KHO 92 MÁY IN · 92 PHOTOCOPY · 54 MÁY SCAN RICOH</h2>
               <p style="margin:0 0 12px;font-size:13px;color:rgba(255,255,255,0.9)">HP, Canon, Brother, Epson, Ricoh, Fujifilm, Kyocera — Lắp đặt tận nơi, hóa đơn VAT đầy đủ cho doanh nghiệp &amp; cơ quan.</p>
-              <a href="#laptop-hp-catalog" class="btn-glow-red" onclick="window.CP_SELECT_CATEGORY && window.CP_SELECT_CATEGORY('thiet-bi-van-phong')" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-cubes"></i> Khám Phá Thiết Bị Văn Phòng</a>
+              <a href="#laptop-hp-catalog" class="btn-glow-red" data-jump-sol="thiet-bi-van-phong" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-cubes"></i> Khám Phá Thiết Bị Văn Phòng</a>
             </div>
             <div class="cp-podium-showcase">
-              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-AI-01')">
+              <div class="cp-podium-item" data-open-detail="CP-AI-01">
                 <img src="img/products/real/cp-ai-01-1.jpg" alt="PC AI Trạm làm việc">
                 <span style="color:#1e40af">PC AI Doanh nghiệp</span>
               </div>
-              <div class="cp-podium-item main" onclick="window.openCPProductDetail('CP-VP-01')">
+              <div class="cp-podium-item main" data-open-detail="CP-VP-01">
                 <img src="img/products/real/cp-vp-01-1.jpg" alt="Máy in &amp; Scan Văn Phòng">
                 <span style="color:#1e40af">Máy In - Scan Pro</span>
               </div>
-              <div class="cp-podium-item" onclick="window.openCPProductDetail('CP-SRV-01')">
+              <div class="cp-podium-item" data-open-detail="CP-SRV-01">
                 <img src="img/products/real/cp-srv-01-1.jpg" alt="Server HPE Chính Hãng">
                 <span style="color:#1e40af">Server &amp; Lưu trữ</span>
               </div>
@@ -233,7 +235,7 @@
                 <div style="font-size:11px;opacity:.88">Hotline / Zalo Tư Vấn 24/7</div>
                 <div style="font-size:17px;font-weight:800;color:#fde047">0972 282 266</div>
               </div>
-              <a href="https://zalo.me/0972282266" target="_blank" rel="noopener" class="btn-glow-red"><i class="fa fa-comments"></i> Chat Zalo</a>
+              <a href="https://zalo.me/0972282266" target="_blank" rel="noopener noreferrer" class="btn-glow-red"><i class="fa fa-comments"></i> Chat Zalo</a>
             </div>
           </div>
         </div>
@@ -287,7 +289,7 @@
     <section id="cp-solutions-showcase" class="cp-cap-section" aria-label="Sản phẩm &amp; Giải pháp Châu Phong">
       <div class="cp-sort-row" style="margin-bottom:12px">
         <h2 class="cp-page-h1"><i class="fa fa-signal" style="color:#2563eb"></i> Sản Phẩm, Phần Mềm, Bản Đồ 3D &amp; Thiết Bị Đo Kiểm <span>Châu Phong (14 SP)</span></h2>
-        <button type="button" class="cp-pill-btn" onclick="window.CP_SELECT_CATEGORY('giai-phap-chau-phong');document.getElementById('laptop-hp-catalog').scrollIntoView({behavior:'smooth'});">
+        <button type="button" class="cp-pill-btn" data-jump-sol="giai-phap-chau-phong">
           Xem trong bộ lọc chính &rarr;
         </button>
       </div>
@@ -332,11 +334,11 @@
   <script src="data/chauphong-office.js"></script>
   <script src="data/chauphong-ricoh-scanners.js"></script>
   <script src="data/chauphong-printers-extra.js"></script>
-  <script src="data/chauphong-solutions.js?v=20261206d"></script>
-  <script src="data/chauphong-real-media.js?v=20261206d"></script>
-  <script src="data/chauphong-data.js?v=20261206d"></script>
-  <script src="js/chauphong-crm-store.js?v=20261206d"></script>
-  <script src="js/chauphong-app.js?v=20261207a"></script>
-  <script src="js/chauphong-ai-agent.js?v=20261206d"></script>
+  <script src="data/chauphong-solutions.js?v=20261207sec"></script>
+  <script src="data/chauphong-real-media.js?v=20261207sec"></script>
+  <script src="data/chauphong-data.js?v=20261207sec"></script>
+  <script src="js/chauphong-crm-store.js?v=20261207sec"></script>
+  <script src="js/chauphong-app.js?v=20261207sec"></script>
+  <script src="js/chauphong-ai-agent.js?v=20261207sec"></script>
 </body>
 </html>

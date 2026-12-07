@@ -15,6 +15,12 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s || /^(?:javascript|data|vbscript):/i.test(s)) return '#';
+    if (/^(?:https:\/\/|tel:|mailto:|#|index\.html|\.\.\/|pages\/|img\/)/i.test(s)) return s;
+    return '#';
+  }
   function money(n) { return n && Number(n) > 0 ? Number(n).toLocaleString('vi-VN') + ' ₫' : 'Liên hệ 0972 282 266'; }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
 
@@ -132,7 +138,7 @@
       '<a href="' + ROOT + 'index.html#laptop-hp-catalog"><i class="fa fa-laptop"></i> Laptop HP Chính Hãng</a>' +
       '<a href="' + ROOT + 'pages/gioi-thieu.html"><i class="fa fa-building-o"></i> Giới Thiệu Công Ty</a>' +
       '<a href="' + ROOT + 'pages/gioi-thieu.html#warranty"><i class="fa fa-shield"></i> Chính Sách Bảo Hành</a>' +
-      '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener"><i class="fa fa-comments"></i> Zalo Tư Vấn: ' + C.hotline + '</a>' +
+      '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer"><i class="fa fa-comments"></i> Zalo Tư Vấn: ' + C.hotline + '</a>' +
       '<a href="' + ROOT + 'pages/contact.html"><i class="fa fa-map-marker"></i> Số 83 Hào Nam, Hà Nội</a>' +
       '<a href="' + ROOT + 'index.html#cp-deals-showcase" style="color:#fde047;font-weight:700"><i class="fa fa-bolt"></i> DEAL SỐC GIỜ VÀNG GIẢM TỚI 42%</a>' +
       '<a href="' + ROOT + 'index.html#laptop-hp-catalog" style="color:#fed7aa;font-weight:700"><i class="fa fa-gift"></i> Đặc Quyền Sinh Viên · Ưu Đãi Laptop Tới 1.500.000đ</a>';
@@ -221,7 +227,7 @@
               '<span><i class="fa fa-shield"></i> Bảo hành nơi sử dụng</span>' +
               '<span><i class="fa fa-credit-card"></i> Thanh toán linh hoạt</span>' +
             '</div>' +
-            '<a class="cp-deal-btn" href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener">' +
+            '<a class="cp-deal-btn" href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer">' +
               '<i class="fa fa-bolt"></i> DEAL HOT · ' + C.hotline +
             '</a>' +
           '</nav>' +
@@ -385,7 +391,7 @@
           '</ul></div>' +
           '<div><h4>Thông tin xuất hóa đơn VAT</h4>' +
             '<p style="font-size:12.2px;margin:0 0 8px;color:#334155"><strong>' + C.name + '</strong><br>Mã số thuế: <strong>' + C.mst + '</strong><br>Địa chỉ: ' + C.addressMain + '</p>' +
-            '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="cp-pill-btn" style="padding:5px 12px"><i class="fa fa-comments"></i> Chat Zalo 0972 282 266</a>' +
+            '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer" class="cp-pill-btn" style="padding:5px 12px"><i class="fa fa-comments"></i> Chat Zalo 0972 282 266</a>' +
           '</div>' +
         '</div>' +
       '</section>' +
@@ -395,13 +401,13 @@
             '<h5>SHOWROOM &amp; VĂN PHÒNG HÀ NỘI</h5>' +
             '<div><i class="fa fa-map-marker"></i> ' + C.addressMain + '</div>' +
             '<div><i class="fa fa-clock-o"></i> Giờ mở cửa: 08h00 - 21h00</div>' +
-            '<div><a class="map-link" href="https://maps.google.com/?q=83+Hao+Nam,+Dong+Da,+Ha+Noi" target="_blank" rel="noopener">[Bản đồ đường đi]</a></div>' +
+            '<div><a class="map-link" href="https://maps.google.com/?q=83+Hao+Nam,+Dong+Da,+Ha+Noi" target="_blank" rel="noopener noreferrer">[Bản đồ đường đi]</a></div>' +
           '</div>' +
           '<div class="cp-dir-card">' +
             '<h5>BÁN HÀNG TRỰC TUYẾN &amp; ZALO</h5>' +
             '<div><i class="fa fa-phone"></i> Hotline / Zalo: <strong>' + C.hotline + '</strong></div>' +
             '<div><i class="fa fa-phone-square"></i> Điện thoại: ' + C.tel + '</div>' +
-            '<div><a class="zalo-link" href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener">Chat Zalo ngay (0972 282 266)</a></div>' +
+            '<div><a class="zalo-link" href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer">Chat Zalo ngay (0972 282 266)</a></div>' +
           '</div>' +
           '<div class="cp-dir-card">' +
             '<h5>KINH DOANH DỰ ÁN &amp; DOANH NGHIỆP</h5>' +
@@ -421,7 +427,7 @@
       '</div>' +
       '<div class="cp-float-dock">' +
         '<a class="cp-dock-btn cp-dock-cap" href="' + ROOT + 'pages/contact.html" title="Liên hệ &amp; Báo giá"><i class="fa fa-envelope"></i></a>' +
-        '<a class="cp-dock-btn cp-dock-zalo" href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" title="Chat Zalo 0972 282 266">Zalo</a>' +
+        '<a class="cp-dock-btn cp-dock-zalo" href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0972 282 266">Zalo</a>' +
         '<a class="cp-dock-btn cp-dock-call" href="tel:' + C.hotlineRaw + '" title="Gọi ngay 0972 282 266"><i class="fa fa-phone"></i></a>' +
       '</div>' +
       '<button class="cp-compare-pill" id="cp-compare-pill" type="button" style="display:none"><i class="fa fa-balance-scale"></i> So sánh (<span id="cp-compare-pill-count">0</span>)</button>';
@@ -804,13 +810,13 @@
     var badgeCls = p.badgeType === 'new' ? 'new' : 'hot';
     var lbl = p.specLabels || ['CPU/Chip', 'RAM', 'Lưu trữ', 'Đồ họa/Cổng', 'Màn/Chuẩn', 'OS'];
     var lastSpecVal = (p.specLabels && p.attrs && p.attrs.touch) ? p.attrs.touch : ((p.attrs && p.attrs.os) || 'Windows / Web');
-    return (headerHtml || '') + '<article class="cp-p-card" data-pid="' + p.id + '">' +
+    return (headerHtml || '') + '<article class="cp-p-card" data-pid="' + esc(p.id) + '">' +
       '<span class="cp-p-top-badge ' + badgeCls + '">' + esc(p.badge) + '</span>' +
-      '<a class="cp-p-img-wrap" href="#" data-view-detail="' + p.id + '">' +
-        '<img loading="lazy" src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '">' +
+      '<a class="cp-p-img-wrap" href="#" data-view-detail="' + esc(p.id) + '">' +
+        '<img loading="lazy" src="' + esc(safeUrl(ROOT + p.image)) + '" alt="' + esc(p.shortTitle) + '">' +
       '</a>' +
       '<div class="cp-p-promo-strip"><i class="fa fa-fire"></i> ' + esc(p.promoTag) + '</div>' +
-      '<h3 class="cp-p-title"><a href="#" data-view-detail="' + p.id + '">' + esc(p.name) + '</a></h3>' +
+      '<h3 class="cp-p-title"><a href="#" data-view-detail="' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
       '<div class="cp-p-price-block">' +
         '<div class="cp-p-price">' + money(p.price) + '</div>' +
         '<div class="cp-p-old-row">' +
@@ -1046,10 +1052,10 @@
               '<div>' +
                 items.map(function (it) {
                   return '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0">' +
-                    '<img src="' + ROOT + it.p.image + '" style="width:54px;height:54px;object-fit:contain;border:1px solid #e2e8f0;border-radius:6px">' +
+                    '<img src="' + esc(safeUrl(ROOT + it.p.image)) + '" style="width:54px;height:54px;object-fit:contain;border:1px solid #e2e8f0;border-radius:6px">' +
                     '<div style="flex:1"><div style="font-weight:600;font-size:12.5px">' + esc(it.p.shortTitle) + '</div><div style="color:#d42333;font-weight:700">' + money(it.p.price) + '</div></div>' +
-                    '<input type="number" min="1" value="' + it.qty + '" data-cqty="' + it.p.id + '" style="width:52px;padding:4px;border:1px solid #cbd5e1;border-radius:5px">' +
-                    '<button type="button" data-crem="' + it.p.id + '" style="border:none;background:#fee2e2;color:#b91c1c;padding:5px 9px;border-radius:5px;cursor:pointer">&times;</button>' +
+                    '<input type="number" min="1" value="' + it.qty + '" data-cqty="' + esc(it.p.id) + '" style="width:52px;padding:4px;border:1px solid #cbd5e1;border-radius:5px">' +
+                    '<button type="button" data-crem="' + esc(it.p.id) + '" style="border:none;background:#fee2e2;color:#b91c1c;padding:5px 9px;border-radius:5px;cursor:pointer">&times;</button>' +
                   '</div>';
                 }).join('') +
                 '<div style="margin-top:12px;font-size:16px;font-weight:800;display:flex;justify-content:space-between"><span>Tổng thanh toán (Đã VAT):</span><span style="color:#d42333">' + money(total) + '</span></div>' +
@@ -1064,7 +1070,7 @@
                 '</form>' +
                 '<div style="text-align:center;font-size:11.5px;color:#334155">' +
                   '<div><strong>' + C.bank.name + '</strong> · STK VND: <strong>' + C.bank.vnd + '</strong></div>' +
-                  '<img src="' + qrUrl + '" alt="Mã QR MB Bank Châu Phong Tech" style="width:140px;margin:8px auto 0;border-radius:8px;border:1px solid #cbd5e1">' +
+                  '<img src="' + esc(safeUrl(qrUrl)) + '" alt="Mã QR MB Bank Châu Phong Tech" style="width:140px;margin:8px auto 0;border-radius:8px;border:1px solid #cbd5e1">' +
                 '</div>' +
               '</div>' +
             '</div>') +
@@ -1401,10 +1407,10 @@
             '<h3>VIDEO &amp; TRÌNH DIỄN SẢN PHẨM</h3>' +
             '<p>Xem nhanh bộ ảnh thực tế góc chụp chi tiết của <strong>' + esc(p.name) + '</strong> và đặt lịch trải nghiệm / demo trực tiếp qua Zalo <strong>0972 282 266</strong>.</p>' +
             '<div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:12px;padding:24px;color:#fff;text-align:center">' +
-              '<img src="' + ROOT + gallery[0] + '" alt="' + esc(p.shortTitle) + '" style="max-height:220px;margin:0 auto 12px;background:#fff;padding:10px;border-radius:10px">' +
+              '<img src="' + esc(safeUrl(ROOT + gallery[0])) + '" alt="' + esc(p.shortTitle) + '" style="max-height:220px;margin:0 auto 12px;background:#fff;padding:10px;border-radius:10px">' +
               '<h4 style="color:#fde047;margin:0 0 8px">' + esc(p.shortTitle) + ' — Review &amp; Trên tay thực tế</h4>' +
               '<p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Kỹ thuật viên Châu Phong Tech sẵn sàng quay video test máy thực tế, gửi ảnh serial/CO-CQ qua Zalo trước khi giao hàng.</p>' +
-              '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-video-camera"></i> Yêu cầu Video Test thực tế qua Zalo ' + C.hotline + '</a>' +
+              '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer" class="btn-glow-red" style="display:inline-flex;align-items:center;gap:6px"><i class="fa fa-video-camera"></i> Yêu cầu Video Test thực tế qua Zalo ' + C.hotline + '</a>' +
             '</div>' +
           '</div>';
       } else if (tabKey === 'related') {
@@ -1414,7 +1420,7 @@
             '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px">' +
               related.map(function (rp) {
                 return '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;cursor:pointer;background:#fff" data-pd-rel="' + esc(rp.id) + '">' +
-                  '<img src="' + ROOT + rp.image + '" alt="' + esc(rp.shortTitle) + '" style="height:120px;width:100%;object-fit:contain;margin-bottom:8px">' +
+                  '<img src="' + esc(safeUrl(ROOT + rp.image)) + '" alt="' + esc(rp.shortTitle) + '" style="height:120px;width:100%;object-fit:contain;margin-bottom:8px">' +
                   '<div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:4px">' + esc(rp.shortTitle || rp.name) + '</div>' +
                   '<div style="font-size:14px;font-weight:800;color:#d42333">' + money(rp.price) + '</div>' +
                 '</div>';
@@ -1500,7 +1506,7 @@
             '<ul>' + highlightsList.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
             gallery.slice(0, 3).map(function (src, i) {
               return '<figure class="cp-pd-ed-figure">' +
-                '<img src="' + ROOT + src + '" alt="' + esc(p.shortTitle) + ' góc chụp ' + (i + 1) + '">' +
+                '<img src="' + esc(safeUrl(ROOT + src)) + '" alt="' + esc(p.shortTitle) + ' góc chụp ' + (i + 1) + '">' +
                 '<figcaption>Hình ảnh thực tế ' + esc(p.shortTitle) + ' (Góc ' + (i + 1) + ') phân phối bởi Châu Phong Tech</figcaption>' +
               '</figure>';
             }).join('') +
@@ -1517,10 +1523,11 @@
         '<div class="cp-pd-scroll-body">' +
           '<div class="cp-pd-layout">' +
             '<div>' +
-              '<div class="cp-pd-main-box"><img id="cp-pd-main-img" src="' + ROOT + gallery[0] + '" alt="' + esc(p.shortTitle) + '"></div>' +
+              '<div class="cp-pd-main-box"><img id="cp-pd-main-img" src="' + esc(safeUrl(ROOT + gallery[0])) + '" alt="' + esc(p.shortTitle) + '"></div>' +
               '<div class="cp-pd-thumbs">' +
                 gallery.map(function (src, i) {
-                  return '<img class="cp-pd-thumb' + (i === 0 ? ' active' : '') + '" data-pd-thumb="' + esc(ROOT + src) + '" src="' + ROOT + src + '" alt="Ảnh ' + (i + 1) + '">';
+                  var safeSrc = safeUrl(ROOT + src);
+                  return '<img class="cp-pd-thumb' + (i === 0 ? ' active' : '') + '" data-pd-thumb="' + esc(safeSrc) + '" src="' + esc(safeSrc) + '" alt="Ảnh ' + (i + 1) + '">';
                 }).join('') +
               '</div>' +
             '</div>' +
@@ -1534,7 +1541,7 @@
               (siblings.length > 1 ? '<div style="font-size:12.5px;font-weight:700;margin-top:8px">Sản phẩm cùng loại / Thương hiệu ' + esc(p.brand) + ':</div>' +
                 '<div class="cp-pd-variants">' +
                   siblings.map(function (sb) {
-                    return '<button type="button" class="cp-pd-var-card' + (sb.id === p.id ? ' active' : '') + '" data-pd-switch="' + sb.id + '">' +
+                    return '<button type="button" class="cp-pd-var-card' + (sb.id === p.id ? ' active' : '') + '" data-pd-switch="' + esc(sb.id) + '">' +
                       '<div style="font-weight:600;color:#0f172a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(sb.shortTitle) + '</div>' +
                       '<div class="cp-pd-var-price">' + money(sb.price) + '</div>' +
                     '</button>';
@@ -1549,7 +1556,7 @@
               '</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
                 '<button type="button" class="btn-glow-red" id="cp-pd-add-cart"><i class="fa fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG</button>' +
-                '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener" class="cp-pill-btn"><i class="fa fa-comments"></i> Zalo: ' + C.hotline + '</a>' +
+                '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer" class="cp-pill-btn"><i class="fa fa-comments"></i> Zalo: ' + C.hotline + '</a>' +
                 '<button type="button" class="cp-btn-cmp" id="cp-pd-cmp" style="padding:8px 12px"><i class="fa fa-plus-circle"></i> So sánh</button>' +
               '</div>' +
             '</div>' +
@@ -1593,7 +1600,7 @@
                   '<div class="cp-pd-news-list">' +
                     newsItems.map(function (ni) {
                       return '<a href="#cp-pd-tab-panel" class="cp-pd-news-item" data-pd-news="' + esc(ni.tab) + '">' +
-                        '<img src="' + ROOT + ni.img + '" alt="Tin tức">' +
+                        '<img src="' + esc(safeUrl(ROOT + ni.img)) + '" alt="Tin tức">' +
                         '<span><strong>' + esc(ni.title) + '</strong></span>' +
                       '</a>';
                     }).join('') +
@@ -1618,7 +1625,7 @@
     $('#cp-pd-close', modal).onclick = function () { modal.classList.remove('open'); };
     $$('[data-pd-thumb]', modal).forEach(function (th) {
       th.onclick = function () {
-        $('#cp-pd-main-img', modal).src = th.getAttribute('data-pd-thumb');
+        $('#cp-pd-main-img', modal).src = safeUrl(th.getAttribute('data-pd-thumb'));
         $$('[data-pd-thumb]', modal).forEach(function (x) { x.classList.remove('active'); });
         th.classList.add('active');
       };
@@ -1729,7 +1736,7 @@
           var soldPct = 42 + ((i * 11) % 50);
           return '<article class="cp-deal-mini-card" data-deal-id="' + esc(p.id) + '" title="' + esc(p.name) + '">' +
             '<span class="cp-deal-pct-badge">-' + p.discount + '%</span>' +
-            '<img src="' + ROOT + p.image + '" alt="' + esc(p.shortTitle) + '" loading="lazy">' +
+            '<img src="' + esc(safeUrl(ROOT + p.image)) + '" alt="' + esc(p.shortTitle) + '" loading="lazy">' +
             '<div class="cp-deal-mini-title">' + esc(p.shortTitle || p.name) + '</div>' +
             '<div class="cp-deal-mini-price">' + money(p.price) + '</div>' +
             (p.oldPrice > p.price ? '<div class="cp-deal-mini-old">' + money(p.oldPrice) + '</div>' : '') +
@@ -1762,13 +1769,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    // Support query params from subpages (?cat=...&series=...)
+    // Support & validate query params from subpages (?cat=...&series=...)
     var usp = new URLSearchParams(location.search);
-    if (usp.get('cat')) state.category = usp.get('cat');
-    if (usp.get('series')) state.series = usp.get('series');
-    if (usp.get('sub')) state.subType = usp.get('sub');
-    if (usp.get('need')) state.need = usp.get('need');
-    if (usp.get('brand')) state.filters.brand = [usp.get('brand')];
+    var catParam = (usp.get('cat') || '').slice(0, 48);
+    var srParam = (usp.get('series') || '').slice(0, 40);
+    var subParam = (usp.get('sub') || '').slice(0, 40);
+    var ndParam = (usp.get('need') || '').slice(0, 48);
+    var brParam = (usp.get('brand') || '').slice(0, 40);
+    if (catParam && CATS.some(function (c) { return c.id === catParam; })) state.category = catParam;
+    if (srParam && /^[a-z0-9\- ]+$/i.test(srParam)) state.series = srParam;
+    if (subParam && /^[a-z0-9\-]+$/i.test(subParam)) state.subType = subParam;
+    if (ndParam) state.need = ndParam.replace(/[<>"]/g, '');
+    if (brParam) state.filters.brand = [brParam.replace(/[<>"]/g, '')];
 
     renderHeader();
     window.addEventListener('cp-auth-changed', function () {
@@ -1783,6 +1795,45 @@
     renderCatalog();
     renderSolutionsShowcase();
     bindSEOToggle();
+
+    // CSP-compliant delegated bindings for hero/banner product details & category jumps
+    $$('[data-open-detail]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.openCPProductDetail) window.openCPProductDetail(el.getAttribute('data-open-detail'));
+      });
+    });
+    $$('[data-jump-sol]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        var targetCat = el.getAttribute('data-jump-sol');
+        if (targetCat && window.CP_SELECT_CATEGORY) {
+          e.preventDefault();
+          window.CP_SELECT_CATEGORY(targetCat);
+          var catSec = $('#laptop-hp-catalog');
+          if (catSec) catSec.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // CSP-compliant Contact Form binding (replaces inline script on contact.html)
+    var contactForm = $('#cp-page-contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inps = contactForm.querySelectorAll('input, textarea');
+        if (window.CP_CRM) {
+          window.CP_CRM.upsertCustomerFromLead({
+            name: (inps[0] && inps[0].value.trim()) || 'Khách liên hệ',
+            phone: (inps[1] && inps[1].value.trim()) || '',
+            email: (inps[2] && inps[2].value.trim()) || '',
+            tier: 'Tiềm năng',
+            source: 'Form Liên hệ Website',
+            notes: (inps[3] && inps[3].value.trim()) || ''
+          });
+        }
+        toast('Cảm ơn Quý khách! Châu Phong Tech (0972 282 266) đã tiếp nhận thông tin vào CRM.');
+        contactForm.reset();
+      });
+    }
 
     var sortSel = $('#cp-sort-select');
     if (sortSel) {
