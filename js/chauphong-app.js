@@ -472,6 +472,7 @@
   var FILTER_DEFS = [
     { key: 'brand', label: 'Hãng', options: [
       { v: 'HP', l: 'HP' },
+      { v: 'MSI', l: 'MSI' },
       { v: 'Canon', l: 'Canon' },
       { v: 'Brother', l: 'Brother' },
       { v: 'Epson', l: 'Epson' },
@@ -680,8 +681,8 @@
     var brandBarHtml = '';
     if (state.category === 'thiet-bi-van-phong') {
       var officeSubs = [
-        { id: 'all', label: 'Tất cả Thiết bị VP (246)' },
-        { id: 'may-in', label: 'Máy In (92)' },
+        { id: 'all', label: 'Tất cả Thiết bị VP (247)' },
+        { id: 'may-in', label: 'Máy In (93)' },
         { id: 'may-photocopy', label: 'Máy Photocopy (92)' },
         { id: 'may-scan', label: 'Máy Scan (54)' },
         { id: 'may-huy', label: 'Máy Hủy Tài Liệu (6)' },
@@ -800,6 +801,8 @@
         state.category = (state.category === cid) ? 'all' : cid;
         state.series = 'all';
         state.subType = 'all';
+        state.need = '';
+        state.filters.brand = [];
         state.page = 1;
         renderCatalog();
       };
@@ -882,7 +885,7 @@
       var found = CATS.filter(function (c) { return c.id === state.category; })[0];
       if (found) catLabel = ' — ' + found.name;
     } else if (state.series !== 'all') {
-      catLabel = ' — HP ' + state.series;
+      catLabel = state.series === 'MSI' ? ' — Laptop & PC MSI' : ' — HP ' + state.series;
     }
     var h1 = $('#cp-catalog-count');
     if (h1) h1.innerHTML = 'Tất cả <span>' + total + '</span> sản phẩm' + esc(catLabel);
@@ -1377,6 +1380,9 @@
       { k: lbl[5] || 'Hệ điều hành', v: (p.attrs && p.attrs.os) || 'Windows / Đa nền tảng' },
       { k: 'Thương hiệu & Bảo hành', v: p.brand + ' Chính hãng · ' + (p.warranty || '12 - 36 tháng') + ' (CO/CQ & VAT)' }
     ].filter(function (r) { return r.v && r.v !== '-' && r.v !== 'Không áp dụng'; });
+    if (Array.isArray(p.extraSpecs) && p.extraSpecs.length) {
+      specRows = specRows.concat(p.extraSpecs);
+    }
 
     var highlightsList = (p.highlights && p.highlights.length) ? p.highlights : [
       'Sản phẩm chính hãng ' + p.brand + ', nguyên hộp, đầy đủ chứng từ CO/CQ và hóa đơn VAT.',

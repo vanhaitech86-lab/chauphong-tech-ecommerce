@@ -134,7 +134,8 @@ window.CP_CATEGORIES = [
           { label: 'HP EliteBook (Cao cấp)', series: 'EliteBook' },
           { label: 'HP 240, 250 Series', series: '240-250' },
           { label: 'HP Workstation (ZBook)', series: 'Workstation' },
-          { label: 'HP Gaming OMEN', series: 'Omen' }
+          { label: 'HP Gaming OMEN', series: 'Omen' },
+          { label: 'Laptop MSI (Commercial 14 / Modern)', series: 'MSI', tag: 'NEW' }
         ]
       },
       {
@@ -240,7 +241,7 @@ window.CP_CATEGORIES = [
     shortName: 'Workstation & Server',
     icon: 'fa-server',
     columns: [
-      { title: 'Máy tính đồng bộ & Trạm', items: [{ label: 'PC Đồng bộ HP ProDesk / EliteDesk', cat: 'pc-dong-bo-server' }, { label: 'HP Z2 / Z4 Workstation', cat: 'pc-dong-bo-server', tag: 'HOT' }] },
+      { title: 'Máy tính đồng bộ & Trạm', items: [{ label: 'PC Đồng bộ MSI PRO DP21', cat: 'pc-dong-bo-server', brand: 'MSI', tag: 'NEW' }, { label: 'PC Đồng bộ HP ProDesk / EliteDesk', cat: 'pc-dong-bo-server' }, { label: 'HP Z2 / Z4 Workstation', cat: 'pc-dong-bo-server', tag: 'HOT' }] },
       { title: 'Máy chủ Server', items: [{ label: 'Server HP ProLiant DL380 / ML350', cat: 'pc-dong-bo-server' }, { label: 'Server Dell PowerEdge', cat: 'pc-dong-bo-server' }] }
     ]
   },
@@ -273,7 +274,7 @@ window.CP_CATEGORIES = [
     name: 'Thiết bị văn phòng',
     shortName: 'Thiết bị VP',
     icon: 'fa-print',
-    badge: '246+',
+    badge: '247+',
     columns: [
       {
         groups: [
@@ -479,7 +480,8 @@ window.CP_HP_SERIES = [
   { id: 'EliteBook', label: 'EliteBook' },
   { id: '240-250', label: '240, 250' },
   { id: 'Workstation', label: 'Workstation' },
-  { id: 'Omen', label: 'Gaming Omen' }
+  { id: 'Omen', label: 'Gaming Omen' },
+  { id: 'MSI', label: 'Laptop & PC MSI' }
 ];
 
 window.CP_PRODUCTS = [
@@ -1013,6 +1015,113 @@ window.CP_PRODUCTS = [
     ],
     description: 'Cấu hình vàng tầm giá 27 triệu: Ryzen 7 8845HS + RTX 4060 8GB + 1TB SSD.'
   },
+  {
+    id: 'CP-MSI-LAP-01',
+    sku: 'MSI-MS-14S1',
+    name: 'Laptop MSI MS-14S1 (Core 5 120U 1.4 GHz/ RAM 8GB DDR4/ SSD 512GB M.2 PCIe/ 14" IPS FHD chống chói/ Wi-Fi 6E + BT 5.3/ Win 11)',
+    shortTitle: 'Laptop MSI MS-14S1 Core 5 120U',
+    category: 'laptop-hp',
+    brand: 'MSI',
+    series: 'MSI',
+    price: 24947000,
+    oldPrice: 0,
+    discount: 0,
+    badge: 'Mới ra mắt',
+    badgeType: 'new',
+    promoTag: 'MSI CHÍNH HÃNG · VAT',
+    image: 'img/products/real/msi-ms-14s1-1.png',
+    gallery: [
+      'img/products/real/msi-ms-14s1-1.png',
+      'img/products/real/msi-commercial-14-1.webp'
+    ],
+    stock: 'Còn hàng',
+    views: 920,
+    isNew: true,
+    warranty: 'Bảo hành onsite 24 tháng chính hãng MSI (Không kèm túi)',
+    attrs: {
+      cpu: 'Core i5',
+      cpuFull: 'Intel Core 5 120U 1.4 GHz (10 nhân 12 luồng, Turbo tối đa 5.0 GHz)',
+      ram: '8GB',
+      ramFull: '8GB DDR4',
+      ssd: '512GB SSD',
+      ssdFull: '512GB M.2 PCIe NVMe SSD',
+      gpu: 'Onboard',
+      gpuFull: 'Đồ họa tích hợp UMA (Intel Graphics)',
+      screen: '14 inch',
+      resolution: 'Full HD (1920x1080) IPS-Level chống chói',
+      touch: 'Không cảm ứng',
+      refreshRate: '60Hz',
+      os: 'Windows 11 Home',
+      ports: 'Wi-Fi 6E + Bluetooth 5.3 · USB Type-C, USB Type-A, HDMI, LAN RJ45, Audio Combo'
+    },
+    extraSpecs: [
+      { k: 'Đơn vị tính (ĐVT)', v: 'Chiếc' },
+      { k: 'Pin & Nguồn sạc', v: 'Pin 3 cell · Adapter 65W' },
+      { k: 'Kết nối không dây', v: 'Wi-Fi 6E + Bluetooth 5.3' },
+      { k: 'Hệ điều hành', v: 'W11EM (Windows 11 bản quyền)' },
+      { k: 'Chế độ bảo hành & Ghi chú', v: 'Bảo hành onsite 24 tháng · Không kèm túi' },
+      { k: 'Đơn giá (đã gồm VAT)', v: '24.947.000 ₫' }
+    ],
+    promos: [
+      'Giá đã bao gồm thuế VAT · Đầy đủ CO/CQ chứng từ doanh nghiệp',
+      'Bảo hành onsite 24 tháng chính hãng MSI Việt Nam',
+      'Hotline / Zalo tư vấn & đặt hàng dự án: 0972 282 266'
+    ],
+    description: 'Laptop MSI MS-14S1 trang bị vi xử lý Intel Core 5 120U 1.4 GHz, RAM 8GB DDR4, SSD 512GB M.2 PCIe, màn hình 14 inch IPS-Level FHD chống chói, đồ họa UMA, Wi-Fi 6E + BT 5.3, pin 3 cell 65W, cài sẵn W11EM và bảo hành onsite 24 tháng.'
+  },
+  {
+    id: 'CP-MSI-LAP-02',
+    sku: 'C1M-046VNYCP',
+    name: 'Laptop MSI Commercial 14 C1M-046VNYCP (MS-14V2) (Core 5 120U/ 16GB/ 512GB SSD/ 14" FHD+ IPS/ Bảo mật doanh nghiệp)',
+    shortTitle: 'MSI Commercial 14 C1M-046VNYCP',
+    category: 'laptop-hp',
+    brand: 'MSI',
+    series: 'MSI',
+    price: 19886900,
+    oldPrice: 0,
+    discount: 0,
+    badge: 'Mới ra mắt',
+    badgeType: 'new',
+    promoTag: 'MSI COMMERCIAL 14',
+    image: 'img/products/real/msi-commercial-14-1.webp',
+    gallery: [
+      'img/products/real/msi-commercial-14-1.webp',
+      'img/products/real/msi-commercial-14-2.webp'
+    ],
+    stock: 'Còn hàng',
+    views: 870,
+    isNew: true,
+    warranty: '24 Tháng chính hãng MSI Việt Nam · Đầy đủ CO/CQ & Hóa đơn VAT',
+    attrs: {
+      cpu: 'Core i5',
+      cpuFull: 'Intel Core 5 120U (Dòng MSI Commercial 14 C1M / Mã khung máy MS-14V2)',
+      ram: '16GB',
+      ramFull: '16GB RAM DDR5 / LPDDR5 tốc độ cao',
+      ssd: '512GB SSD',
+      ssdFull: '512GB M.2 NVMe PCIe Gen4 SSD',
+      gpu: 'Onboard',
+      gpuFull: 'Intel Graphics tích hợp',
+      screen: '14 inch',
+      resolution: 'WUXGA (1920x1200) IPS-Level 16:10',
+      touch: 'Không cảm ứng',
+      refreshRate: '60Hz',
+      os: 'Windows 11 Pro',
+      ports: 'USB4 Type-C (Thunderbolt/DP/PD), USB 3.2 Type-C, 3x USB-A, HDMI 2.1, LAN RJ45, khe SD'
+    },
+    extraSpecs: [
+      { k: 'Model / Mã hiệu đầy đủ', v: 'MSI Commercial 14 C1M-046VNYCP (MS-14V2)' },
+      { k: 'Đơn vị tính (ĐVT)', v: 'Chiếc' },
+      { k: 'Bảo mật doanh nghiệp', v: 'Firmware TPM 2.0, màn trập webcam vật lý, khóa Kensington, BIOS Protection' },
+      { k: 'Kết nối không dây & Pin', v: 'Wi-Fi 6E + Bluetooth · Pin 3 cell, sạc USB-C PD 65W' },
+      { k: 'Đơn giá (đã gồm VAT)', v: '19.886.900 ₫' }
+    ],
+    promos: [
+      'Giá đã bao gồm thuế VAT · Đầy đủ chứng từ CO/CQ cho dự án & doanh nghiệp',
+      'Giao hàng nhanh 2h nội thành Hà Nội · Hỗ trợ cài đặt phần mềm văn phòng',
+      'Hotline / Zalo báo giá số lượng: 0972 282 266'
+    ],
+    description: 'Laptop doanh nghiệp MSI Commercial 14 C1M-046VNYCP (MS-14V2) thiết kế mỏng nhẹ 14 inch bản lề mở phẳng 180°, đầy đủ cổng LAN RJ45, USB-C, HDMI, bảo mật TPM 2.0 và độ bền cao cho văn phòng và doanh nghiệp.'
+  },
 
   /* --- 15 NHÓM DANH MỤC BỔ SUNG THEO ẢNH MENU PHÚC ANH --- */
   {
@@ -1200,6 +1309,61 @@ window.CP_PRODUCTS = [
     description: 'Máy chủ HPE ProLiant DL380 Gen11 chuẩn công nghiệp, tin cậy tuyệt đối cho hệ thống ERP, Database và Cloud doanh nghiệp.'
   },
   {
+    id: 'CP-MSI-PC-01',
+    sku: 'MSI-DP21-14MA',
+    name: 'Máy tính để bàn MSI PRO DP21 14MA (Intel Core i5-14400/ Main H610/ RAM 16GB DDR4/ SSD 512GB NVMe/ Nguồn 120W/ Kèm màn hình 21.5 inch)',
+    shortTitle: 'PC MSI PRO DP21 14MA + Màn 21.5"',
+    category: 'pc-dong-bo-server',
+    extraCategories: ['pc-gaming'],
+    brand: 'MSI',
+    series: 'MSI',
+    price: 19897000,
+    oldPrice: 0,
+    discount: 0,
+    badge: 'Mới ra mắt',
+    badgeType: 'new',
+    promoTag: 'BỘ PC + MÀN 21.5"',
+    image: 'img/products/real/msi-pro-dp21-2.webp',
+    gallery: [
+      'img/products/real/msi-pro-dp21-2.webp',
+      'img/products/real/msi-pro-dp21-1.jpg'
+    ],
+    stock: 'Còn hàng',
+    views: 1120,
+    isNew: true,
+    warranty: 'Bảo hành 2 năm chính hãng MSI · Đầy đủ CO/CQ & Hóa đơn VAT',
+    attrs: {
+      cpu: 'Core i5',
+      cpuFull: 'Intel Core i5-14400 (Thế hệ 14, Mainboard chipset Intel H610)',
+      ram: '16GB',
+      ramFull: '16GB DDR4',
+      ssd: '512GB SSD',
+      ssdFull: '512GB NVMe M.2 SSD',
+      gpu: 'Onboard',
+      gpuFull: 'Intel UHD Graphics · Nguồn 120W',
+      screen: '21.5 inch',
+      resolution: 'Kèm màn hình 21.5 inch Full HD',
+      touch: 'Không cảm ứng',
+      refreshRate: '60Hz',
+      os: 'Windows 11 Home',
+      ports: 'USB Type-C, USB Type-A, HDMI, DisplayPort, LAN Gigabit, COM Port, Wi-Fi 6E & Bluetooth'
+    },
+    specLabels: ['CPU / Mainboard', 'Bộ nhớ RAM', 'Ổ cứng SSD', 'Nguồn / Đồ họa', 'Màn hình kèm theo', 'Hệ điều hành'],
+    extraSpecs: [
+      { k: 'Đơn vị tính (ĐVT)', v: 'Bộ (Thùng máy MSI PRO DP21 14MA + Màn hình 21.5 inch)' },
+      { k: 'Bo mạch chủ & Nguồn', v: 'Mainboard H610 · Nguồn 120W tiết kiệm điện' },
+      { k: 'Màn hình đi kèm', v: '21.5 inch sắc nét cho văn phòng & kế toán' },
+      { k: 'Bảo hành chính hãng', v: '2 năm (24 tháng)' },
+      { k: 'Đơn giá (đã gồm VAT)', v: '19.897.000 ₫' }
+    ],
+    promos: [
+      'Trọn bộ máy tính để bàn MSI PRO DP21 14MA kèm màn hình 21.5 inch — Giá đã gồm VAT',
+      'Miễn phí giao hàng, lắp đặt & cài đặt phần mềm tận nơi tại Hà Nội',
+      'Hotline / Zalo tư vấn dự án & doanh nghiệp: 0972 282 266'
+    ],
+    description: 'Bộ máy tính để bàn đồng bộ MSI PRO DP21 14MA nhỏ gọn siêu bền trang bị Intel Core i5-14400, Main H610, RAM 16GB DDR4, SSD 512GB NVMe, nguồn 120W kèm màn hình 21.5 inch, bảo hành 2 năm chính hãng.'
+  },
+  {
     id: 'CP-SW-01',
     sku: 'MS-WIN11PRO',
     name: 'Phần mềm Hệ điều hành Microsoft Windows 11 Pro 64-bit English FPP (Hộp bản quyền vĩnh viễn)',
@@ -1221,6 +1385,109 @@ window.CP_PRODUCTS = [
     attrs: { cpu: '64-bit FPP', cpuFull: 'Chuyển máy linh hoạt (Full Packaged Product)', ram: 'BitLocker', ramFull: 'Mã hóa ổ đĩa & Remote Desktop', ssd: 'Domain Join', ssdFull: 'Hỗ trợ Active Directory doanh nghiệp', gpu: 'USB Key', gpuFull: 'Đóng hộp chính hãng Microsoft', screen: '1 PC/User', resolution: 'Vĩnh viễn', touch: 'Hỗ trợ', refreshRate: 'Update OTA', os: 'Windows 11 Pro' },
     promos: ['Xuất hóa đơn VAT & giấy chứng nhận bản quyền cho cơ quan, công ty'],
     description: 'Bản quyền Windows 11 Pro FPP hợp chuẩn kiểm toán phần mềm doanh nghiệp.'
+  },
+  {
+    id: 'CP-SW-02',
+    sku: 'EP2-06604',
+    name: 'Microsoft Office Home & Business 2024 ESD EP2-06604 (Bản quyền vĩnh viễn, 1 thiết bị)',
+    shortTitle: 'Office Home & Business 2024 ESD',
+    category: 'phan-mem',
+    brand: 'Microsoft',
+    series: 'ProBook',
+    price: 5706500,
+    oldPrice: 0,
+    discount: 0,
+    badge: 'Mới ra mắt',
+    badgeType: 'new',
+    promoTag: 'OFFICE 2024 ESD · VAT',
+    image: 'img/products/real/ms-office-2024-2.jpg',
+    gallery: [
+      'img/products/real/ms-office-2024-2.jpg',
+      'img/products/real/ms-office-2024-1.png'
+    ],
+    stock: 'Còn hàng',
+    views: 980,
+    isNew: true,
+    warranty: 'Chính hãng Microsoft · Bản quyền vĩnh viễn 1 thiết bị (VAT & Chứng nhận)',
+    attrs: {
+      cpu: 'Office H&B 2024',
+      cpuFull: 'Microsoft Office Home & Business 2024 (Mã EP2-06604)',
+      ram: 'ESD Online',
+      ramFull: 'Bản quyền điện tử ESD (Electronic Software Delivery)',
+      ssd: '1 Thiết bị',
+      ssdFull: 'Cài đặt và kích hoạt cho 1 thiết bị (PC Windows hoặc Mac)',
+      gpu: 'Vĩnh viễn',
+      gpuFull: 'Bản quyền vĩnh viễn (Trọn đời phiên bản 2024, dùng ngoại tuyến)',
+      screen: 'Word/Excel/PPT/Outlook',
+      resolution: 'Bản quyền thương mại',
+      touch: 'Win 11/10 & macOS',
+      refreshRate: 'Update',
+      os: 'Windows / macOS',
+      ports: 'Kích hoạt trực tuyến qua tài khoản Microsoft · Xuất hóa đơn VAT đầy đủ'
+    },
+    specLabels: ['Phiên bản', 'Hình thức', 'Phạm vi', 'Thời hạn', 'Bộ ứng dụng', 'Hệ điều hành'],
+    extraSpecs: [
+      { k: 'Mã sản phẩm (Part Number)', v: 'EP2-06604' },
+      { k: 'Đơn vị tính (ĐVT)', v: 'Bản' },
+      { k: 'Điều khoản sử dụng', v: 'Bản quyền vĩnh viễn, 1 thiết bị (Cá nhân & Doanh nghiệp)' },
+      { k: 'Đơn giá (đã gồm VAT)', v: '5.706.500 ₫' }
+    ],
+    promos: [
+      'Giá đã gồm VAT · Xuất hóa đơn & chứng từ bản quyền hợp chuẩn kiểm toán',
+      'Hỗ trợ kích hoạt trực tiếp qua Ultraview / tận nơi tại Hà Nội (0972 282 266)'
+    ],
+    description: 'Phần mềm Microsoft Office Home & Business 2024 ESD (EP2-06604) bản quyền vĩnh viễn cho 1 thiết bị PC hoặc Mac, bao gồm Word, Excel, PowerPoint, Outlook phục vụ công việc văn phòng và doanh nghiệp.'
+  },
+  {
+    id: 'CP-SW-03',
+    sku: 'FQC-10572',
+    name: 'Microsoft Windows 11 Pro 64Bit ESD FQC-10572 (Win Pro 11 64b All-LngPK Lic Online, vĩnh viễn, 1 máy tính)',
+    shortTitle: 'Windows 11 Pro 64Bit ESD FQC-10572',
+    category: 'phan-mem',
+    brand: 'Microsoft',
+    series: 'ProBook',
+    price: 5555000,
+    oldPrice: 0,
+    discount: 0,
+    badge: 'Mới ra mắt',
+    badgeType: 'new',
+    promoTag: 'WIN 11 PRO ESD · VAT',
+    image: 'img/products/real/ms-win11-pro-1.png',
+    gallery: [
+      'img/products/real/ms-win11-pro-1.png'
+    ],
+    stock: 'Còn hàng',
+    views: 940,
+    isNew: true,
+    warranty: 'Chính hãng Microsoft vĩnh viễn · Đầy đủ VAT & Chứng từ',
+    attrs: {
+      cpu: 'Win 11 Pro 64b',
+      cpuFull: 'Win Pro 11 64b All-LngPK Lic Online (Mã ESD FQC-10572)',
+      ram: 'ESD Online',
+      ramFull: 'Cấp phép điện tử Online · Cài đặt trên máy mới hoặc máy đã qua sử dụng',
+      ssd: '1 Máy tính',
+      ssdFull: '1 máy tính · Có thể cài lại, kích hoạt nhiều lần & chuyển đổi giữa máy tính',
+      gpu: 'Vĩnh viễn',
+      gpuFull: 'Bản quyền vĩnh viễn · Chuyển đổi được sang máy tính khác theo quy định Microsoft',
+      screen: 'BitLocker / Hyper-V',
+      resolution: 'Domain Join / RDP',
+      touch: 'Đa ngôn ngữ',
+      refreshRate: 'Update OTA',
+      os: 'Windows 11 Pro',
+      ports: 'Kích hoạt trực tuyến Microsoft Online · Xuất hóa đơn VAT đầy đủ'
+    },
+    specLabels: ['Phiên bản', 'Hình thức', 'Phạm vi', 'Thời hạn', 'Tính năng Pro', 'Ngôn ngữ'],
+    extraSpecs: [
+      { k: 'Mã sản phẩm (Part Number)', v: 'FQC-10572' },
+      { k: 'Đơn vị tính (ĐVT)', v: 'Bản' },
+      { k: 'Cấu hình bản quyền', v: 'Win Pro 11 64b All-LngPK Lic Online; vĩnh viễn; 1 máy tính; cài đặt trên máy mới hoặc đã qua sử dụng; có thể cài lại và kích hoạt nhiều lần, được phép chuyển đổi giữa máy tính (theo tài liệu cung cấp).' },
+      { k: 'Đơn giá (đã gồm VAT)', v: '5.555.000 ₫' }
+    ],
+    promos: [
+      'Giá đã gồm VAT · Xuất hóa đơn tài chính & giấy tờ bản quyền cho doanh nghiệp',
+      'Hỗ trợ nâng cấp & kích hoạt từ xa nhanh chóng (Hotline/Zalo: 0972 282 266)'
+    ],
+    description: 'Microsoft Windows 11 Pro 64Bit ESD FQC-10572 (Win Pro 11 64b All-LngPK Lic Online): bản quyền vĩnh viễn cho 1 máy tính, cài được trên máy mới hoặc đã qua sử dụng, cài lại và chuyển đổi giữa các máy tính linh hoạt.'
   },
   {
     id: 'CP-PK-01',
@@ -1268,6 +1535,68 @@ window.CP_PRODUCTS = [
     attrs: { cpu: '29 trang/phút', cpuFull: 'Tốc độ in siêu nhanh, in 2 mặt tự động', ram: 'ADF 40 tờ', ramFull: 'Khay nạp bản gốc tự động ADF', ssd: 'WiFi + LAN', ssdFull: 'In không dây qua HP Smart App', gpu: 'Mực 136A', gpuFull: 'Dùng hộp mực HP 136A chính hãng', screen: 'A4 / A5', resolution: '600x600 dpi', touch: 'Màn LCD', refreshRate: 'Nhanh', os: 'Win / Mac / iOS' },
     promos: ['Miễn phí giao hàng & cài đặt Driver tận nơi tại Hà Nội'],
     description: 'Máy in HP LaserJet MFP M236sdw nhỏ gọn, in 2 mặt nhanh nhất phân khúc cùng WiFi băng tần kép ổn định.'
+  },
+  {
+    id: 'CP-OKI-B433DN-WIFI',
+    sku: 'OKI-B433DN-WIFI',
+    name: 'Máy in A4 đen trắng OKI B433DN Option Wifi B433/B513DN (40 trang/phút/ Laser LED/ Đảo mặt/ 1200x1200dpi/ LAN/ NFC/ Option WiFi)',
+    shortTitle: 'Máy in OKI B433DN Option Wifi',
+    category: 'thiet-bi-van-phong',
+    subType: 'may-in',
+    printerNeed: 'laser đen trắng',
+    brand: 'OKI',
+    series: 'laser đen trắng',
+    price: 12816900,
+    oldPrice: 0,
+    discount: 0,
+    badge: 'Mới 2026 · Có Option WiFi',
+    badgeType: 'new',
+    promoTag: 'MÁY IN OKI WIFI · VAT',
+    image: 'img/products/printers/oki-b433dn.jpg',
+    gallery: [
+      'img/products/printers/oki-b433dn.jpg'
+    ],
+    stock: 'Còn hàng',
+    views: 1260,
+    isNew: true,
+    warranty: '12 Tháng chính hãng OKI · Đầy đủ CO/CQ & Hóa đơn VAT',
+    attrs: {
+      cpu: 'Laser LED (667 MHz)',
+      cpuFull: 'Máy in đen trắng đảo mặt tự động · CPU 667 MHz · Phương thức in Laser Led',
+      ram: '40 trang/phút (A4)',
+      ramFull: 'Tốc độ in 40 trang/phút (A4) · Bộ nhớ 512MB RAM + Bộ nhớ trong 3GB',
+      ssd: 'A6-A4, Banner 1,3m',
+      ssdFull: 'Khổ giấy A6-A4, Banner 1,3m (tối đa 216 x 1320 mm) · Khay chuẩn 250 tờ + Khay tay 100 tờ',
+      gpu: 'USB / LAN / NFC / WiFi',
+      gpuFull: 'USB 2.0, Gigabit Ethernet, NFC, USB Host, Option Wifi B433/B513DN, AirPrint/Mopria',
+      screen: '1200 x 1200 dpi',
+      resolution: '1200 x 1200 dpi · Màn hình LCD 1,82 inch',
+      touch: 'In 2 mặt: Tiêu chuẩn',
+      refreshRate: '80.000 trang/tháng',
+      os: 'Windows / macOS / Mobile',
+      ports: 'USB 2.0 x 1; Ethernet 10BASE-T/100BASE-TX/1,000BASE-T; NFC; USB Host Interface x1; Option Wifi B433/B513DN'
+    },
+    specLabels: ['Loại máy', 'Tốc độ', 'Khổ giấy', 'Kết nối', 'Độ phân giải', 'Đảo mặt'],
+    extraSpecs: [
+      { k: 'Đơn vị tính (ĐVT)', v: 'Chiếc · Đơn giá 12.816.900 ₫ (Đã gồm VAT)' },
+      { k: 'Chức năng & Phương thức in', v: 'Máy in đen trắng đảo mặt tự động · Phương thức in: Laser Led · CPU: 667 MHz' },
+      { k: 'Tốc độ & Thời gian xử lý', v: '40 trang/phút (A4) · Trang đầu tiên: 4,5 giây · Sẵn sàng: ~12,7s (chế độ nghỉ) / 18s (khởi động)' },
+      { k: 'Bảng điều khiển & Bộ nhớ', v: 'Màn hình LCD 1,82 inch · RAM tiêu chuẩn 512MB · Bộ nhớ trong 3GB' },
+      { k: 'Khổ giấy & Khay giấy', v: 'A6-A4, Banner 1,3m (tối đa 216 x 1320 mm) · Khay chuẩn 250 tờ (60-163 g/m²) · Khay tay 100 tờ (60-163 g/m²) · Khay ra 150 tờ úp mặt' },
+      { k: 'In 2 mặt & In di động', v: 'In 2 mặt (Duplex): Tiêu chuẩn · In di động: AirPrint, Mopria, OKI Mobile Print' },
+      { k: 'Công suất tiêu thụ điện', v: 'Hoạt động: 570W · Chế độ chờ: 4,4W · Chế độ nghỉ/tiết kiệm: 0,7W' },
+      { k: 'Giao thức mạng hỗ trợ', v: 'TCP/IPv4&v6, AirPrint, Mopria™, IPP Everywhere™, NetBIOS over TCP, HTTP, HTTPS, DNS, DDNS, WINS, Bonjour, SMTP, SMTPS, POP3, POP3S, SNMPv1&v3, SNTP, IPP, IPPS, WSD Print, LLTD, IEEE802.1X, LPR, Port9100, Telnet, FTP, FTPS, IPSec' },
+      { k: 'Ngôn ngữ in', v: 'Adobe PostScript 3, PDF1.7, PCL6 Emulation, PCL5c Emulation, EPSON FX, EPSON LQ, IBM ProPrinter' },
+      { k: 'Phần mềm tiện ích', v: 'Template Manager, smart PrintSuperVision, Monitoring Tool, Printer Supply Manager, Network Status Monitor, PS Gamma Adjuster, Print Job Accounting Client, OKI LPR, Driver Installer Generator, Mobile Print, Print Plugin' },
+      { k: 'Công suất in & Vật tư', v: 'Công suất in: 80.000 trang · Hộp mực tương thích 3.000 / 7.000 / 12.000 trang A4 (Mực theo máy 2.000 trang) · Tuổi thọ cụm trống: 30.000 trang A4' },
+      { k: 'Bảo hành & Xuất xứ', v: 'Bảo hành: 12 tháng · Năm sản xuất: từ 2026 tới nay · Nước sản xuất: Thái Lan' }
+    ],
+    promos: [
+      'Giá 12.816.900 ₫ đã gồm thuế VAT · Đã gồm Option Wifi B433/B513DN',
+      'Miễn phí giao hàng & cài đặt driver mạng / WiFi tận nơi tại Hà Nội',
+      'Hotline / Zalo đặt hàng & báo giá dự án: 0972 282 266'
+    ],
+    description: 'Máy in A4 đen trắng OKI B433DN Option Wifi B433/B513DN công nghệ Laser Led 1200x1200dpi, tốc độ 40 trang/phút, đảo mặt tự động, 512MB RAM + 3GB bộ nhớ trong, NFC, Gigabit LAN, Option WiFi, sản xuất từ 2026 tại Thái Lan.'
   },
   {
     id: 'CP-TC-01',
