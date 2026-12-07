@@ -1382,10 +1382,37 @@
     });
   }
 
-  /* ---------- Chi Tiết Sản Phẩm 3 Cột (Ảnh thật + Gallery + Biến thể + Chính sách) ---------- */
+  /* ---------- Chi Tiết Sản Phẩm 3 Cột (Ảnh thật + Gallery + Biến thể + Chính sách + Deep-link) ---------- */
+  var basePageTitle = document.title;
+  function buildProductUrl(pid) {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('product');
+      if (pid) u.searchParams.set('sp', pid);
+      else u.searchParams.delete('sp');
+      return u.toString();
+    } catch (e) {
+      return location.pathname + (pid ? '?sp=' + encodeURIComponent(pid) : '');
+    }
+  }
+  function syncProductUrl(pid, title) {
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', buildProductUrl(pid));
+      }
+      document.title = (pid && title) ? (title + ' | Châu Phong Tech') : basePageTitle;
+    } catch (e) {}
+  }
+
   window.openCPProductDetail = function (productId) {
     var p = PRODUCTS.filter(function (x) { return x.id === productId; })[0] || PRODUCTS[0];
     if (!p) return;
+
+    function closeProductModal() {
+      var m = $('#cp-detail-modal');
+      if (m) m.classList.remove('open');
+      syncProductUrl(null);
+    }
 
     var modal = $('#cp-detail-modal');
     if (!modal) {
@@ -1393,7 +1420,10 @@
       modal.id = 'cp-detail-modal';
       modal.className = 'cp-modal-backdrop';
       document.body.appendChild(modal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeProductModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeProductModal();
+      });
     }
 
     var gallery = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
@@ -1600,6 +1630,7 @@
                 '<button type="button" class="btn-glow-red" id="cp-pd-add-cart"><i class="fa fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG</button>' +
                 '<a href="https://zalo.me/' + C.hotlineRaw + '" target="_blank" rel="noopener noreferrer" class="cp-pill-btn"><i class="fa fa-comments"></i> Zalo: ' + C.hotline + '</a>' +
                 '<button type="button" class="cp-btn-cmp" id="cp-pd-cmp" style="padding:8px 12px"><i class="fa fa-plus-circle"></i> So sánh</button>' +
+                '<button type="button" class="cp-pill-btn" id="cp-pd-copy-link" style="padding:8px 12px;border-color:#2563eb;color:#1d4ed8"><i class="fa fa-link"></i> Copy link sản phẩm</button>' +
               '</div>' +
             '</div>' +
             '<div>' +
@@ -1663,8 +1694,45 @@
       '</div>';
 
     modal.classList.add('open');
+    syncProductUrl(p.id, p.shortTitle || p.name);
     renderLowerTabContent('features');
-    $('#cp-pd-close', modal).onclick = function () { modal.classList.remove('open'); };
+    $('#cp-pd-close', modal).onclick = closeProductModal;
+    var copyBtn = $('#cp-pd-copy-link', modal);
+    if (copyBtn) copyBtn.onclick = function () {
+      var shareUrl = buildProductUrl(p.id);
+      var done = function () {
+        toast('Đã copy link sản phẩm! Gửi cho khách hàng là mở ngay sản phẩm này.');
+        copyBtn.innerHTML = '<i class="fa fa-check"></i> Đã copy link!';
+        setTimeout(function () { if (copyBtn) copyBtn.innerHTML = '<i class="fa fa-link"></i> Copy link sản phẩm'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(done, function () {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            done();
+          } catch (e) { toast('Link sản phẩm: ' + shareUrl); }
+        });
+      } else {
+        try {
+          var ta2 = document.createElement('textarea');
+          ta2.value = shareUrl;
+          ta2.style.position = 'fixed';
+          ta2.style.opacity = '0';
+          document.body.appendChild(ta2);
+          ta2.select();
+          document.execCommand('copy');
+          ta2.remove();
+          done();
+        } catch (e) { toast('Link sản phẩm: ' + shareUrl); }
+      }
+    };
     $$('[data-pd-thumb]', modal).forEach(function (th) {
       th.onclick = function () {
         $('#cp-pd-main-img', modal).src = safeUrl(th.getAttribute('data-pd-thumb'));
@@ -1841,6 +1909,15 @@
     renderCatalog();
     renderSolutionsShowcase();
     bindSEOToggle();
+
+    // Auto-open specific product detail modal when shared via ?sp=<id> or ?product=<id>
+    var spParam = (usp.get('sp') || usp.get('product') || '').trim().slice(0, 64);
+    if (spParam && /^[A-Za-z0-9\-_]+$/.test(spParam) && window.openCPProductDetail) {
+      var targetProd = PRODUCTS.filter(function (x) {
+        return x.id === spParam || (x.sku && x.sku.toLowerCase() === spParam.toLowerCase());
+      })[0];
+      if (targetProd) window.openCPProductDetail(targetProd.id);
+    }
 
     // CSP-compliant delegated bindings for hero/banner product details & category jumps
     $$('[data-open-detail]').forEach(function (el) {
