@@ -1194,23 +1194,23 @@
   }
 
   var PARTNER_LOGOS = {
-    'MobiFone': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#0060af"/><path d="M7 24V12l5.5 7 5.5-7v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="18" r="4.5" fill="#ed1c24" stroke="#fff" stroke-width="1.5"/></svg>',
-    'VNPT': '<svg viewBox="0 0 36 36" width="32" height="32"><circle cx="18" cy="18" r="16" fill="#0066b3"/><ellipse cx="18" cy="18" rx="12" ry="5.5" transform="rotate(-22 18 18)" fill="none" stroke="#fff" stroke-width="2.2"/><ellipse cx="18" cy="18" rx="12" ry="5.5" transform="rotate(22 18 18)" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>',
-    'Viettel': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#ee0033"/><path d="M8 13c5-4 15-4 20 0M10 23c4 3 12 3 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M13 15l5 7 5-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    'FPT': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><polygon points="5,24 11,12 17,12 11,24" fill="#f36f21"/><polygon points="14,24 20,12 26,12 20,24" fill="#0db14b"/><polygon points="23,24 29,12 33,12 27,24" fill="#005aab"/></svg>',
-    'CMC': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#005baa"/><polygon points="18,6 29,12.5 29,23.5 18,30 7,23.5 7,12.5" fill="none" stroke="#38bdf8" stroke-width="2.2"/><text x="18" y="21.5" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="Arial">CMC</text></svg>',
-    'HTC': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#0f172a"/><path d="M10 25V11M26 25V11M10 18h16" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="11" r="2.6" fill="#22d3ee"/></svg>',
-    'VTVcab': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#1d4ed8"/><rect x="4" y="4" width="28" height="10" rx="4" fill="#dc2626"/><text x="18" y="27" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Arial">cab</text></svg>',
-    'SCTV': '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#0284c7"/><circle cx="18" cy="18" r="11" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="18 6"/><circle cx="18" cy="18" r="5.5" fill="#e11d48"/></svg>'
+    'MobiFone': { img: 'img/partners/mobifone.svg', label: 'MobiFone' },
+    'VNPT': { img: 'img/partners/vnpt.png', label: 'VNPT' },
+    'Viettel': { img: 'img/partners/viettel.svg', label: 'Viettel' },
+    'FPT': { img: 'img/partners/fpt.svg', label: 'FPT' },
+    'CMC': { img: 'img/partners/cmc.png', label: 'CMC Corp' },
+    'HTC': { img: 'img/partners/htc.png', label: 'HTC · Hanoi Telecom' },
+    'VTVcab': { img: 'img/partners/vtvcab.svg', label: 'VTVcab' },
+    'SCTV': { img: 'img/partners/sctv.svg', label: 'SCTV' }
   };
 
   function renderPartnerCardsHTML(partners) {
     return '<div class="cp-partners-grid">' +
       partners.map(function (pt) {
-        var svg = PARTNER_LOGOS[pt] || '<svg viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="8" fill="#1e3a8a"/></svg>';
+        var meta = PARTNER_LOGOS[pt] || { img: '', label: pt };
         return '<div class="cp-partner-card">' +
-          '<span class="cp-partner-logo-mark">' + svg + '</span>' +
-          '<span class="cp-partner-name" style="color:#0f172a">' + esc(pt) + '</span>' +
+          (meta.img ? '<div class="cp-partner-logo-wrap"><img class="cp-partner-img" src="' + ROOT + meta.img + '" alt="Logo ' + esc(meta.label) + '"></div>' : '') +
+          '<span class="cp-partner-name">' + esc(meta.label) + '</span>' +
         '</div>';
       }).join('') +
     '</div>';
