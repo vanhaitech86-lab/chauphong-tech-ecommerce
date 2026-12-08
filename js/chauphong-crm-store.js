@@ -8,6 +8,7 @@
   var KEYS = {
     roles: 'cp_crm_roles_v1',
     users: 'cp_crm_users_v1',
+    lockVer: 'cp_crm_lock_v2',
     session: 'cp_crm_session_v1',
     rateLimit: 'cp_crm_rl_v1',
     customers: 'cp_crm_customers_v1',
@@ -19,7 +20,7 @@
   var SESSION_TTL_MS = 8 * 60 * 60 * 1000;
   var MAX_LOGIN_FAILS = 5;
   var LOCKOUT_MS = 60 * 1000;
-  var DEMO_IDS = { 'USR-ADMIN': true, 'USR-MGR': true, 'USR-STAFF': true, 'USR-CUST': true };
+  var REGISTRATION_LOCKED = true;
 
   /* Compact Constant-Time Salted SHA-256 (UTF-8) */
   function sha256Hex(str) {
@@ -198,12 +199,9 @@
     }
   };
 
-  /* ---------- 2. Default Demo Users (Salted SHA-256 hashes only, zero plaintext passwords) ---------- */
+  /* ---------- 2. Default Admin User Only (Salted SHA-256 hash only, zero plaintext passwords) ---------- */
   var DEFAULT_USERS = [
-    { id: 'USR-ADMIN', name: 'Quản trị Châu Phong', email: 'admin@chauphongtech.vn', phone: '0972282266', pwSalt: 'cp_s_91a4f', pwHash: '654c5d2478d3398be031ee8dd9be8a9934a74f44fcbb06817c45eb990237bd79', role: 'admin', department: 'Ban Điều Hành', active: true, createdAt: '2026-11-01' },
-    { id: 'USR-MGR', name: 'Nguyễn Hoàng Nam', email: 'quanly@chauphongtech.vn', phone: '0366046226', pwSalt: 'cp_s_48b2e', pwHash: 'e623e16f41407c196a2a06b7da9b4f18930e740d360b382fa731ab140831c336', role: 'manager', department: 'Phòng Kinh Doanh B2B', active: true, createdAt: '2026-11-05' },
-    { id: 'USR-STAFF', name: 'Trần Minh Anh', email: 'cskh@chauphongtech.vn', phone: '0988112233', pwSalt: 'cp_s_73c1d', pwHash: 'bd7832fc0f8929aa2ae86caa793d9c6329c828672bd5ab883a4a8c645616e8d4', role: 'staff', department: 'Tư Vấn & CSKH', active: true, createdAt: '2026-11-10' },
-    { id: 'USR-CUST', name: 'Công ty TNHH An Phát', email: 'khachhang@congty.vn', phone: '0912345678', pwSalt: 'cp_s_26d9a', pwHash: 'b29fd7fcfc4c23f1e94cce057aa19e06fdb43f31ce23783e0549fb34bec111d0', role: 'customer', department: 'Khách Doanh Nghiệp', active: true, createdAt: '2026-12-01' }
+    { id: 'USR-ADMIN', username: 'Admin', name: 'Quản trị viên (Admin)', email: 'admin@chauphongtech.vn', phone: '0972282266', pwSalt: 'cp_s_admin26', pwHash: '5dee88674abcd7262536145d934046ced32de9da55543053be85450422f827d1', role: 'admin', department: 'Ban Điều Hành', active: true, createdAt: '2026-12-08' }
   ];
 
   /* ---------- 3. Default Customers & Orders ---------- */
@@ -225,7 +223,14 @@
 
   function ensureSeeds() {
     if (!localStorage.getItem(KEYS.roles)) saveJSON(KEYS.roles, DEFAULT_ROLES);
-    if (!localStorage.getItem(KEYS.users)) saveJSON(KEYS.users, DEFAULT_USERS);
+    if (!localStorage.getItem(KEYS.lockVer)) {
+      saveJSON(KEYS.users, DEFAULT_USERS);
+      localStorage.removeItem(KEYS.session);
+      localStorage.removeItem(KEYS.rateLimit);
+      try { localStorage.setItem(KEYS.lockVer, '1'); } catch (e) {}
+    } else if (!localStorage.getItem(KEYS.users)) {
+      saveJSON(KEYS.users, DEFAULT_USERS);
+    }
     if (!localStorage.getItem(KEYS.customers)) saveJSON(KEYS.customers, DEFAULT_CUSTOMERS);
     if (!localStorage.getItem(KEYS.orders)) saveJSON(KEYS.orders, DEFAULT_ORDERS);
   }
@@ -267,7 +272,7 @@
   function sanitizeUserRecord(u) {
     if (!u) return null;
     return {
-      id: u.id, name: u.name, email: u.email, phone: u.phone,
+      id: u.id, username: u.username || '', name: u.name, email: u.email, phone: u.phone,
       role: u.role, department: u.department, active: u.active !== false, createdAt: u.createdAt
     };
   }
@@ -316,7 +321,10 @@
     var users = getRawUsers();
     for (var i = 0; i < users.length; i++) {
       var u = users[i];
-      if ((u.email.toLowerCase() === idNorm || u.phone === idNorm) && verifyPw(u, pw)) {
+      var matchId = (u.username && u.username.toLowerCase() === idNorm) ||
+        (u.email && u.email.toLowerCase() === idNorm) ||
+        (u.phone && u.phone === idNorm);
+      if (matchId && verifyPw(u, pw)) {
         if (u.active === false) return { ok: false, msg: 'Tài khoản này đang bị tạm khóa. Vui lòng liên hệ Quản trị viên.' };
         saveJSON(KEYS.rateLimit, { fails: 0, lockedUntil: 0 });
         createSession(u.id);
@@ -331,67 +339,40 @@
       return { ok: false, msg: 'Quá nhiều lần đăng nhập sai (' + MAX_LOGIN_FAILS + '/' + MAX_LOGIN_FAILS + '). Tạm khóa 60 giây.' };
     }
     saveJSON(KEYS.rateLimit, rl);
-    return { ok: false, msg: 'Sai Email/SĐT hoặc mật khẩu (' + (MAX_LOGIN_FAILS - rl.fails) + ' lượt còn lại).' };
+    return { ok: false, msg: 'Sai tên đăng nhập hoặc mật khẩu (' + (MAX_LOGIN_FAILS - rl.fails) + ' lượt còn lại).' };
   }
 
-  function quickLogin(userId) {
-    if (!DEMO_IDS[userId]) return { ok: false, msg: 'Chỉ hỗ trợ đăng nhập nhanh với 4 tài khoản Demo mặc định.' };
-    var users = getRawUsers();
-    for (var i = 0; i < users.length; i++) {
-      if (users[i].id === userId && users[i].active !== false) {
-        createSession(users[i].id);
-        return { ok: true, user: sanitizeUserRecord(users[i]) };
-      }
-    }
-    return { ok: false, msg: 'Không tìm thấy tài khoản.' };
+  function quickLogin() {
+    return { ok: false, msg: 'Đăng nhập nhanh Demo đã bị khóa. Vui lòng đăng nhập bằng tài khoản Quản trị (Admin).' };
   }
 
   function register(payload) {
-    var name = String(payload.name || '').trim().slice(0, 80);
-    var phone = String(payload.phone || '').trim().slice(0, 20);
-    var email = String(payload.email || '').trim().toLowerCase().slice(0, 100);
-    var password = String(payload.password || '');
-    var company = String(payload.company || '').trim().slice(0, 100);
-    if (!name || !/^[0-9+\-\s]{8,18}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return { ok: false, msg: 'Vui lòng nhập Họ tên, SĐT hợp lệ và Email đúng định dạng.' };
+    if (REGISTRATION_LOCKED) {
+      return { ok: false, msg: 'Chức năng tự đăng ký đã bị khóa. Chỉ Quản trị viên (Admin) mới có quyền cấp tài khoản.' };
     }
-    if (password.length < 6) {
-      return { ok: false, msg: 'Mật khẩu phải có tối thiểu 6 ký tự.' };
-    }
+    return { ok: false, msg: 'Chức năng tự đăng ký đã bị khóa.' };
+  }
+
+  function changePassword(oldPw, newPw) {
+    var cur = getSessionUser();
+    if (!cur) return { ok: false, msg: 'Vui lòng đăng nhập trước khi đổi mật khẩu.' };
+    var next = String(newPw || '');
+    if (next.length < 6) return { ok: false, msg: 'Mật khẩu mới phải có tối thiểu 6 ký tự.' };
     var users = getRawUsers();
     for (var i = 0; i < users.length; i++) {
-      if (users[i].email.toLowerCase() === email || users[i].phone === phone) {
-        return { ok: false, msg: 'Email hoặc Số điện thoại này đã được đăng ký.' };
+      if (users[i].id === cur.id) {
+        if (!verifyPw(users[i], String(oldPw || ''))) {
+          return { ok: false, msg: 'Mật khẩu hiện tại không đúng.' };
+        }
+        var salt = makeSalt();
+        users[i].pwSalt = salt;
+        users[i].pwHash = hashPw(salt, next);
+        delete users[i].password;
+        saveJSON(KEYS.users, users);
+        return { ok: true, msg: 'Đổi mật khẩu thành công!' };
       }
     }
-    var salt = makeSalt();
-    var newUser = {
-      id: 'USR-' + Date.now().toString().slice(-5),
-      name: name,
-      email: email,
-      phone: phone,
-      pwSalt: salt,
-      pwHash: hashPw(salt, password),
-      role: 'customer',
-      department: company || 'Khách hàng Website',
-      active: true,
-      createdAt: new Date().toISOString().slice(0, 10)
-    };
-    users.unshift(newUser);
-    saveJSON(KEYS.users, users);
-    createSession(newUser.id);
-
-    upsertCustomerFromLead({
-      name: name,
-      phone: phone,
-      email: email,
-      company: company || 'Cá nhân',
-      tier: company ? 'Doanh nghiệp' : 'Mới',
-      source: 'Đăng ký Thành viên',
-      notes: 'Tài khoản mới đăng ký trên website Châu Phong Tech.'
-    });
-
-    return { ok: true, user: sanitizeUserRecord(newUser) };
+    return { ok: false, msg: 'Không tìm thấy tài khoản.' };
   }
 
   function logout() {
@@ -684,6 +665,7 @@
     var roleKey = getRoles()[data.role] ? data.role : 'staff';
     var u = {
       id: 'USR-' + Date.now().toString().slice(-5),
+      username: String(data.username || data.email || '').trim().slice(0, 60),
       name: String(data.name || '').trim().slice(0, 80),
       email: String(data.email || '').trim().toLowerCase().slice(0, 100),
       phone: String(data.phone || '').trim().slice(0, 20),
@@ -729,17 +711,43 @@
               '<div style="display:flex;align-items:center;gap:12px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #e2e8f0">' +
                 '<div style="width:48px;height:48px;border-radius:50%;background:' + r.bg + ';color:' + r.color + ';display:grid;place-items:center;font-size:20px;font-weight:800">' + esc(u.name.charAt(0).toUpperCase()) + '</div>' +
                 '<div style="flex:1">' +
-                  '<div style="font-weight:800;font-size:15px;color:#0f172a">' + esc(u.name) + '</div>' +
+                  '<div style="font-weight:800;font-size:15px;color:#0f172a">' + esc(u.name) + (u.username ? ' (' + esc(u.username) + ')' : '') + '</div>' +
                   '<div style="font-size:12px;color:#475569">' + esc(u.email) + ' · ' + esc(u.phone) + '</div>' +
                   '<span style="display:inline-block;margin-top:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:' + r.bg + ';color:' + r.color + '">' + esc(r.name) + '</span>' +
                 '</div>' +
               '</div>' +
-              '<a href="' + root + 'pages/crm.html" class="btn-glow-red" style="justify-content:center;text-decoration:none"><i class="fa fa-th-large"></i> ' + (u.role === 'customer' ? 'Mở Cổng Khách Hàng &amp; Đơn Mua' : 'Vào Hệ Thống Quản Trị CRM') + '</a>' +
+              '<a href="' + root + 'pages/crm.html" class="btn-glow-red" style="justify-content:center;text-decoration:none"><i class="fa fa-th-large"></i> ' + (u.role === 'customer' ? 'Mở Cổng Khách Hàng &amp; Đơn Mua' : 'Vào Hệ Thống Quản Trị CRM &amp; Cấp Tài Khoản') + '</a>' +
+              '<form id="cp-chpw-form" style="display:grid;gap:8px;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0">' +
+                '<div style="font-size:12.5px;font-weight:800;color:#1e3a8a"><i class="fa fa-key"></i> Đổi mật khẩu đăng nhập</div>' +
+                '<div id="cp-chpw-msg" style="display:none;padding:6px 9px;border-radius:6px;font-size:12px;font-weight:600"></div>' +
+                '<input id="cp-old-pw" type="password" required placeholder="Mật khẩu hiện tại *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px">' +
+                '<input id="cp-new-pw" type="password" required minlength="6" placeholder="Mật khẩu mới (tối thiểu 6 ký tự) *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px">' +
+                '<input id="cp-new-pw2" type="password" required minlength="6" placeholder="Nhập lại mật khẩu mới *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px">' +
+                '<button type="submit" style="padding:8px;border-radius:6px;border:none;background:#1e3a8a;color:#fff;font-weight:700;cursor:pointer"><i class="fa fa-save"></i> Cập nhật mật khẩu</button>' +
+              '</form>' +
               '<button type="button" id="cp-auth-logout" style="padding:9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer"><i class="fa fa-sign-out"></i> Đăng xuất tài khoản</button>' +
             '</div>' +
           '</div>';
         modal.classList.add('open');
         modal.querySelector('#cp-auth-close').onclick = function () { modal.classList.remove('open'); };
+        var chf = modal.querySelector('#cp-chpw-form');
+        if (chf) chf.onsubmit = function (e) {
+          e.preventDefault();
+          var m = modal.querySelector('#cp-chpw-msg');
+          var p1 = modal.querySelector('#cp-new-pw').value;
+          var p2 = modal.querySelector('#cp-new-pw2').value;
+          if (p1 !== p2) {
+            m.style.display = 'block'; m.style.background = '#fee2e2'; m.style.color = '#b91c1c';
+            m.textContent = 'Mật khẩu xác nhận không khớp.';
+            return;
+          }
+          var res = changePassword(modal.querySelector('#cp-old-pw').value, p1);
+          m.style.display = 'block';
+          m.style.background = res.ok ? '#dcfce7' : '#fee2e2';
+          m.style.color = res.ok ? '#15803d' : '#b91c1c';
+          m.textContent = res.msg;
+          if (res.ok) chf.reset();
+        };
         modal.querySelector('#cp-auth-logout').onclick = function () {
           logout();
           modal.classList.remove('open');
@@ -749,50 +757,26 @@
       }
 
       modal.innerHTML =
-        '<div class="cp-master-modal" style="max-width:480px">' +
+        '<div class="cp-master-modal" style="max-width:460px">' +
           '<div class="cp-master-head">' +
-            '<strong><i class="fa fa-user-circle-o" style="color:#1e3a8a"></i> Tài Khoản &amp; Cổng CRM Châu Phong</strong>' +
+            '<strong><i class="fa fa-lock" style="color:#d42333"></i> Đăng Nhập Quản Trị Châu Phong</strong>' +
             '<button type="button" id="cp-auth-close" style="border:none;background:#e2e8f0;padding:5px 12px;border-radius:6px;cursor:pointer">&times;</button>' +
           '</div>' +
           '<div style="padding:18px;overflow-y:auto">' +
-            '<div class="cp-auth-tabs">' +
-              '<button type="button" class="cp-auth-tab' + (activeTab === 'login' ? ' active' : '') + '" data-atab="login">ĐĂNG NHẬP</button>' +
-              '<button type="button" class="cp-auth-tab' + (activeTab === 'register' ? ' active' : '') + '" data-atab="register">ĐĂNG KÝ</button>' +
+            '<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:9px 11px;border-radius:8px;font-size:12px;margin-bottom:12px">' +
+              '<i class="fa fa-shield"></i> <strong>Hệ thống đã khóa tự đăng ký.</strong> Chỉ tài khoản Quản trị (<strong>Admin</strong>) hoặc tài khoản do Admin cấp trong CRM mới được phép đăng nhập.' +
             '</div>' +
             '<div id="cp-auth-msg" style="display:none;margin-bottom:10px;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:600"></div>' +
-            (activeTab === 'login' ?
-              '<form id="cp-login-form" style="display:grid;gap:10px">' +
-                '<input id="cp-lg-id" required placeholder="Email hoặc Số điện thoại *" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
-                '<input id="cp-lg-pw" type="password" required placeholder="Mật khẩu *" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
-                '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-sign-in"></i> ĐĂNG NHẬP NGAY</button>' +
-              '</form>' +
-              '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1">' +
-                '<div style="font-size:11.8px;font-weight:700;color:#475569;margin-bottom:8px"><i class="fa fa-key"></i> Đăng nhập nhanh theo cấp bậc phân quyền (Demo):</div>' +
-                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
-                  '<button type="button" class="cp-demo-role-btn" data-qlogin="USR-ADMIN" style="border-color:#fca5a5;color:#b91c1c"><strong>Admin (Giám đốc)</strong><small>Toàn quyền CRM &amp; RBAC</small></button>' +
-                  '<button type="button" class="cp-demo-role-btn" data-qlogin="USR-MGR" style="border-color:#93c5fd;color:#1d4ed8"><strong>Quản lý Sales</strong><small>Khách hàng, Đơn, SP</small></button>' +
-                  '<button type="button" class="cp-demo-role-btn" data-qlogin="USR-STAFF" style="border-color:#67e8f9;color:#0e7490"><strong>Nhân viên CSKH</strong><small>Chăm sóc &amp; Đơn hàng</small></button>' +
-                  '<button type="button" class="cp-demo-role-btn" data-qlogin="USR-CUST" style="border-color:#86efac;color:#15803d"><strong>Khách hàng</strong><small>Xem đơn của tôi</small></button>' +
-                '</div>' +
-              '</div>'
-              :
-              '<form id="cp-reg-form" style="display:grid;gap:9px">' +
-                '<input id="cp-rg-name" required placeholder="Họ và tên / Tên doanh nghiệp *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
-                '<input id="cp-rg-phone" required placeholder="Số điện thoại / Zalo *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
-                '<input id="cp-rg-email" type="email" required placeholder="Email đăng nhập *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
-                '<input id="cp-rg-company" placeholder="Tên công ty (nếu cần xuất VAT)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
-                '<input id="cp-rg-pw" type="password" required minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự) *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
-                '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-user-plus"></i> TẠO TÀI KHOẢN KHÁCH HÀNG</button>' +
-              '</form>'
-            ) +
+            '<form id="cp-login-form" style="display:grid;gap:10px">' +
+              '<input id="cp-lg-id" required placeholder="Tên đăng nhập (Admin / Email / SĐT) *" autocomplete="username" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
+              '<input id="cp-lg-pw" type="password" required placeholder="Mật khẩu *" autocomplete="current-password" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
+              '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-sign-in"></i> ĐĂNG NHẬP HỆ THỐNG</button>' +
+            '</form>' +
           '</div>' +
         '</div>';
 
       modal.classList.add('open');
       modal.querySelector('#cp-auth-close').onclick = function () { modal.classList.remove('open'); };
-      Array.prototype.forEach.call(modal.querySelectorAll('[data-atab]'), function (btn) {
-        btn.onclick = function () { activeTab = btn.getAttribute('data-atab'); renderModal(); };
-      });
 
       var msgEl = modal.querySelector('#cp-auth-msg');
       function showMsg(text, ok) {
@@ -806,31 +790,6 @@
       if (lf) lf.onsubmit = function (e) {
         e.preventDefault();
         var res = login(modal.querySelector('#cp-lg-id').value, modal.querySelector('#cp-lg-pw').value);
-        if (!res.ok) { showMsg(res.msg, false); return; }
-        modal.classList.remove('open');
-        window.dispatchEvent(new CustomEvent('cp-auth-changed'));
-      };
-
-      Array.prototype.forEach.call(modal.querySelectorAll('[data-qlogin]'), function (qb) {
-        qb.onclick = function () {
-          var res = quickLogin(qb.getAttribute('data-qlogin'));
-          if (res.ok) {
-            modal.classList.remove('open');
-            window.dispatchEvent(new CustomEvent('cp-auth-changed'));
-          }
-        };
-      });
-
-      var rf = modal.querySelector('#cp-reg-form');
-      if (rf) rf.onsubmit = function (e) {
-        e.preventDefault();
-        var res = register({
-          name: modal.querySelector('#cp-rg-name').value,
-          phone: modal.querySelector('#cp-rg-phone').value,
-          email: modal.querySelector('#cp-rg-email').value,
-          company: modal.querySelector('#cp-rg-company').value,
-          password: modal.querySelector('#cp-rg-pw').value
-        });
         if (!res.ok) { showMsg(res.msg, false); return; }
         modal.classList.remove('open');
         window.dispatchEvent(new CustomEvent('cp-auth-changed'));
@@ -849,6 +808,7 @@
     login: login,
     quickLogin: quickLogin,
     register: register,
+    changePassword: changePassword,
     logout: logout,
     getCustomers: getCustomers,
     saveCustomer: saveCustomer,

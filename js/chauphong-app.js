@@ -157,9 +157,7 @@
       '</span>'
       :
       '<span class="cp-auth-top-box">' +
-        '<span class="cp-user-circle"><i class="fa fa-user"></i></span>' +
-        '<button type="button" id="cp-btn-register">ĐĂNG KÝ</button>' +
-        '<span class="cp-auth-bar">|</span>' +
+        '<span class="cp-user-circle"><i class="fa fa-lock"></i></span>' +
         '<button type="button" id="cp-btn-login">ĐĂNG NHẬP</button>' +
         '<a href="' + ROOT + 'pages/crm.html" class="cp-crm-top-pill" title="Cổng Quản Trị CRM &amp; Phân quyền"><i class="fa fa-th-large"></i> CRM</a>' +
       '</span>';

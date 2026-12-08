@@ -431,29 +431,16 @@
 
     if (!user) {
       root.innerHTML =
-        '<section class="cp-info-card" style="max-width:680px;margin:28px auto;padding:28px;text-align:center">' +
-          '<i class="fa fa-lock" style="font-size:44px;color:#1e3a8a;margin-bottom:10px"></i>' +
-          '<h1 style="margin:0 0 8px;font-size:22px;color:#0f172a">Đăng Nhập Hệ Thống CRM &amp; Phân Quyền Châu Phong Tech</h1>' +
-          '<p style="margin:0 0 18px;font-size:13.5px;color:#475569">Vui lòng đăng nhập tài khoản để truy cập dữ liệu Khách hàng, Đơn hàng, Sản phẩm và Bảng phân cấp phân quyền.</p>' +
-          '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px">' +
-            '<button type="button" class="btn-glow-red" id="crm-gate-login"><i class="fa fa-sign-in"></i> Đăng nhập / Đăng ký</button>' +
-          '</div>' +
-          '<div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:8px">Hoặc chọn nhanh 1 vai trò bên dưới để kiểm tra phân cấp phân quyền:</div>' +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px">' +
-            '<button type="button" class="cp-demo-role-btn" data-crm-quick="USR-ADMIN" style="border-color:#fca5a5;color:#b91c1c"><strong>Admin (Cấp 1)</strong><small>Toàn quyền CRM + RBAC</small></button>' +
-            '<button type="button" class="cp-demo-role-btn" data-crm-quick="USR-MGR" style="border-color:#93c5fd;color:#1d4ed8"><strong>Quản lý (Cấp 2)</strong><small>KH, Đơn hàng, Sản phẩm</small></button>' +
-            '<button type="button" class="cp-demo-role-btn" data-crm-quick="USR-STAFF" style="border-color:#67e8f9;color:#0e7490"><strong>Nhân viên (Cấp 3)</strong><small>CSKH &amp; Đơn hàng</small></button>' +
-            '<button type="button" class="cp-demo-role-btn" data-crm-quick="USR-CUST" style="border-color:#86efac;color:#15803d"><strong>Khách hàng (Cấp 4)</strong><small>Đơn hàng cá nhân</small></button>' +
+        '<section class="cp-info-card" style="max-width:560px;margin:28px auto;padding:28px;text-align:center">' +
+          '<i class="fa fa-lock" style="font-size:44px;color:#d42333;margin-bottom:10px"></i>' +
+          '<h1 style="margin:0 0 8px;font-size:21px;color:#0f172a">Cổng Quản Trị CRM Đã Được Khóa</h1>' +
+          '<p style="margin:0 0 18px;font-size:13.5px;color:#475569">Chỉ tài khoản Quản trị (<strong>Admin</strong>) hoặc tài khoản do Admin cấp mới có thể đăng nhập để truy cập hệ thống CRM &amp; Phân quyền.</p>' +
+          '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+            '<button type="button" class="btn-glow-red" id="crm-gate-login"><i class="fa fa-sign-in"></i> Đăng nhập Tài khoản Admin</button>' +
+            '<a href="../index.html" class="cp-pill-btn" style="text-decoration:none"><i class="fa fa-arrow-left"></i> Về Trang Chủ</a>' +
           '</div>' +
         '</section>';
       $('#crm-gate-login', root).onclick = function () { CRM.openAuthModal('login'); };
-      $$('[data-crm-quick]', root).forEach(function (b) {
-        b.onclick = function () {
-          CRM.quickLogin(b.getAttribute('data-crm-quick'));
-          window.dispatchEvent(new CustomEvent('cp-auth-changed'));
-          renderCRMPage();
-        };
-      });
       return;
     }
 
@@ -497,7 +484,8 @@
             }).join('') +
           '</div>' +
           '<div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;display:grid;gap:6px">' +
-            '<button type="button" id="crm-switch-role" class="cp-pill-btn" style="justify-content:center;font-size:12px"><i class="fa fa-exchange"></i> Đổi Tài Khoản / Vai Trò</button>' +
+            '<button type="button" id="crm-open-chpw" class="cp-pill-btn" style="justify-content:center;font-size:12px"><i class="fa fa-key"></i> Đổi mật khẩu</button>' +
+            '<button type="button" id="crm-switch-role" class="cp-pill-btn" style="justify-content:center;font-size:12px"><i class="fa fa-sign-out"></i> Đăng xuất</button>' +
             '<a href="../index.html" class="cp-pill-btn" style="justify-content:center;font-size:12px;text-decoration:none"><i class="fa fa-store"></i> Về Trang Bán Hàng</a>' +
           '</div>' +
         '</aside>' +
@@ -516,12 +504,8 @@
       renderCRMPage();
     };
 
-    var swAdmin = $('#crm-switch-admin', root);
-    if (swAdmin) swAdmin.onclick = function () {
-      CRM.quickLogin('USR-ADMIN');
-      window.dispatchEvent(new CustomEvent('cp-auth-changed'));
-      renderCRMPage();
-    };
+    var chpwBtn = $('#crm-open-chpw', root);
+    if (chpwBtn) chpwBtn.onclick = function () { CRM.openAuthModal('login'); };
 
     /* Bind Customers Events */
     var cq = $('#crm-cust-q', root);
@@ -692,6 +676,7 @@
     var addUserBtn = $('#crm-add-user', root);
     if (addUserBtn) addUserBtn.onclick = function () {
       openFormModal('Cấp Tài Khoản Nhân Sự / Khách Hàng Mới',
+        '<input id="fu-user" placeholder="Tên đăng nhập (vd: sale01)" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">' +
         '<input id="fu-name" required placeholder="Họ và tên *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">' +
         '<input id="fu-email" type="email" required placeholder="Email đăng nhập *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">' +
         '<input id="fu-phone" required placeholder="SĐT *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">' +
@@ -705,6 +690,7 @@
         '<input id="fu-pw" type="password" required minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự) *" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px">',
         function (m) {
           CRM.addStaffOrUserAccount({
+            username: $('#fu-user', m).value,
             name: $('#fu-name', m).value, email: $('#fu-email', m).value,
             phone: $('#fu-phone', m).value, department: $('#fu-dept', m).value,
             role: $('#fu-role', m).value, password: $('#fu-pw', m).value
