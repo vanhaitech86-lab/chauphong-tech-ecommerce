@@ -157,7 +157,9 @@
       '</span>'
       :
       '<span class="cp-auth-top-box">' +
-        '<span class="cp-user-circle"><i class="fa fa-lock"></i></span>' +
+        '<span class="cp-user-circle"><i class="fa fa-google" style="color:#fde047"></i></span>' +
+        '<button type="button" id="cp-btn-register" title="Đăng ký bằng Email Google">ĐĂNG KÝ GMAIL</button>' +
+        '<span class="cp-auth-bar">|</span>' +
         '<button type="button" id="cp-btn-login">ĐĂNG NHẬP</button>' +
         '<a href="' + ROOT + 'pages/crm.html" class="cp-crm-top-pill" title="Cổng Quản Trị CRM &amp; Phân quyền"><i class="fa fa-th-large"></i> CRM</a>' +
       '</span>';
@@ -338,7 +340,7 @@
     var logBtn = $('#cp-btn-login');
     var accBtn = $('#cp-btn-account');
     var outBtn = $('#cp-btn-logout');
-    if (regBtn) regBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('register'); };
+    if (regBtn) regBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('google'); };
     if (logBtn) logBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('login'); };
     if (accBtn) accBtn.onclick = function () { if (window.CP_CRM) window.CP_CRM.openAuthModal('login'); };
     if (outBtn) outBtn.onclick = function () {

@@ -348,9 +348,61 @@
 
   function register(payload) {
     if (REGISTRATION_LOCKED) {
-      return { ok: false, msg: 'Chức năng tự đăng ký đã bị khóa. Chỉ Quản trị viên (Admin) mới có quyền cấp tài khoản.' };
+      return { ok: false, msg: 'Chức năng tự đăng ký thường đã bị khóa. Vui lòng sử dụng "Đăng ký bằng Email Google (@gmail.com)" hoặc liên hệ Admin.' };
     }
     return { ok: false, msg: 'Chức năng tự đăng ký đã bị khóa.' };
+  }
+
+  function registerWithGoogleEmail(payload) {
+    var name = String(payload.name || '').trim().slice(0, 80);
+    var phone = String(payload.phone || '').trim().slice(0, 20);
+    var email = String(payload.email || '').trim().toLowerCase().slice(0, 100);
+    var password = String(payload.password || '');
+    if (!name || !/^[0-9+\-\s]{8,18}$/.test(phone)) {
+      return { ok: false, msg: 'Vui lòng nhập Họ tên và Số điện thoại / Zalo hợp lệ (8-18 số).' };
+    }
+    if (!/^[^\s@]+@(?:gmail\.com|googlemail\.com)$/.test(email)) {
+      return { ok: false, msg: 'Chỉ chấp nhận địa chỉ Email Google (@gmail.com).' };
+    }
+    if (password.length < 6) {
+      return { ok: false, msg: 'Mật khẩu phải có tối thiểu 6 ký tự.' };
+    }
+    var users = getRawUsers();
+    for (var i = 0; i < users.length; i++) {
+      if ((users[i].email && users[i].email.toLowerCase() === email) || (users[i].phone && users[i].phone === phone)) {
+        return { ok: false, msg: 'Email Google hoặc Số điện thoại này đã tồn tại trên hệ thống.' };
+      }
+    }
+    var salt = makeSalt();
+    var newUser = {
+      id: 'USR-' + Date.now().toString().slice(-5),
+      username: email,
+      name: name,
+      email: email,
+      phone: phone,
+      pwSalt: salt,
+      pwHash: hashPw(salt, password),
+      role: 'customer',
+      department: 'Đăng ký Email Google',
+      authProvider: 'google-email',
+      active: true,
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+    users.unshift(newUser);
+    saveJSON(KEYS.users, users);
+    createSession(newUser.id);
+
+    upsertCustomerFromLead({
+      name: name,
+      phone: phone,
+      email: email,
+      company: 'Khách đăng ký Gmail',
+      tier: 'Mới',
+      source: 'Đăng ký Email Google',
+      notes: 'Khách hàng đăng ký bằng Email Google (' + email + ').'
+    });
+
+    return { ok: true, user: sanitizeUserRecord(newUser) };
   }
 
   function changePassword(oldPw, newPw) {
@@ -756,44 +808,85 @@
         return;
       }
 
-      modal.innerHTML =
-        '<div class="cp-master-modal" style="max-width:460px">' +
-          '<div class="cp-master-head">' +
-            '<strong><i class="fa fa-lock" style="color:#d42333"></i> Đăng Nhập Quản Trị Châu Phong</strong>' +
-            '<button type="button" id="cp-auth-close" style="border:none;background:#e2e8f0;padding:5px 12px;border-radius:6px;cursor:pointer">&times;</button>' +
-          '</div>' +
-          '<div style="padding:18px;overflow-y:auto">' +
-            '<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:9px 11px;border-radius:8px;font-size:12px;margin-bottom:12px">' +
-              '<i class="fa fa-shield"></i> <strong>Hệ thống đã khóa tự đăng ký.</strong> Chỉ tài khoản Quản trị (<strong>Admin</strong>) hoặc tài khoản do Admin cấp trong CRM mới được phép đăng nhập.' +
+      var authMode = defaultTab === 'google' ? 'google' : 'login';
+
+      function paintGuestModal() {
+        modal.innerHTML =
+          '<div class="cp-master-modal" style="max-width:460px">' +
+            '<div class="cp-master-head">' +
+              '<strong><i class="fa fa-user-circle-o" style="color:#d42333"></i> ' + (authMode === 'google' ? 'Đăng Ký Bằng Email Google' : 'Đăng Nhập Châu Phong Tech') + '</strong>' +
+              '<button type="button" id="cp-auth-close" style="border:none;background:#e2e8f0;padding:5px 12px;border-radius:6px;cursor:pointer">&times;</button>' +
             '</div>' +
-            '<div id="cp-auth-msg" style="display:none;margin-bottom:10px;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:600"></div>' +
-            '<form id="cp-login-form" style="display:grid;gap:10px">' +
-              '<input id="cp-lg-id" required placeholder="Tên đăng nhập (Admin / Email / SĐT) *" autocomplete="username" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
-              '<input id="cp-lg-pw" type="password" required placeholder="Mật khẩu *" autocomplete="current-password" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
-              '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-sign-in"></i> ĐĂNG NHẬP HỆ THỐNG</button>' +
-            '</form>' +
-          '</div>' +
-        '</div>';
+            '<div style="padding:18px;overflow-y:auto">' +
+              '<div class="cp-auth-tabs">' +
+                '<button type="button" class="cp-auth-tab' + (authMode === 'login' ? ' active' : '') + '" data-atab="login">ĐĂNG NHẬP</button>' +
+                '<button type="button" class="cp-auth-tab' + (authMode === 'google' ? ' active' : '') + '" data-atab="google"><i class="fa fa-google"></i> ĐĂNG KÝ GMAIL</button>' +
+              '</div>' +
+              '<div id="cp-auth-msg" style="display:none;margin-bottom:10px;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:600"></div>' +
+              (authMode === 'login' ?
+                '<form id="cp-login-form" style="display:grid;gap:10px">' +
+                  '<input id="cp-lg-id" required placeholder="Tên đăng nhập (Admin / Email Google / SĐT) *" autocomplete="username" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
+                  '<input id="cp-lg-pw" type="password" required placeholder="Mật khẩu *" autocomplete="current-password" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px">' +
+                  '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-sign-in"></i> ĐĂNG NHẬP HỆ THỐNG</button>' +
+                '</form>' +
+                '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1;display:grid;gap:8px">' +
+                  '<button type="button" id="cp-switch-google" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer"><i class="fa fa-google" style="color:#ea4335;font-size:15px"></i> Đăng ký bằng Email Google (@gmail.com)</button>' +
+                '</div>'
+                :
+                '<div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:9px 11px;border-radius:8px;font-size:12px;margin-bottom:10px">' +
+                  '<i class="fa fa-google" style="color:#ea4335"></i> <strong>Đăng ký bằng Email Google (@gmail.com):</strong> Tài khoản khách hàng mới sẽ theo dõi đơn hàng &amp; báo giá cá nhân (không truy cập dữ liệu quản trị CRM).' +
+                '</div>' +
+                '<form id="cp-google-reg-form" style="display:grid;gap:9px">' +
+                  '<input id="cp-gr-email" type="email" required placeholder="Email Google của bạn (vd: ten@gmail.com) *" pattern="[^\\s@]+@(gmail|googlemail)\\.com" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
+                  '<input id="cp-gr-name" required placeholder="Họ và tên *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
+                  '<input id="cp-gr-phone" required placeholder="Số điện thoại / Zalo *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
+                  '<input id="cp-gr-pw" type="password" required minlength="6" placeholder="Tạo mật khẩu đăng nhập (tối thiểu 6 ký tự) *" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">' +
+                  '<button type="submit" class="btn-glow-red" style="justify-content:center;padding:10px"><i class="fa fa-google"></i> ĐĂNG KÝ BẰNG EMAIL GOOGLE</button>' +
+                '</form>'
+              ) +
+            '</div>' +
+          '</div>';
 
-      modal.classList.add('open');
-      modal.querySelector('#cp-auth-close').onclick = function () { modal.classList.remove('open'); };
+        modal.classList.add('open');
+        modal.querySelector('#cp-auth-close').onclick = function () { modal.classList.remove('open'); };
+        Array.prototype.forEach.call(modal.querySelectorAll('[data-atab]'), function (btn) {
+          btn.onclick = function () { authMode = btn.getAttribute('data-atab'); paintGuestModal(); };
+        });
+        var swG = modal.querySelector('#cp-switch-google');
+        if (swG) swG.onclick = function () { authMode = 'google'; paintGuestModal(); };
 
-      var msgEl = modal.querySelector('#cp-auth-msg');
-      function showMsg(text, ok) {
-        msgEl.style.display = 'block';
-        msgEl.style.background = ok ? '#dcfce7' : '#fee2e2';
-        msgEl.style.color = ok ? '#15803d' : '#b91c1c';
-        msgEl.textContent = text;
+        var msgEl = modal.querySelector('#cp-auth-msg');
+        function showMsg(text, ok) {
+          msgEl.style.display = 'block';
+          msgEl.style.background = ok ? '#dcfce7' : '#fee2e2';
+          msgEl.style.color = ok ? '#15803d' : '#b91c1c';
+          msgEl.textContent = text;
+        }
+
+        var lf = modal.querySelector('#cp-login-form');
+        if (lf) lf.onsubmit = function (e) {
+          e.preventDefault();
+          var res = login(modal.querySelector('#cp-lg-id').value, modal.querySelector('#cp-lg-pw').value);
+          if (!res.ok) { showMsg(res.msg, false); return; }
+          modal.classList.remove('open');
+          window.dispatchEvent(new CustomEvent('cp-auth-changed'));
+        };
+
+        var gf = modal.querySelector('#cp-google-reg-form');
+        if (gf) gf.onsubmit = function (e) {
+          e.preventDefault();
+          var res = registerWithGoogleEmail({
+            email: modal.querySelector('#cp-gr-email').value,
+            name: modal.querySelector('#cp-gr-name').value,
+            phone: modal.querySelector('#cp-gr-phone').value,
+            password: modal.querySelector('#cp-gr-pw').value
+          });
+          if (!res.ok) { showMsg(res.msg, false); return; }
+          modal.classList.remove('open');
+          window.dispatchEvent(new CustomEvent('cp-auth-changed'));
+        };
       }
-
-      var lf = modal.querySelector('#cp-login-form');
-      if (lf) lf.onsubmit = function (e) {
-        e.preventDefault();
-        var res = login(modal.querySelector('#cp-lg-id').value, modal.querySelector('#cp-lg-pw').value);
-        if (!res.ok) { showMsg(res.msg, false); return; }
-        modal.classList.remove('open');
-        window.dispatchEvent(new CustomEvent('cp-auth-changed'));
-      };
+      paintGuestModal();
     }
 
     renderModal();
@@ -808,6 +901,7 @@
     login: login,
     quickLogin: quickLogin,
     register: register,
+    registerWithGoogleEmail: registerWithGoogleEmail,
     changePassword: changePassword,
     logout: logout,
     getCustomers: getCustomers,

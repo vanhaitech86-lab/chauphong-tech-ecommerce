@@ -433,14 +433,15 @@
       root.innerHTML =
         '<section class="cp-info-card" style="max-width:560px;margin:28px auto;padding:28px;text-align:center">' +
           '<i class="fa fa-lock" style="font-size:44px;color:#d42333;margin-bottom:10px"></i>' +
-          '<h1 style="margin:0 0 8px;font-size:21px;color:#0f172a">Cổng Quản Trị CRM Đã Được Khóa</h1>' +
-          '<p style="margin:0 0 18px;font-size:13.5px;color:#475569">Chỉ tài khoản Quản trị (<strong>Admin</strong>) hoặc tài khoản do Admin cấp mới có thể đăng nhập để truy cập hệ thống CRM &amp; Phân quyền.</p>' +
+          '<h1 style="margin:0 0 8px;font-size:21px;color:#0f172a">Đăng Nhập Hệ Thống Châu Phong Tech</h1>' +
+          '<p style="margin:0 0 18px;font-size:13.5px;color:#475569">Quản trị viên (<strong>Admin</strong>) đăng nhập để truy cập CRM &amp; Phân quyền. Khách hàng có thể đăng ký nhanh bằng Email Google (@gmail.com).</p>' +
           '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
-            '<button type="button" class="btn-glow-red" id="crm-gate-login"><i class="fa fa-sign-in"></i> Đăng nhập Tài khoản Admin</button>' +
-            '<a href="../index.html" class="cp-pill-btn" style="text-decoration:none"><i class="fa fa-arrow-left"></i> Về Trang Chủ</a>' +
+            '<button type="button" class="btn-glow-red" id="crm-gate-login"><i class="fa fa-sign-in"></i> Đăng nhập Admin / Thành viên</button>' +
+            '<button type="button" class="cp-pill-btn" id="crm-gate-google" style="border-color:#cbd5e1;color:#0f172a"><i class="fa fa-google" style="color:#ea4335"></i> Đăng ký bằng Email Google</button>' +
           '</div>' +
         '</section>';
       $('#crm-gate-login', root).onclick = function () { CRM.openAuthModal('login'); };
+      $('#crm-gate-google', root).onclick = function () { CRM.openAuthModal('google'); };
       return;
     }
 
